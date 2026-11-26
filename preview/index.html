@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hyprevo</title>
+  <style>
+    body {
+      margin: 0;
+      background: #fff;
+      color: #000;
+      font: 16px/1.45 sans-serif;
+    }
+
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .meta {
+      margin: 0;
+      font-size: 0.8rem;
+    }
+
+    article {
+      padding: 1rem 0;
+      border-top: 1px solid #000;
+    }
+
+    article h2 {
+      margin: 0.25rem 0 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    article a {
+      color: #000;
+    }
+
+    article p {
+      margin: 0.5rem 0 0;
+    }
+
+    article img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-top: 0.75rem;
+      filter: grayscale(1);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>hyprevo</h1>
+    <p id="status" class="meta">Loading</p>
+    <div id="feed"></div>
+  </main>
+  <script>
+    const status = document.querySelector("#status");
+    const feed = document.querySelector("#feed");
+
+    fetch("/feed.json")
+      .then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.json();
+      })
+      .then((items) => {
+        status.textContent = items.length + " items";
+        for (const item of items) feed.append(renderItem(item));
+      })
+      .catch(() => {
+        status.textContent = "Could not read feed.json";
+      });
+
+    function renderItem(item) {
+      const article = document.createElement("article");
+      const meta = document.createElement("p");
+      meta.className = "meta";
+      meta.textContent = [item.kind, item.sourceName, formatTime(item.publishedAt)].filter(Boolean).join(" · ");
+
+      const heading = document.createElement("h2");
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.textContent = item.title;
+      heading.append(link);
+
+      article.append(meta, heading);
+
+      if (item.excerpt) {
+        const excerpt = document.createElement("p");
+        excerpt.textContent = item.excerpt;
+        article.append(excerpt);
+      }
+
+      if (item.imageUrl) {
+        const image = document.createElement("img");
+        image.src = item.imageUrl;
+        image.alt = "";
+        article.append(image);
+      }
+
+      return article;
+    }
+
+    function formatTime(value) {
+      if (!value) return "";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "";
+      return date.toLocaleString();
+    }
+  </script>
+</body>
+</html>
