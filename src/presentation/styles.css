@@ -6,13 +6,16 @@ body {
 }
 
 main {
+  --card: 320px;
+  --feed-width: min(100%, calc(5 * var(--card) + 4 * 2rem));
   width: 100%;
   box-sizing: border-box;
   padding: 1.25rem 1.25rem 3rem;
 }
 
 header {
-  margin-bottom: 1rem;
+  margin: 0;
+  padding: 2rem 0 2.75rem;
   text-align: center;
 }
 
@@ -31,21 +34,79 @@ header {
   font-size: 15px;
 }
 
+.content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, var(--card));
+  justify-content: center;
+  column-gap: 2rem;
+  width: var(--feed-width);
+  margin-inline: auto;
+}
+
+.filters,
+.feed,
 .status {
-  margin: 0 0 0.75rem;
+  grid-column: 1 / -1;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0 0 2rem;
+}
+
+.filters label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   color: #b8b8b8;
+  font-size: 0.8rem;
+}
+
+.filters select {
+  appearance: none;
+  padding: 0.45rem 2rem 0.45rem 0.75rem;
+  background: #1d1d1d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23c1d94f' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.7rem center;
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.filters select:hover,
+.filters select:focus {
+  border-color: rgba(255, 255, 255, 0.35);
+  outline: none;
+}
+
+.status,
+.empty {
+  margin: 0;
+  color: #b8b8b8;
+}
+
+.status {
+  margin-bottom: 0.75rem;
   font-size: 0.8rem;
   text-align: center;
 }
 
+.empty {
+  text-align: center;
+}
+
 .feed {
-  --card: 320px;
   display: grid;
   grid-template-columns: repeat(auto-fill, var(--card));
-  justify-content: center;
+  justify-content: start;
   gap: 2rem;
-  width: min(100%, calc(5 * var(--card) + 4 * 2rem));
-  margin-inline: auto;
+}
+
+.feed:has(.empty) {
+  display: block;
 }
 
 .card {

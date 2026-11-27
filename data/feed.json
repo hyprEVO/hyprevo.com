@@ -1,5 +1,60 @@
 [
   {
+    "id": "https://youtube.com/watch?v=wGcXVVgeK4w",
+    "kind": "video",
+    "title": "CDPR says Witcher 4 will be a GTA6 level jump in quality over Witcher 3 | This Week in Videogames",
+    "sourceName": "Skill Up",
+    "url": "https://youtube.com/watch?v=wGcXVVgeK4w",
+    "publishedAt": "2026-11-27T14:00:26.000Z",
+    "author": "Skill Up",
+    "excerpt": "Enjoy up to 40% off during Eureka Ergonomic’s Holiday Sale, plus an extra 6% off current sale prices sitewide through this link: https://eurekaergonomic.com/discount/5KF4C7N5DW4EAT6N. This is a limited-time offer, and the additional discount applies automatically—no code needed.…",
+    "imageUrl": "https://i4.ytimg.com/vi/wGcXVVgeK4w/hqdefault.jpg"
+  },
+  {
+    "id": "https://pcgamer.com/hardware/this-pcie-5-0-ssd-is-faster-and-cheaper-than-pcie-4-0-for-black-friday-usd156-for-1-tb-nvme-with-speeds-up-to-14-500-mb-s",
+    "kind": "article",
+    "title": "This PCIe 5.0 SSD is faster and cheaper than PCIe 4.0 for Black Friday: $156 for 1 TB NVMe with speeds up to 14,500 MB/s",
+    "sourceName": "PC Gamer",
+    "url": "https://pcgamer.com/hardware/this-pcie-5-0-ssd-is-faster-and-cheaper-than-pcie-4-0-for-black-friday-usd156-for-1-tb-nvme-with-speeds-up-to-14-500-mb-s",
+    "publishedAt": "2026-11-27T13:44:23.000Z",
+    "author": "Jacob Ridley",
+    "excerpt": "Biwin keeping the dream alive.",
+    "imageUrl": "https://cdn.mos.cms.futurecdn.net/KYS4uNRGzApgbbDktauYUS-1920-80.jpg"
+  },
+  {
+    "id": "https://pcgamer.com/hardware/gaming-chairs/you-can-get-corsairs-seriously-good-budget-gaming-chair-for-just-usd170-this-black-friday",
+    "kind": "article",
+    "title": "You can get Corsair's seriously good budget gaming chair for just $170 this Black Friday",
+    "sourceName": "PC Gamer",
+    "url": "https://pcgamer.com/hardware/gaming-chairs/you-can-get-corsairs-seriously-good-budget-gaming-chair-for-just-usd170-this-black-friday",
+    "publishedAt": "2026-11-27T13:15:27.000Z",
+    "author": "James Bentley",
+    "excerpt": "That's $100 off right now.",
+    "imageUrl": "https://cdn.mos.cms.futurecdn.net/9uzLze6ATKsVJBP95G6SbN-1920-80.jpg"
+  },
+  {
+    "id": "https://nintendolife.com/news/2026/11/pokemon-winds-and-waves-release-date-speculation-rises-from-gap-in-anime-scheduling",
+    "kind": "article",
+    "title": "Pokémon Winds & Waves Release Date Speculation Rises From Gap In Anime Scheduling",
+    "sourceName": "Nintendo Life",
+    "url": "https://nintendolife.com/news/2026/11/pokemon-winds-and-waves-release-date-speculation-rises-from-gap-in-anime-scheduling",
+    "publishedAt": "2026-11-27T13:15:00.000Z",
+    "author": "",
+    "excerpt": "Raised eye Browt. We know that Pokémon Winds and Waves will launch on Switch 2 at some point in 2027, but that's it. The Pokémon Company is still keeping quiet about the upcoming Gen 10 entry, but an announced gap in the long-running anime has some people already narrowing the r…",
+    "imageUrl": "https://images.nintendolife.com/7a9407df611f7/small.jpg"
+  },
+  {
+    "id": "https://pcgamer.com/hardware/gaming-monitors/this-usd589-msi-panel-is-as-cheap-as-34-inch-ultrawide-oled-gaming-monitors-get-this-black-friday",
+    "kind": "article",
+    "title": "This $589 MSI panel is as cheap as 34-inch ultrawide OLED gaming monitors get this Black Friday",
+    "sourceName": "PC Gamer",
+    "url": "https://pcgamer.com/hardware/gaming-monitors/this-usd589-msi-panel-is-as-cheap-as-34-inch-ultrawide-oled-gaming-monitors-get-this-black-friday",
+    "publishedAt": "2026-11-27T13:04:33.000Z",
+    "author": "Jeremy Laird",
+    "excerpt": "The ultimate real-world PC gaming form factor.",
+    "imageUrl": "https://cdn.mos.cms.futurecdn.net/sMWApFbQXbU3ZjqgKYqPWc-1920-80.jpg"
+  },
+  {
     "id": "https://pcgamer.com/hardware/physical-media-is-cool-again-baby-so-drop-the-needle-on-some-videogame-vinyls-this-black-friday",
     "kind": "article",
     "title": "Physical media is cool again, baby, so drop the needle on some videogame vinyls this Black Friday",
@@ -64,6 +119,17 @@
     "author": "Andy Edser",
     "excerpt": "I've been caught in the Crosshair(s).",
     "imageUrl": "https://cdn.mos.cms.futurecdn.net/VZZprifLrKfkmeTcaAtMHn-1920-80.jpg"
+  },
+  {
+    "id": "https://gematsu.com/2026/11/the-streamers-alt-account-labyrinth-launches-january-29-2027-for-pc-later-for-switch",
+    "kind": "article",
+    "title": "The Streamer’s Alt Account Labyrinth launches January 29, 2027 for PC, later for Switch",
+    "sourceName": "Gematsu",
+    "url": "https://gematsu.com/2026/11/the-streamers-alt-account-labyrinth-launches-january-29-2027-for-pc-later-for-switch",
+    "publishedAt": "2026-11-27T12:15:42.000Z",
+    "author": "Sal Romano",
+    "excerpt": "Dungeon RPG and visual novel The Streamer’s Alt Account Labyrinth will launch for PC via …",
+    "imageUrl": "https://www.gematsu.com/wp-content/uploads/2026/11/Streamer-Alt-Account_11-27-26.jpg"
   },
   {
     "id": "https://pcgamer.com/hardware/gaming-monitors/32-inch-4k-ips-high-refresh-gaming-with-a-dual-mode-twist-just-got-properly-affordable-at-usd279-with-this-gorgeous-msi-monitor",
@@ -5432,71 +5498,5 @@
     "author": "Skill Up",
     "excerpt": "Upgrade your office setup with a stunning, comfortable chair from Eureka Ergonomic: http://eurekaergonomic.com/skillup. Use code SKILLUP at checkout for 12% off. Thanks to Eureka Ergonomic for sponsoring the video. -- T'was the week before GTA VI... #thisweekinvideogames #GTA6 #…",
     "imageUrl": "https://i4.ytimg.com/vi/3NVgnp3NEic/hqdefault.jpg"
-  },
-  {
-    "id": "https://youtube.com/watch?v=yocFFHjZUsY",
-    "kind": "video",
-    "title": "DF Direct Q+A: Ex-Sony Boss Calls For $300 PS5 - Should Console Makers Focus On Cost?",
-    "sourceName": "Digital Foundry",
-    "url": "https://youtube.com/watch?v=yocFFHjZUsY",
-    "publishedAt": "2026-11-11T15:02:26.000Z",
-    "author": "Digital Foundry",
-    "excerpt": "Many thanks to World of Warships for sponsoring this video. Players who register using the code will instantly receive 30 days of Premium Account and a free Tier IV ship: https://wo.ws/4kH58Jh Should consoles makers focus on price as hardware costs continue to skyrocket? An ex-S…",
-    "imageUrl": "https://i2.ytimg.com/vi/yocFFHjZUsY/hqdefault.jpg"
-  },
-  {
-    "id": "https://remapradio.com/articles/f1-2026-season-pack-review",
-    "kind": "article",
-    "title": "F1 2026: Half-Priced, Not Half-Hearted",
-    "sourceName": "Remap",
-    "url": "https://remapradio.com/articles/f1-2026-season-pack-review",
-    "publishedAt": "2026-11-11T14:00:00.000Z",
-    "author": "Jordan Hoffstetter",
-    "excerpt": "An F1 2025 season pack for a new era. A packspansion, if you will.",
-    "imageUrl": "https://storage.ghost.io/c/44/bd/44bde490-d49a-4b74-9f0c-24be597e5294/content/images/2026/11/F1-26-Header.jpg"
-  },
-  {
-    "id": "https://youtube.com/watch?v=tmgPFGh3l-I",
-    "kind": "video",
-    "title": "DF Direct Weekly #289: Should Zelda Use DLSS? Nintendo HDR Issues, Xbox FSR 4.1.2 Performance",
-    "sourceName": "Digital Foundry",
-    "url": "https://youtube.com/watch?v=tmgPFGh3l-I",
-    "publishedAt": "2026-11-09T16:00:04.000Z",
-    "author": "Digital Foundry",
-    "excerpt": "Many thanks to Alienware for sponsoring this video. To learn more about Alienware’s 39-inch 5K OLED Gaming Monitor, check it out here: https://aw.gg/AW3926QW A packed Direct this week as the panel discuss the pros and cons of DLSS for Nintendo first party games like The Legend o…",
-    "imageUrl": "https://i1.ytimg.com/vi/tmgPFGh3l-I/hqdefault.jpg"
-  },
-  {
-    "id": "https://youtube.com/watch?v=0FIMFMxODIE",
-    "kind": "video",
-    "title": "Monster Hunter Outlanders (Austin's Review)",
-    "sourceName": "Skill Up",
-    "url": "https://youtube.com/watch?v=0FIMFMxODIE",
-    "publishedAt": "2026-11-09T14:00:05.000Z",
-    "author": "Skill Up",
-    "excerpt": "This video IS NOT sponsored by Capcom or anyone else connected to Monster Hunter Outlands, but it is sponsored by Squarespace! If you want to set up your own website (and get a discount while doing it), hit this link for more info: http://www.squarespace.com/skillup -- Sure, it'…",
-    "imageUrl": "https://i1.ytimg.com/vi/0FIMFMxODIE/hqdefault.jpg"
-  },
-  {
-    "id": "https://remapradio.com/articles/flipped-experiences",
-    "kind": "article",
-    "title": "Flipped Experiences",
-    "sourceName": "Remap",
-    "url": "https://remapradio.com/articles/flipped-experiences",
-    "publishedAt": "2026-11-08T14:00:00.000Z",
-    "author": "Patrick Klepek",
-    "excerpt": "Patrick recently tore his hair out trying to buy concert ticket, which prompted him to ask Rob about his own experiences adding a mere ticket to a digital cart.",
-    "imageUrl": "https://images.unsplash.com/photo-1758263995648-222571672475?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wwfDF8c2VhcmNofDl8fHRpY2tldHN8ZW58MHx8fHwxNzkzODQyNDE1fDA&ixlib=rb-4.1.0&q=80&w=2000"
-  },
-  {
-    "id": "https://youtube.com/watch?v=PP9WeyvDdF8",
-    "kind": "video",
-    "title": "Does Ocarina of Time still deserve all these perfect scores in 2026? | Friends Per Second #108",
-    "sourceName": "Skill Up",
-    "url": "https://youtube.com/watch?v=PP9WeyvDdF8",
-    "publishedAt": "2026-11-08T14:00:00.000Z",
-    "author": "Skill Up",
-    "excerpt": "Go to http://uncommongoods.com/FRIENDS to get 15% off your next gift! -- Your holiday wardrobe awaits! Get $20 off your full price purchase @chubbies with the code friends at https://www.chubbiesshorts.com/friends #chubbiespod -- Go to BUY RAYCON dot com slash friends to get up…",
-    "imageUrl": "https://i1.ytimg.com/vi/PP9WeyvDdF8/hqdefault.jpg"
   }
 ]
