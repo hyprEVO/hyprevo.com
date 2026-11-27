@@ -1,0 +1,117 @@
+body {
+  margin: 0;
+  background: #171717 url("/body-bg.png") repeat;
+  color: #fff;
+  font: 16px/1.45 "Open Sans", sans-serif;
+}
+
+main {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1.25rem 1.25rem 3rem;
+}
+
+header {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.logo {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.tagline {
+  margin: 0.35rem 0 0;
+  color: #656565;
+  font-family: "Source Sans Pro", sans-serif;
+  font-size: 15px;
+}
+
+.status {
+  margin: 0 0 0.75rem;
+  color: #b8b8b8;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.feed {
+  --card: 320px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--card));
+  justify-content: center;
+  gap: 2rem;
+  width: min(100%, calc(5 * var(--card) + 4 * 2rem));
+  margin-inline: auto;
+}
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: var(--card);
+  height: 440px;
+  overflow: hidden;
+  padding: 1.25rem;
+  background: #1d1d1d;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+}
+
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  color: #b8b8b8;
+  font-size: 0.8rem;
+}
+
+.meta .accent {
+  color: #c1d94f;
+}
+
+.meta .source {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta .kind {
+  flex: none;
+}
+
+.card h2 {
+  margin: 0.35rem 0 0;
+  font-family: "Source Sans Pro", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.date {
+  margin: 0.25rem 0 0;
+  color: #b8b8b8;
+  font-size: 0.8rem;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+  margin: 0.65rem 0 0;
+}

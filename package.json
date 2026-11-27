@@ -5,14 +5,20 @@
   "scripts": {
     "feed": "tsx src/aggregation/build-feed.ts",
     "aggregate": "tsx src/aggregation/schedule.ts",
-    "preview": "node preview/serve.mjs"
+    "preview": "vite"
   },
   "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "rss-parser": "^3.13.0"
   },
   "devDependencies": {
     "@types/node": "^24.10.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
     "tsx": "^4.20.6",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0"
   }
 }
