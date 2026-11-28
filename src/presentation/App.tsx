@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { FeedItem, FeedKind } from "../feed/item";
 import { FeedCard } from "./FeedCard";
+import { Preview } from "./Preview";
 
 type KindFilter = "all" | FeedKind;
 type SortOrder = "newest" | "oldest";
@@ -23,6 +24,7 @@ export function App() {
   const [failed, setFailed] = useState(false);
   const [kind, setKind] = useState<KindFilter>("all");
   const [sort, setSort] = useState<SortOrder>("newest");
+  const [previewId, setPreviewId] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/feed.json")
@@ -40,6 +42,12 @@ export function App() {
   const visible = items
     .filter((item) => kind === "all" || item.kind === kind)
     .sort((a, b) => comparePublished(a.publishedAt, b.publishedAt, sort));
+  const previewIndex = visible.findIndex((item) => item.id === previewId);
+  const preview = previewIndex >= 0 ? visible[previewIndex] : undefined;
+
+  useEffect(() => {
+    if (previewId !== null && previewIndex < 0) setPreviewId(null);
+  }, [previewId, previewIndex]);
 
   return (
     <main>
@@ -81,10 +89,22 @@ export function App() {
           {ready && visible.length === 0 ? (
             <p className="empty">No results.</p>
           ) : (
-            visible.map((item) => <FeedCard key={item.id} item={item} />)
+            visible.map((item) => (
+              <FeedCard key={item.id} item={item} onOpen={() => setPreviewId(item.id)} />
+            ))
           )}
         </div>
       </div>
+      {preview ? (
+        <Preview
+          item={preview}
+          hasPrevious={previewIndex > 0}
+          hasNext={previewIndex < visible.length - 1}
+          onClose={() => setPreviewId(null)}
+          onPrevious={() => setPreviewId(visible[previewIndex - 1].id)}
+          onNext={() => setPreviewId(visible[previewIndex + 1].id)}
+        />
+      ) : null}
     </main>
   );
 }
