@@ -18,6 +18,7 @@ export type RawFeedItem = {
   author?: string;
   contentSnippet?: string;
   content?: string;
+  "content:encoded"?: string;
   summary?: string;
   enclosure?: { url?: string };
   mediaThumbnail?: unknown;

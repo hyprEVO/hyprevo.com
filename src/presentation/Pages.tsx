@@ -1,7 +1,7 @@
-export function OriginalPage() {
+export function OriginalsPage() {
   return (
     <main className="page">
-      <h1>Original</h1>
+      <h1>Originals</h1>
       <p>Coming soon. Videos and social posts made for hyprEVO will live here.</p>
     </main>
   );

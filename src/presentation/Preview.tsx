@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { FeedItem } from "../feed/item";
-import { formatDate } from "./FeedCard";
+import { Byline, formatDate, KindLabel } from "./FeedCard";
 
 export function Preview({
   item,
@@ -64,11 +64,11 @@ export function Preview({
         </button>
         <div className="preview-body" ref={bodyRef}>
           <p className="meta">
-            <span className="accent source">{item.sourceName}</span>
-            <span className="accent kind">{item.kind}</span>
+            <span className="source">{item.sourceName}</span>
+            <KindLabel kind={item.kind} />
           </p>
           <h2 id="preview-title">{item.title}</h2>
-          {date ? <p className="date">{date}</p> : null}
+          <Byline author={item.kind === "video" ? "" : item.author} date={date} />
           {videoId ? (
             <iframe
               className="preview-player"
@@ -93,7 +93,7 @@ export function Preview({
             disabled={!hasPrevious}
             aria-label="Previous item"
           >
-            <Chevron direction="left" />
+            <ArrowIcon direction="left" />
             Previous item
           </button>
           <button
@@ -104,7 +104,7 @@ export function Preview({
             aria-label="Next item"
           >
             Next item
-            <Chevron direction="right" />
+            <ArrowIcon direction="right" />
           </button>
         </div>
       </div>
@@ -131,18 +131,29 @@ function youtubeId(url: string): string | undefined {
   return match?.[1];
 }
 
-function Chevron({ direction }: { direction: "left" | "right" }) {
+export function ArrowIcon({ direction }: { direction: "left" | "right" }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d={direction === "left" ? "M15 4 7 12l8 8" : "M9 4l8 8-8 8"} />
+      {direction === "left" ? (
+        <>
+          <path d="M19 12H5" />
+          <path d="M11 18 5 12l6-6" />
+        </>
+      ) : (
+        <>
+          <path d="M5 12h14" />
+          <path d="M13 6l6 6-6 6" />
+        </>
+      )}
     </svg>
   );
 }
 
-function CloseIcon() {
+export function CloseIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6 6l12 12M18 6 6 18" />
+      <path d="M7 7l10 10" />
+      <path d="M17 7 7 17" />
     </svg>
   );
 }

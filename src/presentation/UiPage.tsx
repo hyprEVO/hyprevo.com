@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import type { FeedItem } from "../feed/item";
-import { FeedCard } from "./FeedCard";
+import { Byline, FeedCard, KindLabel } from "./FeedCard";
+import { ArrowIcon, CloseIcon } from "./Preview";
 import { Nav } from "./Nav";
 
 const frame =
@@ -16,7 +17,7 @@ const sample: FeedItem = {
   sourceName: "Source",
   url: "https://example.com",
   publishedAt: "2026-11-27T12:00:00.000Z",
-  author: "",
+  author: "Author Name",
   imageUrl: frame,
   excerpt: "Excerpt sits in the preview only. It uses the muted text color.",
 };
@@ -26,7 +27,7 @@ const colors: { name: string; value: string; note: string }[] = [
   { name: "Panel", value: "#1d1d1d", note: "Cards, preview, and dropdowns" },
   { name: "Text", value: "#ffffff", note: "Titles and body" },
   { name: "Muted", value: "#b8b8b8", note: "Dates, excerpts, and labels" },
-  { name: "Accent", value: "#c1d94f", note: "Wordmark, source, kind, icons, and buttons" },
+  { name: "Accent", value: "#c1d94f", note: "Wordmark, source, icons, and buttons" },
 ];
 
 export function UiPage() {
@@ -93,10 +94,10 @@ export function UiPage() {
             Manrope, 16px. Body copy, dates, and excerpts.
           </p>
           <p className="tagline">Space Grotesk, 13px, uppercase. Stay Ahead of the Game</p>
-          <p className="type-card-title">Space Grotesk, 1.35rem, weight 600. Card title.</p>
+          <p className="type-card-title">Space Grotesk, 1rem, weight 600. Card title.</p>
           <p className="type-preview-title">Space Grotesk, 1.6rem, weight 600. Preview title.</p>
           <p className="meta">
-            <span className="accent">Space Grotesk, uppercase. Source and type.</span>
+            <KindLabel kind="article" />
           </p>
           <p className="date">Manrope, 0.8rem. Date.</p>
           <p className="type-nav">Space Grotesk, 0.68rem, uppercase. Previous item</p>
@@ -213,11 +214,11 @@ export function UiPage() {
           </button>
           <div className="preview-body">
             <p className="meta">
-              <span className="accent source">Source</span>
-              <span className="accent kind">article</span>
+              <span className="source">Source</span>
+              <KindLabel kind="article" />
             </p>
             <h2>Preview title, Space Grotesk</h2>
-            <p className="date">11/27/2026</p>
+            <Byline author={sample.author} date="11/27/2026" />
             <img src={frame} alt="" />
             <p className="preview-excerpt">{sample.excerpt}</p>
             <a className="btn btn-outline" href="https://example.com">
@@ -229,12 +230,12 @@ export function UiPage() {
           </div>
           <div className="preview-navs">
             <button type="button" className="preview-nav prev" disabled>
-              <Chevron direction="left" />
+              <ArrowIcon direction="left" />
               Previous item
             </button>
             <button type="button" className="preview-nav next">
               Next item
-              <Chevron direction="right" />
+              <ArrowIcon direction="right" />
             </button>
           </div>
         </div>
@@ -254,18 +255,3 @@ function ButtonSample({ className, name }: { className: string; name: string }) 
   );
 }
 
-function Chevron({ direction }: { direction: "left" | "right" }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d={direction === "left" ? "M15 4 7 12l8 8" : "M9 4l8 8-8 8"} />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6 6l12 12M18 6 6 18" />
-    </svg>
-  );
-}

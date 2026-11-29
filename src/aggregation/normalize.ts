@@ -99,9 +99,72 @@ function publishedAt(raw: RawFeedItem): string {
 }
 
 function excerptFrom(raw: RawFeedItem): string {
+  const current = currentExcerpt(raw);
+  const longest = longestText(raw);
+  if (collapsed(longest).length > collapsed(current).length) return longest;
+  return current;
+}
+
+function currentExcerpt(raw: RawFeedItem): string {
   const text = plainText(raw.contentSnippet || raw.summary || raw.content || descriptionFrom(raw.mediaGroup) || "");
   if (text.length <= EXCERPT_LIMIT) return text;
   return `${text.slice(0, EXCERPT_LIMIT - 1).trimEnd()}…`;
+}
+
+function longestText(raw: RawFeedItem): string {
+  const candidates = [
+    raw["content:encoded"],
+    raw.content,
+    raw.summary,
+    descriptionFrom(raw.mediaGroup),
+    raw.contentSnippet,
+  ];
+  let best = "";
+  let bestSize = 0;
+  for (const candidate of candidates) {
+    const text = articleText(stringField(candidate));
+    const size = collapsed(text).length;
+    if (size > bestSize) {
+      best = text;
+      bestSize = size;
+    }
+  }
+  return best;
+}
+
+function collapsed(value: string): string {
+  return value.replace(/\s+/g, " ").trim();
+}
+
+function stringField(value: unknown): string {
+  if (typeof value === "string") return value;
+  if (value && typeof value === "object" && "_" in value) {
+    const text = (value as { _: unknown })._;
+    if (typeof text === "string") return text;
+  }
+  return "";
+}
+
+function articleText(value: string): string {
+  if (!value) return "";
+  const decoded = decodeEntities(stripEmbedded(value));
+  const withBreaks = decoded
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|h[1-6]|li|blockquote|tr|figcaption)>/gi, "\n");
+  return withBreaks
+    .replace(/<[^>]+>/g, " ")
+    .split("\n")
+    .map((line) => line.replace(/[^\S\n]+/g, " ").trim())
+    .filter(Boolean)
+    .join("\n");
+}
+
+function stripEmbedded(value: string): string {
+  return value
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ");
 }
 
 function imageFrom(raw: RawFeedItem): string | undefined {
@@ -171,8 +234,7 @@ function firstImageSrc(html: string | undefined): string | undefined {
 }
 
 function plainText(value: string): string {
-  const decoded = decodeEntities(value);
-  return decoded.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  return collapsed(articleText(value));
 }
 
 function decodeEntities(value: string): string {

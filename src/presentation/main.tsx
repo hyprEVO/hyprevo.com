@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { Shell } from "./Nav";
-import { AboutPage, OriginalPage, TopicsPage } from "./Pages";
+import { AboutPage, OriginalsPage, TopicsPage } from "./Pages";
 import { UiPage } from "./UiPage";
 import "./styles.css";
 
@@ -13,8 +13,8 @@ const path = window.location.pathname.replace(/\/$/, "") || "/";
 const page =
   path === "/ui" ? (
     <UiPage />
-  ) : path === "/original" ? (
-    <OriginalPage />
+  ) : path === "/originals" ? (
+    <OriginalsPage />
   ) : path === "/topics" ? (
     <TopicsPage />
   ) : path === "/about" ? (

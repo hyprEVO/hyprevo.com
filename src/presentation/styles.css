@@ -9,20 +9,68 @@ body {
   --scrim: rgba(0, 0, 0, 0.72);
   --font: Manrope, sans-serif;
   --display: "Space Grotesk", sans-serif;
-  --nav-width: 220px;
   margin: 0;
   background: var(--bg) url("/body-bg.png") repeat;
+  background-attachment: fixed;
   color: var(--text);
   font: 16px/1.45 var(--font);
 }
 
-.shell.is-collapsed {
-  --nav-width: 4.5rem;
+.shell.is-collapsed > .nav:not(.is-preview) {
+  width: 4.5rem;
 }
 
 .shell-main {
-  margin-left: var(--nav-width);
+  margin-left: 220px;
   min-width: 0;
+}
+
+.shell.is-collapsed .shell-main {
+  margin-left: 4.5rem;
+}
+
+:where(
+  .nav,
+  .shell-main,
+  .card,
+  .nav-links a,
+  .nav-toggle,
+  .filters select,
+  .btn,
+  .preview-nav,
+  .preview-close
+) {
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease,
+    opacity 0.18s ease,
+    width 0.22s ease,
+    margin-left 0.22s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    .nav,
+    .shell-main,
+    .card,
+    .nav-links a,
+    .nav-toggle,
+    .filters select,
+    .btn,
+    .preview-nav,
+    .preview-close,
+    .nav-mark,
+    .nav-label
+  ) {
+    transition: none;
+  }
+
+  .nav-links .nav-label {
+    transition: none;
+  }
 }
 
 .nav {
@@ -34,8 +82,9 @@ body {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  width: var(--nav-width);
+  width: 220px;
   padding: 1.25rem 0.85rem;
+  overflow: hidden;
   background: var(--panel);
   border-right: 1px solid var(--line);
 }
@@ -56,7 +105,7 @@ body {
 .nav-mark {
   display: block;
   width: 1.25rem;
-  margin: 0 0.35rem 1.5rem;
+  margin: 0 0 1.5rem calc((4.5rem - 1.7rem - 1px - 1.25rem) / 2);
 }
 
 .nav-mark img {
@@ -72,9 +121,14 @@ body {
 }
 
 .nav-links a {
-  display: block;
-  padding: 0.55rem 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.55rem 0.35rem 0.55rem calc((4.5rem - 1.7rem - 1px - 16px) / 2);
+  overflow: hidden;
   color: var(--muted);
+  white-space: nowrap;
   font-family: var(--display);
   font-size: 0.8rem;
   font-weight: 500;
@@ -94,20 +148,36 @@ body {
   color: var(--accent);
 }
 
-.nav-glyph {
-  display: none;
+.nav-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.nav.is-collapsed .nav-glyph {
-  display: block;
-  text-align: center;
+.nav-links .nav-label {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity 0.22s ease;
 }
 
-.nav.is-collapsed .nav-label {
+.nav.is-settled .nav-links .nav-label,
+.nav.is-collapsed:not(.is-settled) .nav-links .nav-label {
+  opacity: 0;
+}
+
+.nav.is-collapsed .nav-toggle .nav-label,
+.nav.is-settled .nav-toggle .nav-label {
   position: absolute;
   width: 1px;
   height: 1px;
   padding: 0;
+  margin: 0;
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
@@ -115,11 +185,15 @@ body {
 }
 
 .nav-toggle {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  min-width: 0;
   margin-top: auto;
-  padding: 0.55rem 0.35rem;
+  padding: 0.55rem 0.35rem 0.55rem calc((4.5rem - 1.7rem - 1px - 16px) / 2);
+  overflow: hidden;
+  white-space: nowrap;
   color: var(--muted);
   font-family: var(--display);
   font-size: 0.75rem;
@@ -130,10 +204,6 @@ body {
   border: 0;
   border-radius: 6px;
   cursor: pointer;
-}
-
-.nav.is-collapsed .nav-toggle {
-  justify-content: center;
 }
 
 .nav-toggle:hover,
@@ -290,13 +360,13 @@ header {
   display: flex;
   flex-direction: column;
   width: var(--card);
-  overflow: hidden;
   padding: 1.25rem;
   background: var(--panel);
   color: var(--text);
   text-decoration: none;
   border: 1px solid var(--line);
   border-radius: 6px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
 .card:hover,
@@ -330,8 +400,56 @@ header {
 
 .preview-nav svg,
 .preview-close svg {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.meta .source {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--accent);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta .kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: none;
+  height: 1em;
+  color: #5a5a5a;
+}
+
+.card .meta .kind,
+.preview .meta .kind {
+  margin-left: auto;
+}
+
+.meta .kind svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  flex: none;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -339,48 +457,35 @@ header {
   stroke-linejoin: round;
 }
 
-.meta {
+.date {
   display: flex;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin: 0;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0.25rem 0 0;
   color: var(--muted);
-  font-family: var(--display);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
 }
 
-.meta .accent {
-  color: var(--accent);
-}
-
-.meta .source {
+.date .author {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.meta .kind {
+.date > span:last-child {
   flex: none;
 }
 
 .card h2 {
-  margin: 0.35rem 0 0;
+  margin: 1rem 0 0;
   font-family: var(--display);
-  font-size: 1.35rem;
+  font-size: 1rem;
   font-weight: 600;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   overflow: hidden;
-}
-
-.date {
-  margin: 0.25rem 0 0;
-  color: var(--muted);
-  font-size: 0.8rem;
 }
 
 .card img {
@@ -390,6 +495,7 @@ header {
   flex: none;
   object-fit: cover;
   margin-top: 0.65rem;
+  border-radius: 6px;
 }
 
 .preview-backdrop {
@@ -432,7 +538,7 @@ header {
 }
 
 .preview h2 {
-  margin: 0.35rem 0 0;
+  margin: 1rem 0 0;
   font-family: var(--display);
   font-size: 1.6rem;
   font-weight: 600;
@@ -456,6 +562,7 @@ header {
 .preview-excerpt {
   margin: 0.85rem 0 0;
   color: var(--muted);
+  white-space: pre-line;
 }
 
 .preview-body .btn {
@@ -526,7 +633,7 @@ header {
 .btn-link:hover,
 .btn-link:focus-visible,
 .ui-buttons.is-hover .btn-link {
-  text-decoration: underline;
+  color: color-mix(in srgb, var(--accent) 65%, white);
   outline: none;
 }
 
@@ -584,6 +691,11 @@ header {
   height: 1.75rem;
 }
 
+.preview-close svg {
+  width: 18px;
+  height: 18px;
+}
+
 .preview-nav {
   display: flex;
   align-items: center;
@@ -612,8 +724,8 @@ header {
 }
 
 .preview-nav svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 .preview-nav:disabled {
@@ -720,7 +832,7 @@ header {
 
 .type-card-title {
   font-family: var(--display);
-  font-size: 1.35rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
@@ -794,7 +906,7 @@ header {
 }
 
 .ui-doc .force-hover .card-source {
-  text-decoration: underline;
+  color: color-mix(in srgb, var(--accent) 65%, white);
 }
 
 .ui-preview {
