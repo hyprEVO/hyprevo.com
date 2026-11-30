@@ -53,9 +53,9 @@ function failureReason(error: unknown): string {
 }
 
 function kindSummary(items: FeedItem[]): string {
-  const counts: Record<FeedKind, number> = { article: 0, video: 0, post: 0 };
+  const counts: Record<FeedKind, number> = { article: 0, video: 0 };
   for (const item of items) counts[item.kind] += 1;
-  return `${counts.article} articles, ${counts.video} videos, ${counts.post} posts`;
+  return `${counts.article} articles, ${counts.video} videos`;
 }
 
 const entry = process.argv[1] ? pathToFileURL(resolve(process.argv[1])).href : "";

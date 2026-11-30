@@ -13,18 +13,27 @@ export function FeedCard({ item, onOpen }: { item: FeedItem; onOpen: () => void 
         <h2>{item.title}</h2>
         <Byline author={item.kind === "video" ? "" : item.author} date={date} />
         {item.imageUrl ? <img src={item.imageUrl} alt="" /> : null}
+        <span className="btn btn-link card-preview">
+          <PreviewIcon />
+          Preview
+        </span>
       </button>
-      <a
-        className="btn btn-link card-source"
-        href={item.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Open source: ${item.title}`}
-      >
-        Open source
-      </a>
     </article>
   );
+}
+
+function PreviewIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+export function sourceAction(kind: FeedKind): string {
+  if (kind === "video") return "Watch video";
+  return "Read full article";
 }
 
 export function Byline({ author, date }: { author: string; date: string }) {
@@ -53,7 +62,7 @@ export function KindLabel({ kind }: { kind: FeedKind }) {
   );
 }
 
-function KindIcon({ kind }: { kind: FeedKind }) {
+export function KindIcon({ kind }: { kind: FeedKind }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       {kind === "article" && (
@@ -70,7 +79,6 @@ function KindIcon({ kind }: { kind: FeedKind }) {
           <path d="M10 9.5v5l4.5-2.5z" />
         </>
       )}
-      {kind === "post" && <path d="M5 6h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H9l-4 3v-3H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" />}
     </svg>
   );
 }

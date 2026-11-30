@@ -1,4 +1,4 @@
-export type FeedKind = "article" | "video" | "post";
+export type FeedKind = "article" | "video";
 
 export type FeedItem = {
   id: string;

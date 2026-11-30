@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { FeedItem } from "../feed/item";
-import { Byline, formatDate, KindLabel } from "./FeedCard";
+import { Byline, formatDate, KindLabel, sourceAction } from "./FeedCard";
 
 export function Preview({
   item,
@@ -80,10 +80,11 @@ export function Preview({
           ) : item.imageUrl ? (
             <img src={item.imageUrl} alt="" />
           ) : null}
-          {item.excerpt ? <p className="preview-excerpt">{item.excerpt}</p> : null}
           <a className="btn btn-outline" href={item.url} target="_blank" rel="noopener noreferrer">
-            Open source
+            {sourceAction(item.kind)}
+            <ExternalIcon />
           </a>
+          {item.excerpt ? <Excerpt text={item.excerpt} /> : null}
         </div>
         <div className="preview-navs">
           <button
@@ -108,6 +109,20 @@ export function Preview({
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+function Excerpt({ text }: { text: string }) {
+  const paragraphs = text
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  return (
+    <div className="preview-excerpt">
+      {paragraphs.map((paragraph, index) => (
+        <p key={index}>{paragraph}</p>
+      ))}
     </div>
   );
 }
@@ -154,6 +169,16 @@ export function CloseIcon() {
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M7 7l10 10" />
       <path d="M17 7 7 17" />
+    </svg>
+  );
+}
+
+export function ExternalIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M14 5h5v5" />
+      <path d="M19 5 10 14" />
+      <path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5" />
     </svg>
   );
 }

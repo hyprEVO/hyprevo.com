@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import type { FeedItem } from "../feed/item";
+import { TypeFilters } from "./App";
 import { Byline, FeedCard, KindLabel } from "./FeedCard";
-import { ArrowIcon, CloseIcon } from "./Preview";
+import { ArrowIcon, CloseIcon, ExternalIcon } from "./Preview";
 import { Nav } from "./Nav";
 
 const frame =
@@ -101,7 +102,7 @@ export function UiPage() {
           </p>
           <p className="date">Manrope, 0.8rem. Date.</p>
           <p className="type-nav">Space Grotesk, 0.68rem, uppercase. Previous item</p>
-          <p className="type-cta">Space Grotesk, uppercase. Open source</p>
+          <p className="type-cta">Space Grotesk, uppercase. Read full article</p>
         </div>
       </section>
 
@@ -162,31 +163,19 @@ export function UiPage() {
 
       <section>
         <h2>Controls</h2>
-        <div className="ui-row">
-          <div>
-            <p className="ui-label">Rest</p>
-            <div className="filters">
-              <label>
-                Filter
-                <select defaultValue="all">
-                  <option value="all">All</option>
-                  <option value="article">Article</option>
-                  <option value="video">Video</option>
-                </select>
-              </label>
-            </div>
-          </div>
-          <div className="force-hover">
-            <p className="ui-label">Hover</p>
-            <div className="filters">
-              <label>
-                Filter
-                <select defaultValue="all">
-                  <option value="all">All</option>
-                </select>
-              </label>
-            </div>
-          </div>
+        <div className="filters">
+          <TypeFilters
+            selected={["article"]}
+            onAll={() => undefined}
+            onToggle={() => undefined}
+          />
+          <label className="sort">
+            Sort
+            <select defaultValue="newest">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </label>
         </div>
         <p className="status">Could not read the feed.</p>
         <p className="empty">No results.</p>
@@ -220,13 +209,15 @@ export function UiPage() {
             <h2>Preview title, Space Grotesk</h2>
             <Byline author={sample.author} date="11/27/2026" />
             <img src={frame} alt="" />
-            <p className="preview-excerpt">{sample.excerpt}</p>
             <a className="btn btn-outline" href="https://example.com">
-              Open source
+              Read full article
+              <ExternalIcon />
             </a>
             <a className="btn btn-outline force-hover" href="https://example.com">
-              Open source hover
+              Read full article hover
+              <ExternalIcon />
             </a>
+            <p className="preview-excerpt">{sample.excerpt}</p>
           </div>
           <div className="preview-navs">
             <button type="button" className="preview-nav prev" disabled>
