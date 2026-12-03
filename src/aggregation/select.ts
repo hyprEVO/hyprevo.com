@@ -1,6 +1,7 @@
 import type { FeedItem } from "../feed/item.ts";
 
-export const FEED_LIMIT = 500;
+export const SOURCE_LIMIT = 50;
+export const FEED_LIMIT = 1000;
 
 export function select(items: FeedItem[]): { items: FeedItem[]; capDropped: number } {
   const byUrl = new Map<string, FeedItem>();
@@ -10,15 +11,33 @@ export function select(items: FeedItem[]): { items: FeedItem[]; capDropped: numb
     byUrl.set(item.url, item);
   }
 
-  const ordered = [...byUrl.values()].sort((a, b) => {
-    if (a.publishedAt === b.publishedAt) return 0;
-    if (!a.publishedAt) return 1;
-    if (!b.publishedAt) return -1;
-    return b.publishedAt.localeCompare(a.publishedAt);
-  });
+  const bySource = new Map<string, FeedItem[]>();
+  for (const item of byUrl.values()) {
+    // A brand can publish articles and videos. Each feed keeps its own 50.
+    const key = `${item.sourceName}\0${item.kind}`;
+    const group = bySource.get(key) ?? [];
+    group.push(item);
+    bySource.set(key, group);
+  }
 
+  const capped: FeedItem[] = [];
+  let capDropped = 0;
+  for (const group of bySource.values()) {
+    group.sort(byNewest);
+    capped.push(...group.slice(0, SOURCE_LIMIT));
+    capDropped += Math.max(0, group.length - SOURCE_LIMIT);
+  }
+
+  capped.sort(byNewest);
   return {
-    items: ordered.slice(0, FEED_LIMIT),
-    capDropped: Math.max(0, ordered.length - FEED_LIMIT),
+    items: capped.slice(0, FEED_LIMIT),
+    capDropped: capDropped + Math.max(0, capped.length - FEED_LIMIT),
   };
+}
+
+function byNewest(a: FeedItem, b: FeedItem): number {
+  if (a.publishedAt === b.publishedAt) return 0;
+  if (!a.publishedAt) return 1;
+  if (!b.publishedAt) return -1;
+  return b.publishedAt.localeCompare(a.publishedAt);
 }

@@ -36,10 +36,14 @@ export async function buildFeed(): Promise<boolean> {
   }
 
   const merged = merge(stored, incoming);
-  const selected = select(merged.items);
+  const names = new Set(roster.map((source) => source.name));
+  const onRoster = merged.items.filter((item) => names.has(item.sourceName));
+  const removed = merged.items.length - onRoster.length;
+  const selected = select(onRoster);
   await writeStore(STORE_PATH, selected.items);
 
   for (const failure of failures) console.log(failure);
+  if (removed > 0) console.log(`Removed ${removed} from sources no longer on the roster`);
   console.log(`Added ${merged.added}, updated ${merged.updated}, dropped ${selected.capDropped}`);
   console.log(`Store: ${selected.items.length} items (${kindSummary(selected.items)})`);
   console.log(STORE_PATH);

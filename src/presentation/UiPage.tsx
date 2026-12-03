@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import type { FeedItem } from "../feed/item";
-import { TypeFilters } from "./App";
+import { RefreshButton, TypeFilters } from "./App";
 import { Byline, FeedCard, KindLabel } from "./FeedCard";
 import { ArrowIcon, CloseIcon, ExternalIcon } from "./Preview";
 import { Nav } from "./Nav";
@@ -169,13 +169,16 @@ export function UiPage() {
             onAll={() => undefined}
             onToggle={() => undefined}
           />
-          <label className="sort">
-            Sort
-            <select defaultValue="newest">
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-            </select>
-          </label>
+          <div className="filter-tools">
+            <label className="sort">
+              Sort
+              <select defaultValue="newest">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+              </select>
+            </label>
+            <RefreshButton />
+          </div>
         </div>
         <p className="status">Could not read the feed.</p>
         <p className="empty">No results.</p>

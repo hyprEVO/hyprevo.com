@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FeedItem } from "../feed/item";
 import { Byline, formatDate, KindLabel, sourceAction } from "./FeedCard";
 
@@ -19,6 +19,8 @@ export function Preview({
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const [excerpt, setExcerpt] = useState<string | null>(null);
+  const [excerptFailed, setExcerptFailed] = useState(false);
 
   useEffect(() => {
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -43,6 +45,23 @@ export function Preview({
 
   useEffect(() => {
     if (bodyRef.current) bodyRef.current.scrollTop = 0;
+  }, [item.id]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setExcerpt(null);
+    setExcerptFailed(false);
+    fetch(`/feed/excerpt?id=${encodeURIComponent(item.id)}`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(String(response.status));
+        return response.json() as Promise<{ excerpt?: string }>;
+      })
+      .then((body) => setExcerpt(body.excerpt ?? ""))
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+        setExcerptFailed(true);
+      });
+    return () => controller.abort();
   }, [item.id]);
 
   const date = formatDate(item.publishedAt);
@@ -84,7 +103,13 @@ export function Preview({
             {sourceAction(item.kind)}
             <ExternalIcon />
           </a>
-          {item.excerpt ? <Excerpt text={item.excerpt} /> : null}
+          {excerpt ? <Excerpt text={excerpt} /> : null}
+          {excerpt === null && !excerptFailed ? (
+            <p className="preview-excerpt" role="status">
+              Loading excerpt
+            </p>
+          ) : null}
+          {excerptFailed ? <p className="preview-excerpt">Could not load the excerpt.</p> : null}
         </div>
         <div className="preview-navs">
           <button

@@ -26,9 +26,12 @@ export function App() {
   const [sort, setSort] = useState<SortOrder>("newest");
   const [shownSort, setShownSort] = useState<SortOrder>("newest");
   const [previewId, setPreviewId] = useState<string | null>(null);
+  const [refreshing, setRefreshing] = useState(false);
 
-  useEffect(() => {
-    fetch("/feed.json")
+  function reload(signal?: AbortSignal) {
+    setRefreshing(true);
+    setFailed(false);
+    fetch("/feed.json", { cache: "no-store", signal })
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));
         return response.json() as Promise<FeedItem[]>;
@@ -37,10 +40,21 @@ export function App() {
         setItems(next);
         setReady(true);
       })
-      .catch(() => {
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "AbortError") return;
         setFailed(true);
         setLoading(false);
+      })
+      .finally(() => {
+        if (signal?.aborted) return;
+        setRefreshing(false);
       });
+  }
+
+  useEffect(() => {
+    const controller = new AbortController();
+    reload(controller.signal);
+    return () => controller.abort();
   }, []);
 
   useEffect(() => {
@@ -94,22 +108,28 @@ export function App() {
             onAll={() => choose(feedKinds.map((option) => option.value))}
             onToggle={(kind) => choose(selected.length === 1 && selected[0] === kind ? [] : [kind])}
           />
-          <label className="sort">
-            Sort
-            <select value={sort} onChange={(event) => chooseSort(event.target.value as SortOrder)}>
-              {sortOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="filter-tools">
+            <label className="sort">
+              Sort
+              <select value={sort} onChange={(event) => chooseSort(event.target.value as SortOrder)}>
+                {sortOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <RefreshButton busy={refreshing} onClick={() => reload()} />
+          </div>
         </section>
         {failed ? <p className="status">Could not read the feed.</p> : null}
-        <div className={loading ? "feed is-loading" : "feed"} aria-busy={loading}>
-          {loading ? (
+        <div className={loading || refreshing ? "feed is-loading" : "feed"} aria-busy={loading || refreshing}>
+          {loading || refreshing ? (
             <div className="feed-loading" role="status">
-              <span className="spinner" aria-hidden="true" />
+              <span className="spinner" aria-hidden="true">
+                <span className="spinner-ring" />
+                <img src="/icon.svg" alt="" />
+              </span>
               <span className="sr-only">Loading feed</span>
             </div>
           ) : null}
@@ -165,6 +185,24 @@ export function TypeFilters({
         </button>
       ))}
     </div>
+  );
+}
+
+export function RefreshButton({ busy = false, onClick }: { busy?: boolean; onClick?: () => void }) {
+  return (
+    <button type="button" className="filter-kind refresh" onClick={onClick} disabled={busy} aria-busy={busy}>
+      <RefreshIcon />
+      Refresh
+    </button>
+  );
+}
+
+function RefreshIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+      <path d="M21 3v6h-6" />
+    </svg>
   );
 }
 

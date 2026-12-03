@@ -12,7 +12,7 @@ export function FeedCard({ item, onOpen }: { item: FeedItem; onOpen: () => void 
         </p>
         <h2>{item.title}</h2>
         <Byline author={item.kind === "video" ? "" : item.author} date={date} />
-        {item.imageUrl ? <img src={item.imageUrl} alt="" /> : null}
+        {item.imageUrl ? <img src={item.imageUrl} alt="" loading="lazy" decoding="async" /> : null}
         <span className="btn btn-link card-preview">
           <PreviewIcon />
           Preview
