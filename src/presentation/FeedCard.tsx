@@ -1,4 +1,24 @@
+import { useState } from "react";
 import type { FeedItem, FeedKind } from "../feed/item";
+
+const FALLBACK_SRC = "/fallback.jpg";
+
+export function CoverImage({ src, loading = "lazy" }: { src?: string; loading?: "lazy" | "eager" }) {
+  const [failedSrc, setFailedSrc] = useState<string | undefined>();
+  const missing = !src || failedSrc === src;
+
+  return (
+    <img
+      src={missing ? FALLBACK_SRC : src}
+      alt=""
+      loading={loading}
+      decoding="async"
+      onError={() => {
+        if (src && failedSrc !== src) setFailedSrc(src);
+      }}
+    />
+  );
+}
 
 export function FeedCard({ item, onOpen }: { item: FeedItem; onOpen: () => void }) {
   const date = formatDate(item.publishedAt);
@@ -12,7 +32,7 @@ export function FeedCard({ item, onOpen }: { item: FeedItem; onOpen: () => void 
         </p>
         <h2>{item.title}</h2>
         <Byline author={item.kind === "video" ? "" : item.author} date={date} />
-        {item.imageUrl ? <img src={item.imageUrl} alt="" loading="lazy" decoding="async" /> : null}
+        <CoverImage src={item.imageUrl} />
         <span className="btn btn-link card-preview">
           <PreviewIcon />
           Preview

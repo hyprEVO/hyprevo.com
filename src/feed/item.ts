@@ -1,5 +1,7 @@
 export type FeedKind = "article" | "video";
 
+export type FeedRoster = "games" | "ai" | "tech";
+
 export type FeedItem = {
   id: string;
   kind: FeedKind;

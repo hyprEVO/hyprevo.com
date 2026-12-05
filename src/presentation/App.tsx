@@ -1,19 +1,19 @@
-import { useEffect, useState } from "react";
-import type { FeedItem, FeedKind } from "../feed/item";
+import { useEffect, useRef, useState } from "react";
+import { feedFileName } from "../feed/files";
+import type { FeedItem, FeedKind, FeedRoster } from "../feed/item";
 import { FeedCard, KindIcon } from "./FeedCard";
 import { Preview } from "./Preview";
-
-type SortOrder = "newest" | "oldest";
 
 const feedKinds = [
   { value: "article", label: "Articles" },
   { value: "video", label: "Videos" },
 ] as const satisfies readonly { value: FeedKind; label: string }[];
 
-const sortOptions: { value: SortOrder; label: string }[] = [
-  { value: "newest", label: "Newest first" },
-  { value: "oldest", label: "Oldest first" },
-];
+const feedRosters = [
+  { value: "games", label: "Games" },
+  { value: "ai", label: "AI" },
+  { value: "tech", label: "Tech" },
+] as const satisfies readonly { value: FeedRoster; label: string }[];
 
 export function App() {
   const initialKinds = feedKinds.map((option) => option.value);
@@ -23,21 +23,26 @@ export function App() {
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<FeedKind[]>(initialKinds);
   const [shownSelected, setShownSelected] = useState<FeedKind[]>(initialKinds);
-  const [sort, setSort] = useState<SortOrder>("newest");
-  const [shownSort, setShownSort] = useState<SortOrder>("newest");
+  const [roster, setRoster] = useState<FeedRoster>("games");
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const rosterRef = useRef(roster);
+  const loadRef = useRef<AbortController | null>(null);
+  rosterRef.current = roster;
 
-  function reload(signal?: AbortSignal) {
+  function reload(next: FeedRoster = rosterRef.current) {
+    loadRef.current?.abort();
+    const controller = new AbortController();
+    loadRef.current = controller;
     setRefreshing(true);
     setFailed(false);
-    fetch("/feed.json", { cache: "no-store", signal })
+    fetch(`/${feedFileName(next)}`, { cache: "no-store", signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));
         return response.json() as Promise<FeedItem[]>;
       })
-      .then((next) => {
-        setItems(next);
+      .then((nextItems) => {
+        setItems(nextItems);
         setReady(true);
       })
       .catch((error: unknown) => {
@@ -46,15 +51,14 @@ export function App() {
         setLoading(false);
       })
       .finally(() => {
-        if (signal?.aborted) return;
+        if (controller.signal.aborted) return;
         setRefreshing(false);
       });
   }
 
   useEffect(() => {
-    const controller = new AbortController();
-    reload(controller.signal);
-    return () => controller.abort();
+    reload("games");
+    return () => loadRef.current?.abort();
   }, []);
 
   useEffect(() => {
@@ -68,26 +72,27 @@ export function App() {
         return;
       }
       setShownSelected(selected);
-      setShownSort(sort);
       setLoading(false);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [ready, loading, selected, sort]);
+  }, [ready, loading, selected]);
 
   function choose(next: FeedKind[]) {
     setSelected(next);
     if (!sameKinds(next, shownSelected)) setLoading(true);
   }
 
-  function chooseSort(next: SortOrder) {
-    setSort(next);
-    if (next !== shownSort) setLoading(true);
+  function chooseRoster(next: FeedRoster) {
+    rosterRef.current = next;
+    setRoster(next);
+    setLoading(true);
+    reload(next);
   }
 
   const visible = items
     .filter((item) => shownSelected.includes(item.kind))
-    .sort((a, b) => comparePublished(a.publishedAt, b.publishedAt, shownSort));
+    .sort((a, b) => comparePublished(a.publishedAt, b.publishedAt));
   const previewIndex = visible.findIndex((item) => item.id === previewId);
   const preview = previewIndex >= 0 ? visible[previewIndex] : undefined;
 
@@ -109,16 +114,7 @@ export function App() {
             onToggle={(kind) => choose(selected.length === 1 && selected[0] === kind ? [] : [kind])}
           />
           <div className="filter-tools">
-            <label className="sort">
-              Sort
-              <select value={sort} onChange={(event) => chooseSort(event.target.value as SortOrder)}>
-                {sortOptions.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <FeedSelect value={roster} onChange={chooseRoster} />
             <RefreshButton busy={refreshing} onClick={() => reload()} />
           </div>
         </section>
@@ -144,6 +140,7 @@ export function App() {
       </div>
       {preview ? (
         <Preview
+          roster={roster}
           item={preview}
           hasPrevious={previewIndex > 0}
           hasNext={previewIndex < visible.length - 1}
@@ -188,6 +185,24 @@ export function TypeFilters({
   );
 }
 
+export function FeedSelect({ value, onChange }: { value?: FeedRoster; onChange?: (roster: FeedRoster) => void }) {
+  return (
+    <label className="feed-picker">
+      Feed
+      <select
+        {...(value === undefined ? { defaultValue: "games" } : { value })}
+        onChange={(event) => onChange?.(event.target.value as FeedRoster)}
+      >
+        {feedRosters.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
 export function RefreshButton({ busy = false, onClick }: { busy?: boolean; onClick?: () => void }) {
   return (
     <button type="button" className="filter-kind refresh" onClick={onClick} disabled={busy} aria-busy={busy}>
@@ -220,10 +235,9 @@ function sameKinds(a: readonly FeedKind[], b: readonly FeedKind[]): boolean {
   return a.length === b.length && a.every((kind, index) => kind === b[index]);
 }
 
-function comparePublished(a: string, b: string, order: SortOrder): number {
+function comparePublished(a: string, b: string): number {
   if (a === b) return 0;
   if (!a) return 1;
   if (!b) return -1;
-  const diff = a.localeCompare(b);
-  return order === "oldest" ? diff : -diff;
+  return b.localeCompare(a);
 }

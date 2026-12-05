@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import type { FeedItem } from "../feed/item";
-import { Byline, formatDate, KindLabel, sourceAction } from "./FeedCard";
+import type { FeedItem, FeedRoster } from "../feed/item";
+import { Byline, CoverImage, formatDate, KindLabel, sourceAction } from "./FeedCard";
 
 export function Preview({
+  roster,
   item,
   hasPrevious,
   hasNext,
@@ -10,6 +11,7 @@ export function Preview({
   onPrevious,
   onNext,
 }: {
+  roster: FeedRoster;
   item: FeedItem;
   hasPrevious: boolean;
   hasNext: boolean;
@@ -51,7 +53,7 @@ export function Preview({
     const controller = new AbortController();
     setExcerpt(null);
     setExcerptFailed(false);
-    fetch(`/feed/excerpt?id=${encodeURIComponent(item.id)}`, { signal: controller.signal })
+    fetch(`/feed/excerpt?roster=${roster}&id=${encodeURIComponent(item.id)}`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));
         return response.json() as Promise<{ excerpt?: string }>;
@@ -62,7 +64,7 @@ export function Preview({
         setExcerptFailed(true);
       });
     return () => controller.abort();
-  }, [item.id]);
+  }, [item.id, roster]);
 
   const date = formatDate(item.publishedAt);
   const videoId = item.kind === "video" ? youtubeId(item.url) : undefined;
@@ -96,9 +98,9 @@ export function Preview({
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
-          ) : item.imageUrl ? (
-            <img src={item.imageUrl} alt="" />
-          ) : null}
+          ) : (
+            <CoverImage src={item.imageUrl} loading="eager" />
+          )}
           <a className="btn btn-outline" href={item.url} target="_blank" rel="noopener noreferrer">
             {sourceAction(item.kind)}
             <ExternalIcon />
