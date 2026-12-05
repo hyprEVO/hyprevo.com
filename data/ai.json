@@ -1,5 +1,82 @@
 [
   {
+    "id": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts",
+    "kind": "article",
+    "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+    "sourceName": "TechCrunch AI",
+    "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts",
+    "publishedAt": "2026-12-05T18:51:03.000Z",
+    "author": "Anthony Ha",
+    "excerpt": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Media & Entertainment"
+      },
+      {
+        "kind": "topic",
+        "name": "YouTube"
+      }
+    ]
+  },
+  {
+    "id": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall",
+    "kind": "article",
+    "title": "Jensen Huang does not recall",
+    "sourceName": "TechCrunch AI",
+    "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall",
+    "publishedAt": "2026-12-05T16:45:11.000Z",
+    "author": "Anthony Ha",
+    "excerpt": "Nvidia CEO Jensen Huang said, “I do not recall” 138 times and “I don’t know” 122 times during his closed door congressional testimony.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Government & Policy"
+      },
+      {
+        "kind": "topic",
+        "name": "Jensen Huang"
+      },
+      {
+        "kind": "topic",
+        "name": "nvidia"
+      }
+    ]
+  },
+  {
+    "id": "https://theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
+    "kind": "article",
+    "title": "How to train your robot, with Odyssey CEO Oliver Cameron",
+    "sourceName": "The Verge AI",
+    "url": "https://theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
+    "publishedAt": "2026-12-05T15:00:00.000Z",
+    "author": "Nilay Patel",
+    "excerpt": "We have a fun episode of Decoder today — a live taping we did at the AWS re:Invent conference with Oliver Cameron. He’s the CEO of Odyssey, an AI company building what are known as world models that can control robots and other mechanical devices in the real world.\nOliver spent years working on self-driving cars, and you’ll hear him say he thinks the industry went about them all wrong — that the systems used for self-driving are pretty narrow. And world models trained on vast amounts of video would be much more robust, the same way large language models trained on vast amounts of text are much more flexible than traditional software.\nAs Oliver sees it, this could be the secret to unlocking a robotic explosion, and the market for the video data to train these world models is enormous and growing. After our talk, a data vendor literally snuck backstage to pitch Oliver on sourcing whatever video data he wanted at a rate of $100 per hour of video, which apparently is quite high. It was a remarkable scene.\nOf course, I also had a lot of questions about what it might mean to build robots like this. There’s the obvious Terminator scenario, but also more prosaic safety and alignment concerns, especially for robots in the home.\nI also wanted to know where the compute for these robots would live, what other kinds of technologies we’d need to invent to make this work, and whether any of this is possible in our current political climate given that most of the world’s robots are currently made in China.\nOliver was game to go deep on all of it. We ended by talking about what a computer might even look like in five years. It was some real Decoder stuff.\nBefore we get going, do me a favor and subscribe to Decoder on YouTube, where we put out new episodes every Monday and Thursday.\nOkay: Odyssey CEO Oliver Cameron. Here we go.\nThis interview has been lightly edited by length and clarity.\nHey, everybody. I am very excited to welcome to the stage Oliver Cameron, the CEO of Odyssey.\nIt’s great to see you.\nAll right. I have so many questions for you.\nLet’s begin.\nWhen are the robots going to take all of our jobs, Oliver?\nWhen are the robots going to take all of our jobs? Hard to put a timeline. I come from driverless cars.\nWe got into a lot of trouble putting dates on things. But I guess one way to look at it would be to look at the data sets that these models are training on and say, ‘’If you were to inspect 10,000 feet, all these data sets, what tasks are these models learning?” I guess if you looked enough at all those tasks, you’d probably assume it’s going to happen pretty soon.\nSo you did come from driverless cars. You were at Cruise?\nVP of product at Cruise.\nThis is the comparison that’s in my mind as I sat down to prepare to have a conversation with you. We did go through a pretty rough journey to, I don’t know, Zoox cars driving around Vegas.\nIt’s still jagged. They can’t do everything, but we’ve arrived at a place where you can see there’s an inflection point in driverless cars. World models are in the same kind of pathway, right?\nMm-hmm.\nMake the comparison. How should I evaluate what a world model that can control any arbitrary robot is and how close we are to that to the pathway we took to a different set of technologies that might be able to drive a car?\nWith hindsight, we have been building driverless cars all wrong.\nYeah?\nArguably [we’ve been building] all robots all wrong for a long period of time. I don’t blame people because it was just what was known at the time, but if somehow now we could wipe from our memory self-driving cars and say, “With today’s technology, how would we build a car that can drive by itself?” it would definitely not be how they’re currently architected, albeit they’re still amazing and incredible things.\nI think we’d probably say, “How do we humans drive cars?” We grow up. We go through 17 years of experience. We fall over. We make mistakes. We watch our parents drive. We learn rules. We learn fear. We learn all these concepts, and then we get behind the wheel of a car for 30 hours.\nVerge subscribers, don’t forget you get exclusive access to ad-free Decoder wherever you get your podcasts. Head here . Not a subscriber? You can sign up here .\nSo how could an intelligence replicate that sort of behavior? If you were to look at a self-driving car today, what it really is, is effectively an intelligence that only knows how to drive and needs to be fed hundreds of thousands of hours of driving to drive a car, and it can’t do anything else, and it gets stuck in dumb situations from time to time.\nWhat this really represents is that most of robotics, most physical AI historically has been very narrow. You teach these models very narrow concepts. They learn the narrow concepts, but they miss the broader picture. World models really represent this idea that you can build a general physical intelligence, a very generally capable technology that has this broad understanding of the world. You can then place that into any physical embodiment, whether that’s a car, a robot, a humanoid, a drone, and it knows what to do and knows how to act.\nLet’s talk about Odyssey in that context. This is your company. You started it. Explain what the mission is. You started with building entertainment products and video models. You pivoted to world models. Talk about how you ended up at world models, and then specifically, for this audience, how the world model is different from the standard LLM models that we’re all familiar with at this point.\nOur mission is to learn about the world to better it. There is something about the world that we exist in that’s really fascinating, really beautiful, and amazing. If we just can learn it in a machine, that’s going to produce really interesting breakthroughs, scientific breakthroughs, cultural breakthroughs even, who knows?\nThat’s our mission. That’s why we wake up every day. And our company got started with this idea that in driverless cars, we trained these relatively narrow models that could predict the world, that could predict the actions of humans in the world.\nThat just seemed really cool, and these were what we’d now refer to as early world models, narrow world models. One of the beliefs we had is that that should be a general-purpose technology, that you could expand these narrow models to become more general. And at the time, 2023, it felt like industries like gaming, entertainment and education would be benefited by world models.\nI think as we’ve grown the capabilities of these models, advanced them, we’ve just seen that inside them is all this knowledge and all of these potential new applications beyond just those. Now, we’re very much focused on those, but more increasingly on physical artificial intelligence.\nAt this point we’re in an era of the large language model. We’ve ingested the internet. We’ve taken all the copyrighted work in the world, and we put it in these models, and we can do next-token prediction for words and images to do multimodal reasonably well.\nWe can write a lot of software code. We can solve the Riemann hypothesis. A world model seems notably different to me. You can take any arbitrary mechanical device and control it to some amount of precision in the real world. How is the training of that different, and then how is the architecture of the model itself different?\nA language model, of course, learns from lots of text that exists on the internet and beyond, and a world model learns from lots of video. What a world model is learning during training time is what happens to that video over time, and if this video is of the world, then what it’s learning is how the world itself evolves over time.\nSo take this bottle: I won’t do this, but if I was to push it over and there was a video of that, what is the model learning? It’s learning that I am a human, that I’m strong enough to push this bottle, that if I push it with this much force and it falls this way, gravity’s going to take it from here and it’s going to fall to the ground.\nIs it doing frame by frame analysis?\nYes, correct.\nTo say, “Okay, the bottle has moved this amount of time in this many frames.”\nBetween this frame and this frame, what’s changed?\nYeah.\nIt learns all the patterns that exist in that change, and then what that can be used for after you train that model is to provide the model with what the world currently looks like and say, “Here’s an action I want to take.”\n[For example, say] I’m a robot now. I’m a humanoid. My action is I want to pick up this glass cup here, and what it’s going to predict is that action taking place and the consequences of the action and if the action is successful. And then it’s going to simulate that and roll that out, and what that really means is that you have this physical intelligence in the brain of a robot that can predict the consequences of its actions, and it’s trained directly on what the world is and how it unfolds over time.\nWe believe it is this physical intelligence that understands the world, understands how it changes and has the capability of interacting within it.\nAnd you’ve trained three generations of a world model, right?\nYeah.\nYou’re on Odyssey-3?\nYeah.\nWhat does that training look like? Where are you getting the data sets from? How compute intensive is it?\nInternet skill video, plus there is this marketplace of physical AI data companies that are—\nI’m sorry, what is a physical AI data company?\nThat’s a strange term, I know. But in the last year, this almost new industry has sprouted of all of these companies that, to put it very simply, are putting cameras on people and — dystopian, I know — recording the tasks that they do.\nSo take, I don’t know, a factory worker on a factory line. It’s recording from the perspective of the human, what they’re doing with their hands, the tasks that they’re doing, and that is one piece of training data that makes its way into models like ours. You sum all this up and what you have is this sort of gargantuan data set of the world from every angle you can think of. It’s tasks of humans, environments that humans are in, physics simulations — just everything that you could possibly want to describe.\nTo me, this is an example of the comparison with lived experience. If we were to somehow be able to inspect our lived experience, I think it would look a lot like the data sets that these models are being trained on.\nI’m trying to imagine my lived experience of, like, “I really hate unloading the dishwasher.” This is useful information for a company that wants to be worth many, many millions of dollars. I think all you would get from me is, “I truly hate doing this task.”\nMake the comparison for me to the pathway that LLMs took, and then again to cars. Because I think we can experience the cars, but it feels like the cars are brittle in very specific ways.\nYes.\nAnd you are describing something that might not be so brittle. With LLMs, we did next-token prediction. We got to, I don’t know, GPT-3. Everyone thought the computer was alive for five minutes.\nBing tried to make out with my friend Kevin Roose on the front page of The New York Times — a very important moment for me personally as a consumer of The Times and Kevin’s friend. Then we did reinforcement learning. We built harnesses to get to agents. Are these all the same techniques you will use?\nYeah.\nBecause reinforcement learning for cars was like you had a safety driver.\nRight, right.\nMake the comparison here.\nThey’re two totally different technological paths. In the driverless car example, and it’s a safety-critical system, it somewhat makes sense to say you have your input of your senses, and then you have this array of different models for different tasks. You have your perception model, your planning model, your prediction model, and each step of the way, really those models are implementing a bunch of heuristics of what the world looks like, how to behave and those sorts of things.\nYou get this very… not quite deterministic system, but a more predictable system. And then you have steering commands that come out the other side. It is sort of very robotic, but not very intelligent. That’s driverless cars.\nThen language models are really what we would refer to as end-to-end systems. You put in text, big model outcomes text on the other side, and there are a whole bunch of capabilities that have been pioneered, reasoning, scaling, post-training, reinforcement learning and so on. World models get to benefit that sort of tech tree, too.\nThere’ll be in the next six months a reasoning equivalent for world models. Should world models reason in physics and dynamics instead of text? Probably. We’re already on the journey of scale. World models are very tiny relative to language models today, and so we’re going to scale these things up to much bigger proportions.\nWe already implement mid post-training reinforcement learning to these models today. Everything’s just going faster and faster because—\nWhat does reinforcement training look like in this context? Is it when the robot falls over and you say, “Bad job”? How does that work exactly?\nNot quite. There are definitely interesting research paths to have real-world feedback loops. A robot does a dumb thing, it learns from that, repeat. But you’ll find obviously that in the physical world, that loop is really slow. If GPT had to do their [reinforcement learning] in the physical world, that would take forever to do it.\nSo it’s lots of stuff like how you can encourage the right rewards for these models. For example, we want to reward physics accuracy. How can we encourage a world model to be increasingly physics accurate? And what I mean by that is the model truly learning physics. You can expose it to environments, and those environments have rewards for physics. Even more rudimentary things like exposing it to properly written text.\nAt its base level, maybe it’s not good at imagining text, but if you expose it to a reward of better text, it can learn those things.\nOne of the things I’m really interested about, we’re in the middle of an endless debate about AI safety. Dario Amodei just published another blog post saying we should slow down.\nI saw.\nWhich he mostly does whenever Google gets ahead. Just going to lay that out.\nMaybe.\nI know Mustafa Suleyman, CEO of Microsoft AI, who has been on Decoder several times, and what he will tell you is control is the most important thing right now, and we need interpretability.\nYep.\n[Mustafa says] we should not allow models to speak in neuralese. You’re saying maybe world models shouldn’t reason in words. They should reason in physics or something else. How would you provide for interpretability in this context?\nI think that it’s important to know what world models are trained to do and what language models are trained to do and how they differ in that. How I think of this is that in our heads, we have cognitive intelligence and we have a world model, and the world model is kind of like our muscle memory. When you’re driving a car, you don’t think about driving a car. You just naturally have this incident.\nYou’re in a flow state.\nIn a flow state.\nMusic on.\nYou just know how to do it, right?\nYeah.\nIt’s very natural, but there are certain cognitive tasks where you have to say, “Okay, stop. Think about this. I’m going to reason through this. I’m going to think through this.” If you train a language model on lots of tasks that look like cyber attacks and that look like dangerous things, and then you allow models to reason and neuralese or whatever, that’s a very dangerous model.\nI think a world model’s training objective, on the other hand, is just different. We shouldn’t necessarily think of them as having the same risk profiles. But there are definitely risk profiles to world models. This is physical intelligence — it’s with us all, it’s physically in your proximity. It could do dangerous things.\nYeah. I feel like the danger of the Terminator scenario is much higher.\nYeah. Just because it’s physical.\nYeah.\nIt can manifest. We can’t just turn off the data center and everything disappears, there’s a physical robot here, although kill switches are becoming a thing and so on.\nIt’s a really important and necessary new frontier of research into the safety of physical systems. Driverless cars were a great starting point for that. The complexity of deploying a car that can drive 60 to 70 miles an hour in proximity to other humans, that’s been done. We have some prior. But these are now becoming more general systems, more intelligent systems. We have to figure that out.\nI want to take one minute and ask you the Decoder questions and then I want to talk about putting all this into practice. How many people is Odyssey today?\nJust over 80 people.\nAI labs are some of the most interestingly structured companies in the entire world. How have you structured Odyssey?\nBy interesting, you mean weird or—\nWeird.\nWeird.\nTruly, it’s like one guy, 50 agents, another guy.\n[Laughs] It’s true. It is exactly what’s happening. I wrote a memo called “Agents as Employees” very recently. So we may be one of the weird labs. What we have structurally is we have what we call frontier research, we have foundation model research and we have applied research. They all do things like they sound.\nFrontier research is working on very long time horizons. It’s working on very novel techniques, things like reasoning, for example. The foundation model research team is focused on how we can build a factory of foundation models that get increasingly capable over time. How can we scale these models to epic proportions? Applied research says these models are already really good at certain things, so let’s get that now into the hands of customers and have real world impact. Culturally, maybe we’re a little strange, but I think we’re also got a great bunch of folks.\nOf the 80 people, how is the split between those two tasks? How many people are on long-range stuff and how many people are trying to make it practical today?\nOn the research team it’s probably almost an even split among all three.\nThere is a ferocious competition for AI talent in this world. Is it just that “come work on robots” is a better pitch than “build the next vertical for Claude”?\nNo, I don’t think so. There’s also been this incredible explosion of physical intelligence companies. What is important is that if folks want to do actual novel research that they’ll look back on, I don’t know, 20, 30, 40 years from now and say, “I was a part of that,” they have to be in a place and environment where they can actually do those types of research bets.\nWe’ve got a good track record of providing that. There are going to be many places you can go work on language models, you can go work on tuning this model to deploy it and they’re cool companies. There are very few places where you can go work on general world models that learn reality and physics and crazy stuff.\nThe other Decoder question I ask everybody is about decisions. You have an awful lot of decisions to make at the bleeding edge of society and culture and then just running a company, raising money and spending it. How do you make decisions? What’s your framework?\nHow do I make decisions?\n“I ask the AI.”\nNo, no, increasingly not. No, I think earlier in my career, everything was an existential decision. Do or die. We’ve got to get this right. Your mind is in overdrive. Increasingly as I’ve aged a little bit, I think it’s important to have this understanding of what decisions are truly a one way door. You cannot come back from it. It’s so important that you have to get it right. Versus, “This decision is important, but let’s see what the team thinks. Let’s in fact encourage them to make a decision on this.”\nAnd importantly, one of our mantras in the company is that it’s okay to make a mistake, just don’t make it twice. Go make those decisions you can come back from, and make them really fast. If you make a mistake, just make sure you share it, make sure you learn from it, and share it across the company so we don’t make it again.\nOne of the things I’m really curious about when it comes to decisions, particularly for companies that are building models at the bleeding edge, is you have to spend a lot of capital on compute and on data. It sounds like there’s a burgeoning market for data. You have to evaluate a bunch of new data providers that appear to be showing up every day out of nowhere.\nEvery day.\nHow do you connect the dots between “we’re going to do a bunch of interesting research tasks that will enable new kinds of computing” and “I need to spend money today”? Because they don’t often seem in the same universe, but the practical reality is you have to deploy a lot of capital.\nOne of the things that went — what’s the right word — under-reported about OpenAI’s $10 billion round, way back in the day with Microsoft, was that they weren’t really just telling Microsoft, “We have this cool idea, this GPT thing. Give us some money. We’ll make it cool.” They were really showing scaling laws that said, “Hey, we now have evidence that if we scale a model with this amount of compute to these proportions, here are the capabilities you should expect out of that spend.” It was a very rigorous scientific exercise.\nWe do lots of small-scale experiments. We have a large cluster where people are running all types of experiments. When we’re ready to scale something to much bigger proportions, we expect to have scaling laws. We expect to have this understanding that with this amount of compute, what are we going to get out the other side? That rigor is a very important thing. That goes for data, too. You can’t just YOLO data spend. It’s very expensive. The same with compute time. So yeah, that’s how we think about it.\nThe interesting part is about data being expensive now, because for the first set of models the data was free. Whether or not it should have been free is the subject of ongoing litigation. But they basically scraped the internet. There were a handful of data sets they used to train that first set of models.\nYou have access to the same kinds of data. I know you train on video game footage, all this other stuff, but now it sounds like you need to fill out the gaps in your data set and the market for that is developing in all kinds of ways. Do you expect the cost of data to come down? Because if you have to contend with the cost of compute and the cost of data, then your inference charges are going to be very high. There are just economics here that I’m trying to understand.\nThere is definitely, I would say, capitalism playing out. Big labs need data, and the ecosystem rises to the challenge. All these companies start sprouting up doing creative things. All these companies now start selling data, but they’re also competing with each other to sell more data for these tasks at this price point.\nToday, yes, lots of this data that we buy is really quite expensive, but you have this ecosystem that’s also filling this very important gap, which is that there are just certain tasks, certain things that you can’t—\nYou put out requests? Do you say, “I need more videos of people knitting”?\nYeah, that’s the thing. I could email three data companies right now and tomorrow they would be collecting whatever task you could possibly imagine.\nAnd is that just plausible deniability for you? You say, “I need videos of Grand Theft Auto VI and I don’t want to know how you’re going to get it,” and it just shows up at your doorstep?\nNo, no. I mean, we license this data. They have to play by a whole set of rules on many facets of copyright and so on. But really it’s that these people, this ecosystem, can get really creative about this stuff. Because they’re all trying to win against each other, they’re all willing to do that.\nBut again, you would just be able to inspect the model. If you were able to say what tasks and what things are now in distribution for the model that they weren’t before, you’d see all kinds of stuff — people on production lines that you’d never see on YouTube or anywhere. So that sort of stuff is just really, really valuable.\nOne of the things I’m particularly curious about as world models develop is what those economics look like. This will be very reductive, but go with me for one minute. If I was starting a new company today, I would say one of the most lucrative things you could do is take a pretty cheap-to-run model, and just run around to a bunch of businesses and automate them with a cheap model.\nYou would pay almost nothing for inference because the costs have come down and you would get a bunch of AI benefits and you would become some sort of automation vendor and that would be great. Our frontier AI companies are all trying to build AGI, so they’re not doing that. But someone might do that along the way.\nThe fact that open-weight models are cheap to run or you can run the inference locally enables that potentially to exist. World models are not there yet. There’s no cheap-to-run open-weight world model that can just operate a robot. To make one, you have pretty enormous costs and just straightforwardly describing it. Is there going to be a point on the curve where there is an open-weight world model that is cheap to run that you have to compete with and what will that competition look like?\nThose exist today, meaning there are open-weight world models that can run on-device. Regardless of open-weight, it’s just that as long as you have this constraint of local hardware and you live with that constraint, you always just have one arm behind your back. Language models would not have turned out like language models have if they had to fit on a laptop at all times.\nSo you think world models are going to have to be local at all times?\nNo, no. World models can be local, but increasingly will be in the cloud. Meaning, robot brains beam down to robots from the cloud and data centers because we have Starlink now and we have big GPU clusters in close proximity to all these manufacturing facilities. I see no reason why you can’t have a big world model in the cloud doing all these tasks.\nThe thing that’s most important is that even with our most powerful models, and I’m speaking generally that the language models, the world models, the era of robotics we’re in is a really basic era. It’s like “pick up spoon, place spoon here” versus dextrous tasks that take 10 to 20 minutes that require faster-than-human speed.\nThe mental picture for me is a humanoid walks in the room, there’s Ikea furniture — 10 things from Ikea you’ve just bought. It’s all on the floor. It’s all disorganized. Can that humanoid just be told to build the furniture and it just does it? That’s the state and to do that skill I think is very important and we’re going to have to spend a lot of time and do a whole bunch of research to get there.\nLet me just ask you about that example because that’s the example that I think if you tell most people the robot is coming for your laptop job, that destabilizes the economy. If you tell most people a humanoid robot will do your dishes and build the furniture, okay, maybe we all look at that very differently.\nBut just where will the model live? Where will the inference take place? You’re going to have to beam a lot of video to a data center. The latency is going to have to be almost zero. I do not think our 5G networks today operate at that level of latency, although whether or not we won the race to 5G with China is an open question.\nThat’s a lot of ancillary technologies to enable the kinds of consumer products you’re describing. Whereas in an enterprise or manufacturing context, you can immediately control those variables. You can control the networking standard, you can control the latency, you can place the compute local. But then if you’re in a manufacturing context, why do you need a dextrous arbitrary task robot? Because you can control that as well. So how does that dynamic work?\nIt is interesting, just as a point on that. Talking to lots of folks that have spent enormous amounts of money on robots to automate their industrial processes, they’ve automated tons of stuff and lots of the low-hanging fruit is now handled by big robot arms moving stuff around. But they’re now increasingly worried about this long tail of stuff.\nI was talking to someone today who said, “One of the things they have is this robot that can do a unit of work, pick and place things like that, but it doesn’t have the concept of moving to a new place to start a new task.” So a human, when it’s done doing that task, has to physically intervene, place work in front of the robot, and now the robot does the work again.\nSo what is the gap between those things? You could argue it’s a sense of general physical intelligence that has more of an understanding than just “do the task.” It’s going to seek work, not just do the thing it’s told to do.\nYou realize it’s just a jump from there to the Terminator scenario. I will seek John Connor. It’s like right there.\nYeah, it’s a serious thing. I believe that this is alignment in lots of ways. To say “seek work and do no harm,” there’s a lot of work that needs to happen to make that work. But I generally think that it’s going to live in the cloud — big robot brains in the cloud — and that in industrial settings, if you are building an advanced industrial facility, you’re going to have ethernet, you’re going to have Wi-Fi, you’re going to have great connectivity. So the big robot brain can stream.\nIn a home, you’re right, there are going to be dead spots and things like that. But in a home, I think people are very willing to have a robot that moves slowly, but does interesting and useful things. In a manufacturing facility, it needs to be fast and reliable. At home, I have my humanoid, I tell it to unload the dishes. If it takes 30 minutes, do I care? Probably not. You can relax the latency constraint just that little bit in certain environments. We’ll see how it plays out.\nWhat’s the connection between the models you’re building and the actual physical instantiation of the robot? Do you need to work closely with the robot vendors? Are your models able to control any arbitrary actuator? How does that work?\nToday our models are what we’d call few-shot, which means that we need to provide the model with some examples of the embodiment, the sort of camera angles to expect and maybe some of the tasks that the robot can do. And then the model can say, “Okay, you’ve given me some examples. I can now do this thing.”\nWhat we’ve done is do that for robot arms, for humanoids, for driverless cars. We’ve done that for drones. With just a few examples, the model’s adapted to that physical embodiment. That’s the way it is today. In a reasonably short amount of time, these models will begin to be either one-shot or zero-shot.\nOne-shot would mean you just show a single example of what the robot perspective is and things like that. Zero-shot would be you could just place this world model in any physical embodiment and it would just figure it out. For example, let’s imagine we switched bodies for a second. Your body’s slightly different from mine. You’d know how to walk, you’d know how to interface with the world. Why should it be different for robots?\nCan we just sit in that example for one second? First of all, that’s the plot of several great movies. I’m just going through the greatest hits of my mind. That idea that you could put a model in any arbitrary piece of hardware, the thing that is just racing through my mind as I think about it is that those pieces of hardware have different physical limitations.\nYes.\nThe models we have today do a good job of faking learning through memory and [retrieval-augmented generation] and other techniques, but they don’t actually learn. You have to train another model to get the benefit of any learning it’s done.\nTo me, this feels very brittle. This is the inherent brittleness of next-token prediction is that there’s no learning happening here. Whether the next model gets so much smarter doesn’t matter to me as part of the ongoing AGI debate.\nFor world models, to me, it feels like they would have to learn. So if you and I switch bodies, I would have to learn to use your body in some way. If you take your model and put it in a different robot tomorrow, it would have to learn, “The motors to use whatever facility are stronger than the other motors here.” How does that process work? How does that learning work for a world model? Because the stakes feel even higher when you’re moving around in the physical world.\nSpecifically there would be this control system that sits on the robot, and then the brain is telling the control system, “Actuate this, do this, do that.” On one hand, that control system is this universal interface. Today, it’s not very standard, and so when you integrate a model to the robot, you have to do all this custom work to hook the thing up.\nTo zero-shot any physical embodiment, the model would just need to have learned from lots of physical embodiments and then spot patterns and things. I was talking to someone today about the build-out of robotics, and they don’t know what robots to buy because they keep being told that certain robots are good at certain things. You have to be very specific about the type of robot that you want. I can’t help but think that that is just a consequence of the intelligence being dumb today.\nIf I put grippers on your hands right now and said you can only use these two grippers, you’d probably be able to do something useful. It might take you a few bits of practice, but you’d be able to figure it out. But in robots, it doesn’t really work. They have to be very specific.\nMost things in AI will be solved with data and scale. We have enough examples of enough embodiments. The model will just figure out how to work bodies of many different types.\nHave you seen examples in your labs or in prototypes that have been those moments for you where you know you’re on the right path? What does that look like?\nYeah, there’s one in particular recently, which was this task of turning a lamp on. We put this lamp in front of the robot arms, two robot arms. There is a plug, but it’s unplugged. There is a plug socket on the table. There are two things that happen. One is that the model recognizes that to turn the lamp on, the lamp needs to be plugged into the plug socket. There’s no explicit instruction, just “I need to first plug this thing in.” That emerges from training, not from explicit instruction.\nThe second thing though — it’s hard to visualize without the video — these are two robot grippers and the plug is picked up by one arm, and it realizes pretty quickly that it’s not going to be able to get the plug into the plug socket as it’s trying. So the other arm comes, takes the plug off this arm, and reorients the plug. This arm comes back, picks it up, and now can plug it in the plug socket.\nIt looks very uncannily like a human would, which is you just manipulate things without thinking. You realize that this goes in here, and so you need to use your other arm to do this. We’re seeing lots of examples of this. To put it another way, we’re a long way ahead of the idea that robots are just like dumb “pick and place” machines. We’re seeing these emergent behaviors in these robots.\nJust to give me a sense of where we are on the curve, how long did that take? You said your robots can be very slow. And then how much compute did that cost you?\nThis model was a 14-billion-parameter world model, which, on one hand, is quite big for a world model, but in the scheme of language models, it’s subscale. Language models, the largest, are five- to seven-trillion parameters.\nIt costs a lot of R&D and money and training to train. That task I would bet is probably something like 20 cents — to plug in a lamp, which, on one hand, is really expensive. On the other hand, you ride the cost curve.\nIf I asked my eight-year old to plug in a lamp, she would charge me more than 20 cents.\n[Laughs] Yeah, I think I would probably charge more than 20 cents.\nThe reason I’m asking is, again, the economics at the end of the road are fascinating to me. Maybe we’re going to replace a whole bunch of physical labor with these robots, but maybe we won’t if it is so costly that it’s not worth it. There has to be a benefit or a benefit has to be very great in some other dimension [such as] reliability, amount of time the robot is willing to work. How do you think those economics will play out?\nFirst and foremost, you cannot compromise on intelligence. We’ve had industrial robots that can do basic tasks for a long time to many nines of accuracy. Let’s assume that the market is saturated for now. This next market is to solve intelligence. And then once you have big intelligence, what we’ve seen in language models is that that big intelligence trains the next generation of the small intelligence. And then you train the next big intelligence that trains the next generation of the small intelligence.\nYou just keep going round and round. Plus every time you train, you get all these efficiency gains, training infrastructure, data infrastructure, deployment data, all makes this go faster. So anyway, the second thing would be yes, you’ve got big intelligence. Now make intelligence more efficient through serving, through inference, and then go train a big model again and just repeat that process.\nIf you talk to leaders of the big labs, some of them will just casually tell you AGI is here. When [OpenAI’s] Greg Brockman introduced the last version of GPT, he was like, “Well, it’s AGI,” at the end of the call, and he hung up. It was literally the most casual declaration of AGI anyone’s ever heard.\nThey’re brought in on RSI, recursive improvement. One of the reasons for that is because their models can write software code, which is just a very useful task. It’s an economically useful task, but it’s also useful in the journey to AGI. World models probably can’t write software code unless you get the model to type on a keyboard. What does your version of RSI look like?\nOur version is robots that can build robots. It’s a recursive loop. You train the model to be great at manufacturing, to be dextrous, to gather materials, to be intelligent. It can train to then manufacture the next generation of robots.\nYou know what’s interesting about the AGI thing? Not to go back to self-driving cars, but in San Francisco, we have super intelligent drivers today. You can just look out in San Francisco, you’ll see Waymos everywhere, and Zoox now. There’s Tesla FSD everywhere. And then you go to, I don’t know, another town that bans self-driving cars and that doesn’t have them and you don’t have super intelligent drivers.\nOn one hand, Greg’s right, there is a super intelligence that is incredible and amazing, but yeah, you go to some industries, no one’s using it. I don’t know, it reminds me of some of the driverless car debates I had where people dismissed driverless cars without realizing this local expansion. Maybe that’s industry by industry.\nI live in New York where there are test Waymos and people have very skittish reactions to them. My friends who live in San Francisco say, “I think people like AI here more.” They’re more open to it because they just have these experiences all the time. But I’m curious, are you AGI pilled? Are you a believer that AGI is here?\nYeah, I am.\nI know you wrote a blog post talking about super intelligence and world models. There is a pretty big debate over whether you can get to, I don’t know, big AGI, the real AGI, without world models, without understanding the real world around you. My formulation of it is that I don’t believe that pure language is intelligence.\nThis formulation is under a lot of pressure as the models do more and more. But I truly don’t believe that pure language is the sum total of intelligence. The world models might be what adds to it. Do you foresee a world in which the frontier LLMs are working in concert with world models? Do you foresee a world in which they expand and take some of your market?\nDemis Hassabis, DeepMind’s… I don’t know what his title is these days. Founder?\nGuy.\n[Laughs] Yeah. Demis has talked at length about the need for world models in language and the need for there to be this working in concert with one another. One way you can see this is that a language model today is exposed to all of these RL environments, all of these tasks it’s said to get great at, and all of these environments today are handcrafted.\nAll these data companies, RL environment companies are cranking out tasks, like “here’s how to use Salesforce, here’s how to do this and that.” Language models get better at those tasks, but they’re very handcrafted, very specific.\nOne way to see a world model is that it’s the ultimate RL environment. You can place a language model in a world model, and the language model can be exposed to any task and any reward from being in that world model. That makes sense to me. That would take language models beyond where they are today.\nBut I think there’s a way that these two intelligences coexist. Using the human analogy, we have a world model in our mind that means muscle memory. We have cognitive intelligence. To be in the physical world, there is a connection between those two things sometimes. There’s a way they merge and live together for sure.\nThose live together to me. It feels like you have been wanting to talk about Freaky Friday , and I’ve been wanting to talk about Terminator this entire time.\nI haven’t seen Freaky Friday.\nIt’s a body switch movie, right? Isn’t that a body switch?\nYeah.\nWe got a yes from the audience. Face Off is the other movie that’s in my mind. What you’re describing is I’m just going to talk to a robot and it will understand what I want. It will reason out what it needs to do in the digital world and what it might need to do in the physical world, and off it goes.\nIt just occurs to me that the safety implications of that alone are off the charts because you have to solve alignment not in one domain, but in two.\nYes.\nAnd in the physical domain, there might not be monitorability in a way that makes sense in the same way that it does in the language domain. How would you impose even any set of rules, not even a regulatory structure, but just a set of common sense rules?\nThis, I believe, is this topic of alignment to human values, to human safety. And there are certain things you should say to the model, “You absolutely cannot do this,” just like you would to a language model to say—\nDo you think that kind of alignment works? I’ve had this debate with several people where infusing the model with a constitution Anthropic style, it might be effective, but it might have some very brittle limits.\nIt works to the extent that language models today are safeguarded. The language models we use are heavily safeguarded against us doing the things the world model can do. I think that works. If I was to try with Claude or GPT today to create a cyber attack, I’m very, very, very confident that that would not be possible with the safeguards that they put in place.\nBut I can go get some weird abliterated open weight model.\nYou could.\nRight. We all live in that world today.\nI see in physical intelligence the need then to have, on the physical robot itself, some redundancy. We did this in driverless cars, that if it just so turned out that the connection between the steering wheel and the actuators was broken, that there is a separate connector that’s there to pull the vehicle over to the side of the road.\nThere’s probably an equivalent in robots where on each robot, there is a physical constraint that prevents the robot from swinging their arms at a particular speed, from lifting mass that’s too heavy, and that’s physically constrained on the robot itself, regardless of our intelligence. You just need to solve this with a maraud of different things.\nThe safeguards are not just one thing the language model companies have done. There’s a series of systems that means that it prevents you from doing things. The same would be true of physical, but it’s definitely a highest stakes topic and something to absolutely get right.\nAs I talk to people who have lived and worked with humanoid robots, the fact that they’re heavy comes up a lot.\nYeah, absolutely.\nThere’s a lot of mass moving in your home.\nThey can fall on pets, fall on kids. It’s a real thing, for sure.\nHow do you account for that in the model itself? Or is that a separate control system as you’re describing?\nNo, not to pass the buck, but that’s mostly on the robot itself because the robot can die anytime, the battery dies or something like that. The robot itself needs to have a series of redundancies to say, “Oh, all my power went. I’m not just going to collapse on the floor. I’m going to go to a safe state. That safe state I can be around humans in.” That’s necessary for the robot companies to build.\nThat is an extra dimension because at least now when I use GPT or Claude, I’m just interfacing between GPT or Claude. With robots, you could be interfacing with multiple different systems. You have multiple manufacturers of robots in your house and different tasks and things like that makes it more complex.\nI feel like you can’t have a conversation about AI in 2026 without talking about China for at least five minutes.\nWe’re talking a lot about robots. They’re all made in China. The actuator industry alone is dominant in China. Maybe some set of American industrial policies will boost manufacturing here over time. Who knows? But you’re describing a model that will ultimately control hardware that is by and large made in China.\nHow does that work? Do you feel the same race with China pressure as the frontier AI labs?\nI think increasingly, in particular the last six months, there’s been this real surge of American and Western robotics companies building humanoids, building robot arms, building new types of robot. They have foreseen, and it didn’t take a genius really to foresee, that there are going to be limitations placed on the ability to buy Chinese hardware or utilize Chinese hardware.\nThat makes sense. It’s a physical thing in homes with cameras. That sounds like something that should be built in the U.S. The ecosystem has risen to the challenge of that and now we have many options for other humanoids and things like that.\nI want to end by just trying to sketch a picture of a computer with you. I’m very curious what a computer looks like five years from now. The entire Verge is built on the idea that computers are going to be phones. We had desktop computers, we made smartphones, and everything will change around the smartphone. I knew what 15 years of our coverage looked like.\nI have no idea what a computer looks like five years from now. There’s some version of a computer that looks exactly the same as a MacBook today and I’m running deterministic code on an ARM processor and that’s great. There’s some version of a computer where every single thing that happens is sent to a frontier model to write bespoke code from scratch.\nThat seems inefficient, but it also seems like what at least a dozen companies are building right now.\nThere’s another version of a computer where I talk to a frontier LLM and it communicates with your world model to accomplish some task. Maybe that task is using a deterministic computer in the form of a manufacturing line. There’s something about the computer system right now that I don’t know where the logic lives. I don’t know where the processor lives. I don’t know where the data lives. And then you have a robot arm.\nIn five years, what does the computer look like to you?\nI think it’s close to the Holodeck .\nOkay.\nThe idea that we can simulate worlds that are useful, interactive, beautiful, inspirational. I think that’s increasingly likely how we interface with machines.\nSo will I live in a virtual world? Or the machines will live in a virtual world?\nThe machines will be in the physical world and this is not dystopian, like we’re… What’s the Pixar movie with the overweight, obese people?\nWall-E.\nWall-E.\nOr also the Metaverse, I believe was another version.\nIt’s whatever we make it and we can make it amazing. I think on one hand, writing code superfast actually feels more Terminator to me than anything else.\nReally?\nThe idea that it could mega-speed code of anything that you could possibly imagine. I agree with the sentiment that that doesn’t feel like the future, to architect a system that’s just rapidly spewing out code. We can bypass that.\nThat’s why world models make sense to me. Our sensory inputs are the world, that’s what the world models are learning from, and thus they can simulate experiences that are useful, whether for robots or for humans. I see no reason why that shouldn’t exist.\nLet me push on this just one more time. I have this concept that I call “software brain” where anybody who interacts with a frontier model for long enough begins to see the world as a series of databases on the internet.\nYeah, that’s true.\n[Google CEO] Sundar Pichai has looked at me and literally said, “The web is just a series of databases.” And then you could get rid of the front end. Demis Hassabis says, “Maybe we’ll get rid of all the front end interfaces and our agents will just go poke at databases online and then we’ll rule the world.”\nIf you collapse humanity into a series of databases online, many things get flattened away. There’s some corollary to software brain in what you’re saying here, right? That the world model can simulate the next state in a digital simulation of the real world and then bring that into the real world and do something. Instead of “the world is a series of databases,” it’s like the world is a series of levers.\nThe world model will go and push all the buttons in the appropriate order and that will be how we affect action in the real world. That’s still an abstraction. It still creates an abstraction layer over reality.\nPart of my question is where does the computer live? And to what abstraction do we operate the computer? And the other one is like, “…And then what are we going to do?” How do you see that playing out?\nI’m the biggest Apple fanboy in the world. I grew up idolizing Steve Jobs and every Macworld WWDC. The reason I did that is that there was all this craft in the software that Apple built. The difference between Windows and Mac was the fact you had this experience that felt beautiful, well-thought-out.\nI think what I do feel about software today, increasingly — I know it’s easy to characterize as “slop,” but everything’s just looking the same. Everyone’s building the same thing.\nYou see the small caps and you know exactly where they came from.\nSee the small caps, 001, 002, these tells, right? I think increasingly, those will be worked out by the models. We’ve seen this over time. But I just can’t help but feel that, again, it’s not the leap that we were hoping it would be when growing up.\nYou picture sci-fi, and I don’t think you felt you wanted to be using software that is instantaneously generating websites. That doesn’t feel like the future. Again, I come back to the Holodeck as this more romantic, immersive, useful, new thing. That’s what I want, but I’m sure there’s lots of people that want [that].\nThis is my last question. When will we get to use a robot powered by one of your world models?\nYou can actually use this right now. If you came to our office, you’d see robots doing interesting things.\nJust plugging in lamps all day long?\nPlugging in lamps.\nI mean out in the world, mainstream.\n20 cents each time it does it.\nYou should build a coin operated lamp machine.\nWe should.\nThink about it.\nThat’s a great idea.\nAt a quarter, you’re going to make a tiny profit.\nYou just look at AI historically, you go from a thing that can do things sort of intelligently to a thing that can do a thing reliably, very intelligently. The time spent for that now is something like three months. You just have to look at language models to see what they were bad at three months before and three months now. They’re very good at certain things. The same will play out now in world models. You’ll see things where it works, but it could be faster, it could be smarter, more reliable.\nBut I have to ask you the version of the self-driving car question I asked everybody.\nYep.\nThat was always, when will I see a car without a steering wheel? Maybe that’s today. When will I see a robot just out in the world doing stuff, running on a world model?\nI think the true test of this is a humanoid in the home. It’s trust, it’s intelligence, all these things. In less than a year, you’ll have people in pockets of the country with a humanoid in their house, unloading dishwashers, cleaning up their kids’ rooms, tasks like that. Less than a year.\nAll right. Well, I’m holding you to it because I want that robot.\nPlease do.\nOliver, thank you so much for being on Decoder .\nThank you so much.\nQuestions or comments? Hit us up at decoder@theverge.com. We really do read every email!",
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DCD-Odyssey_Oliver-Cameron.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Business"
+      },
+      {
+        "kind": "topic",
+        "name": "Decoder"
+      },
+      {
+        "kind": "topic",
+        "name": "Podcasts"
+      },
+      {
+        "kind": "topic",
+        "name": "Robot"
+      },
+      {
+        "kind": "topic",
+        "name": "Tech"
+      }
+    ]
+  },
+  {
     "id": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues",
     "kind": "article",
     "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
@@ -7,7 +84,21 @@
     "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues",
     "publishedAt": "2026-12-05T01:29:08.000Z",
     "author": "Julie Bort",
-    "excerpt": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\""
+    "excerpt": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\"",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "TC"
+      },
+      {
+        "kind": "topic",
+        "name": "nvidia"
+      },
+      {
+        "kind": "topic",
+        "name": "Jensen Huang"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b",
@@ -17,7 +108,17 @@
     "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b",
     "publishedAt": "2026-12-05T00:14:47.000Z",
     "author": "Julie Bort",
-    "excerpt": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving."
+    "excerpt": "Revenue was reportedly stagnant for the quarter, but the company also had a billing issue with its two new frontier models, it said, and ad revenue may be improving.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "TC"
+      },
+      {
+        "kind": "topic",
+        "name": "OpenAI"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips",
@@ -27,7 +128,17 @@
     "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips",
     "publishedAt": "2026-12-04T22:07:35.000Z",
     "author": "Kirsten Korosec",
-    "excerpt": "You want chips? TSMC is going to pour another $100 billion into its new Arizona chip factory."
+    "excerpt": "You want chips? TSMC is going to pour another $100 billion into its new Arizona chip factory.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Enterprise"
+      },
+      {
+        "kind": "topic",
+        "name": "Hardware"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says",
@@ -48,7 +159,37 @@
     "publishedAt": "2026-12-04T20:37:49.000Z",
     "author": "Jeremy Hsu",
     "excerpt": "A cash crunch has led a humanoid robotics company to miss payroll periods and sparked a leadership dispute over a company loan used to purchase the CEO's luxury home. Such developments suggest an existential crisis for Foundation Future Industries, a Los Angeles startup backed by Eric Trump that claims to be developing robo-soldiers for modern battlefields.\nFoundation CEO Sankaet Pathak fired his co-founder, Mike LeBlanc, along with four other employees on November 25, according to reporting by CNBC . Anonymous sources told CNBC that LeBlanc had asked for repayment and documentation of a company loan taken by Pathak to buy a $4.6 million home in 2025.\nLeBlanc responded by filing a wrongful termination lawsuit with the Los Angeles Superior Court on December 3. In the lawsuit, he reportedly describes Pathak as a “serial fraudster” who misled investors about the loan.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Foundation-Future-Industries-founder-and-robot-with-flags-1152x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Foundation-Future-Industries-founder-and-robot-with-flags-1152x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Tech"
+      },
+      {
+        "kind": "topic",
+        "name": "Eric Trump"
+      },
+      {
+        "kind": "topic",
+        "name": "Foundation Future Industries"
+      },
+      {
+        "kind": "topic",
+        "name": "humanoid robots"
+      },
+      {
+        "kind": "topic",
+        "name": "military robots"
+      },
+      {
+        "kind": "topic",
+        "name": "Robotics"
+      },
+      {
+        "kind": "topic",
+        "name": "robots"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society",
@@ -59,7 +200,33 @@
     "publishedAt": "2026-12-04T19:48:39.000Z",
     "author": "John Timmer",
     "excerpt": "The big AI companies are fierce competitors, and there's not a whole lot they necessarily agree on. But they've been unanimous on one thing: that society will be upended by the technology they're developing. But so far, society has been remarkably slow when it comes to responding with specific plans or policies, a lack of action that fits in well with the governing philosophy of the generally anti-regulatory Trump administration.\nIt doesn't necessarily have to be that way. The Biden administration laid out a roadmap for an AI Bill of Rights , and later issued an executive order based on it that would govern its regulatory approach to the rapidly developing industry. Those documents sought to promote the idea that (among other things) users of these systems would be protected from discrimination and other harms and have their privacy protected.\nTrump rescinded this order on his first day back in office. But developments since then have, for many people, driven home the need for some sort of regulatory framework addressing AI and the disruptions it's creating. On December 8, Ars will be fortunate to have Alondra Nelson share her thoughts on what might be done to better align AI developments with the needs of society.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1296738401-1024x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/GettyImages-1296738401-1024x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Staff"
+      },
+      {
+        "kind": "topic",
+        "name": "AI Bill of Rights"
+      },
+      {
+        "kind": "topic",
+        "name": "AI policy"
+      },
+      {
+        "kind": "topic",
+        "name": "AI regulation"
+      },
+      {
+        "kind": "topic",
+        "name": "Alondra Nelson"
+      },
+      {
+        "kind": "topic",
+        "name": "ars live"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger",
@@ -69,7 +236,17 @@
     "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger",
     "publishedAt": "2026-12-04T18:52:15.000Z",
     "author": "Russell Brandom",
-    "excerpt": "Jensen Huang went to Capitol Hill to shut down a chip-smuggling story and it had the opposite effect."
+    "excerpt": "Jensen Huang went to Capitol Hill to shut down a chip-smuggling story and it had the opposite effect.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "nvidia"
+      },
+      {
+        "kind": "topic",
+        "name": "Jensen Huang"
+      }
+    ]
   },
   {
     "id": "https://theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
@@ -80,7 +257,25 @@
     "publishedAt": "2026-12-04T18:45:03.000Z",
     "author": "Gaby Del Valle",
     "excerpt": "President Donald Trump greets Nvidia CEO Jensen Huang during an AI briefing outside the White House in September. | Photo: Getty Images\nPresident Donald Trump is sticking by embattled Nvidia CEO Jensen Huang - for now. Friday morning, after Huang's two-day grilling before the Senate Banking Committee, Trump told reporters that he came away from the hearings thinking there had been \"nothing criminal, certainly.\"\nJust one day earlier, Trump told The New York Times that \"Republicans should do whatever they want to do to feel comfortable\" while questioning Huang, prompting speculation that Trump was backing away from him. \"I want the total truth to come out,\" Trump said. \"Whatever the truth may be, I want that to come out.\"\nBut Trump isn't writing Huang off yet. Somehow, Trump …\nRead the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2297774940.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100"
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/gettyimages-2297774940.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Nvidia"
+      },
+      {
+        "kind": "topic",
+        "name": "Policy"
+      },
+      {
+        "kind": "topic",
+        "name": "Politics"
+      },
+      {
+        "kind": "topic",
+        "name": "Tech"
+      }
+    ]
   },
   {
     "id": "https://theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach",
@@ -91,7 +286,21 @@
     "publishedAt": "2026-12-04T13:57:34.000Z",
     "author": "Jess Weatherbed",
     "excerpt": "DoorDash has revealed a data breach that exposed the address and contact information of its users after being hit by a cyberattack in November. According to the notice released by DoorDash , hackers accessed its systems using \"automated AI tools,\" and users who have had their information exposed have been directly contacted.\n\"The user data impacted varied, but the vast majority was contact information such as names, email addresses, phone numbers, and delivery addresses or drop-off locations,\" DoorDash said. \"For a relatively small subset of Dashers, the number of deliveries made or assigned, date of first delivery, and information regarding …\nRead the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23999787/acastro_STK073_01.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100"
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23999787/acastro_STK073_01.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "News"
+      },
+      {
+        "kind": "topic",
+        "name": "Security"
+      },
+      {
+        "kind": "topic",
+        "name": "Tech"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute",
@@ -101,7 +310,17 @@
     "url": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute",
     "publishedAt": "2026-12-04T13:00:00.000Z",
     "author": "Aditya Mehta",
-    "excerpt": "A surprisingly mundane obstacle may be keeping AI agents from spreading unchecked: finding and paying for the computing power they need to survive."
+    "excerpt": "A surprisingly mundane obstacle may be keeping AI agents from spreading unchecked: finding and paying for the computing power they need to survive.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "ai safety"
+      },
+      {
+        "kind": "topic",
+        "name": "OpenAI"
+      }
+    ]
   },
   {
     "id": "https://theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat",
@@ -112,7 +331,17 @@
     "publishedAt": "2026-12-04T12:00:00.000Z",
     "author": "Bo Moore",
     "excerpt": "Bo Moore, the author of this story, accurately depicted in his living room — from a camera angle where no real camera exists. | Image by Bo Moore / The Verge\nAI-generated video isn't real. But how would you feel about a video that started with real footage, showed you real people, but also presented them from fake camera angles?\nIn 2026, that's not a hypothetical idea. The latest video tools can use actual footage shot in the real world to anchor the video they create, resulting in something neither entirely real nor entirely AI fake. One guy with an iPhone can now shoot selfie video from a tripod, toss it into an AI video platform, then generate multiple camera angles and even aerial shots without ever moving a camera.\nFor better and for worse, these videos feel a lot more real than something …\nRead the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/bo-moore-higgsfield-angle.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100"
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/bo-moore-higgsfield-angle.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Report"
+      },
+      {
+        "kind": "topic",
+        "name": "Tech"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate",
@@ -122,7 +351,29 @@
     "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate",
     "publishedAt": "2026-12-04T00:35:52.000Z",
     "author": "Rebecca Bellan",
-    "excerpt": "Senators from both parties challenged Nvidia CEO Jensen Huang’s credibility, pressing him on chip smuggling to China, his relationship with Trump, and his affair with a former Megaspeed executive."
+    "excerpt": "Senators from both parties challenged Nvidia CEO Jensen Huang’s credibility, pressing him on chip smuggling to China, his relationship with Trump, and his affair with a former Megaspeed executive.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Enterprise"
+      },
+      {
+        "kind": "topic",
+        "name": "Government & Policy"
+      },
+      {
+        "kind": "topic",
+        "name": "AI chips"
+      },
+      {
+        "kind": "topic",
+        "name": "Jensen Huang"
+      },
+      {
+        "kind": "topic",
+        "name": "nvidia"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says",
@@ -132,7 +383,17 @@
     "url": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says",
     "publishedAt": "2026-12-04T00:14:12.000Z",
     "author": "Tim Fernholz",
-    "excerpt": "The Senate Banking Committee's top Democrat said she would talk with colleagues about referring Huang to the Justice Department for possible criminal prosecution."
+    "excerpt": "The Senate Banking Committee's top Democrat said she would talk with colleagues about referring Huang to the Justice Department for possible criminal prosecution.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Jensen Huang"
+      },
+      {
+        "kind": "topic",
+        "name": "nvidia"
+      }
+    ]
   },
   {
     "id": "https://theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress",
@@ -143,7 +404,33 @@
     "publishedAt": "2026-12-03T23:15:00.000Z",
     "author": "Elizabeth Lopatto",
     "excerpt": "This guy is a genius? Him? | Bloomberg via Getty Images\nYou know, I was told by a lot of AI-boosters that Jensen Huang was an indispensable genius, that Nvidia - no, the entire AI industry - couldn't possibly do without him, that he was ferociously competent and had negotiated supply chain deals no one else possibly could. And what I saw in the Senate Banking Committee testimony was a man who professed to know almost nothing about the company he founded and led, a smol bean who made a widdle sex oopsie, and who couldn't possibly know anything about where Nvidia's chips were going because he was busy… uh… fucking subordinates? Buying leather jackets? Kissing President Donald Trump's ass? Certainly …\nRead the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2307194812.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100"
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2307194812.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Analysis"
+      },
+      {
+        "kind": "topic",
+        "name": "Nvidia"
+      },
+      {
+        "kind": "topic",
+        "name": "Policy"
+      },
+      {
+        "kind": "topic",
+        "name": "Politics"
+      },
+      {
+        "kind": "topic",
+        "name": "Report"
+      },
+      {
+        "kind": "topic",
+        "name": "Tech"
+      }
+    ]
   },
   {
     "id": "https://theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors",
@@ -154,7 +441,17 @@
     "publishedAt": "2026-12-03T22:59:14.000Z",
     "author": "Yael Grauer",
     "excerpt": "The warnings have become dire. \"Do not ignore this. Do not underestimate it,\" Cloudflare CEO Matthew Prince wrote on X . \"hearing … it's probably over for [Bitcoin],\" read a popular X post . More advanced encryption standards are needed \"as soon as possible,\" declared a group of some of the world's most powerful tech companies.\nRumors of the end of encryption don't seem to be dying down. Over the weekend, fears swirled that then-unpublished Anthropic research would break fundamental encryption tech. It turned out that things weren't so immediately catastrophic. But tensions flared again Wednesday night when Anthropic, OpenAI, Cloudflare, and …\nRead the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK453_Privacy_D_CVirginia.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100"
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK453_Privacy_D_CVirginia.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Security"
+      },
+      {
+        "kind": "topic",
+        "name": "Tech"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom",
@@ -164,7 +461,33 @@
     "url": "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom",
     "publishedAt": "2026-12-03T22:22:38.000Z",
     "author": "Jagmeet Singh",
-    "excerpt": "Google-backed Emergent and Silicon Valley startup Replit are integrating Google Ads into their AI coding platforms to help users attract customers."
+    "excerpt": "Google-backed Emergent and Silicon Valley startup Replit are integrating Google Ads into their AI coding platforms to help users attract customers.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Startups"
+      },
+      {
+        "kind": "topic",
+        "name": "emergent"
+      },
+      {
+        "kind": "topic",
+        "name": "Google"
+      },
+      {
+        "kind": "topic",
+        "name": "Google Ads"
+      },
+      {
+        "kind": "topic",
+        "name": "Replit"
+      },
+      {
+        "kind": "topic",
+        "name": "vibe coding"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex",
@@ -175,7 +498,21 @@
     "publishedAt": "2026-12-03T21:38:30.000Z",
     "author": "Kyle Orland",
     "excerpt": "Amazon has begun requiring that AI-enabled children's toys go through an \"enhanced safety listing compliance\" pre-approval process before they can be sold on the platform. The move comes after a number of investigations found many of these toys sharing dangerous and/or sexually explicit information with their young target audiences, often despite guardrails meant to prevent just that.\nAmazon's Seller Central page on children's toys now notes that sellers of AI-enabled products in the category must first provide \"evidence that the toy (1) complies with applicable privacy laws and age-appropriate design codes, and (2) includes child safety and privacy features such as content filtering designed for children, parental controls over activity, limits, and content, and parental review and deletion of their child's data.\"\nThe new policy applies to products that are intended for children under 14 years of age and which \"use generative artificial intelligence (AI) to create new, non-repeating responses or content based on a child's voice, text, drawings, photos, or gestures,\" Amazon writes. That includes toys that \"require a companion app with AI functionality\" but excludes AI-enabled products designed for adults or products with optional AI features that can be turned off.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/aitoys-1152x648.webp"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/aitoys-1152x648.webp",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Amazon"
+      },
+      {
+        "kind": "topic",
+        "name": "safety"
+      },
+      {
+        "kind": "topic",
+        "name": "Toys"
+      }
+    ]
   },
   {
     "id": "https://theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
@@ -186,7 +523,29 @@
     "publishedAt": "2026-12-03T20:22:46.000Z",
     "author": "Justine Calma",
     "excerpt": "OpenAI is failing to prevent \"human rights harms\" brought on by the effects of energy-hungry AI data centers on climate change, a new complaint filed with the United Nations Human Rights Council alleges.\nThe complaint makes the case that OpenAI is \"failing to take adequate action to prevent or mitigate the human rights harms to which its activities and services contribute through climate change.\" The company's plans to increase data center capacity through the end of the decade will create as much climate pollution as Ireland and Norway combined in a year, fueling climate disasters, the groups allege.\nThe complaint, filed by international …\nRead the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/STK155_OPEN_AI_CVirginia__A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100"
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/02/STK155_OPEN_AI_CVirginia__A.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Energy"
+      },
+      {
+        "kind": "topic",
+        "name": "Environment"
+      },
+      {
+        "kind": "topic",
+        "name": "OpenAI"
+      },
+      {
+        "kind": "topic",
+        "name": "Policy"
+      },
+      {
+        "kind": "topic",
+        "name": "Science"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet",
@@ -196,7 +555,13 @@
     "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet",
     "publishedAt": "2026-12-03T19:59:55.000Z",
     "author": "Tim Fernholz",
-    "excerpt": "Closely watched GPU rental prices are holding steady as the compute market assesses the state of Nvidia."
+    "excerpt": "Closely watched GPU rental prices are holding steady as the compute market assesses the state of Nvidia.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "nvidia"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling",
@@ -206,7 +571,21 @@
     "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling",
     "publishedAt": "2026-12-03T19:52:11.000Z",
     "author": "Amanda Silberling",
-    "excerpt": "Nvidia CEO Jensen Huang testified in a Senate hearing Thursday that it couldn't reliably track its chips if its customers sold them."
+    "excerpt": "Nvidia CEO Jensen Huang testified in a Senate hearing Thursday that it couldn't reliably track its chips if its customers sold them.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Government & Policy"
+      },
+      {
+        "kind": "topic",
+        "name": "Jensen Huang"
+      },
+      {
+        "kind": "topic",
+        "name": "nvidia"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing",
@@ -217,7 +596,33 @@
     "publishedAt": "2026-12-03T18:39:06.000Z",
     "author": "Ashley Belanger",
     "excerpt": "Jason Hernandez’s 5-year-old daughter is losing sleep in the only home she’s ever known. Ever since Microsoft partnered with businesses to build a controversial DataOne data center less than a mile from their New Jersey home, the 24-hour noise not only shakes their walls but also her bed.\nHernandez has complained to the county health department, citing noise ordinances meant to protect residents from such persistent disturbances. But they told him there was nothing they could do about the noise, which comes from the data center’s 62 gas generators, as well as exhaust systems and cooling fans.\nDefeated, he has tried to sound-proof her bedroom, but he finds that nothing keeps out the loud din, which sounds like “a distinctive combination of high-pitched squealing, continuous engine roaring, low-frequency rumbling, and tonal humming or whining.” So, he has banded together with neighbors to sue Microsoft and its partners, hoping that a court will intervene and force the companies to either solve their noise pollution problem or cease operations.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/09/DataOne-drone-image-via-Sustain-SJ-1152x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/09/DataOne-drone-image-via-Sustain-SJ-1152x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Policy"
+      },
+      {
+        "kind": "topic",
+        "name": "data center"
+      },
+      {
+        "kind": "topic",
+        "name": "data center protests"
+      },
+      {
+        "kind": "topic",
+        "name": "dataone"
+      },
+      {
+        "kind": "topic",
+        "name": "microsoft"
+      },
+      {
+        "kind": "topic",
+        "name": "nebius"
+      }
+    ]
   },
   {
     "id": "https://theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming",
@@ -228,7 +633,29 @@
     "publishedAt": "2026-12-03T18:00:00.000Z",
     "author": "Jay Peters",
     "excerpt": "Google is announcing a new experimental AI game-making tool called Pillowfort that's designed for \"co-creation with AI,\" according to a blog post . Pillowfort powered by the Gemini 4 model family, and lets people build, iterate on, and publish 2D and 3D games. Google says that studios including Ustwo (which is separate from Monument Valley developer Ustwo Games) and Plai have already used Pillowfort to build games.\nHere's what's available with Pillowfort today, per Google:\nStart with a plan, your own art, or both: Kick off with a few guided questions about your concept, mechanics, player, and visual style, or upload your own hand-drawn ske …\nRead the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/videoframe_28221.png?quality=90&#038;strip=all&#038;crop=0,0,100,100"
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/videoframe_28221.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Entertainment"
+      },
+      {
+        "kind": "topic",
+        "name": "Gaming"
+      },
+      {
+        "kind": "topic",
+        "name": "Google"
+      },
+      {
+        "kind": "topic",
+        "name": "News"
+      },
+      {
+        "kind": "topic",
+        "name": "Tech"
+      }
+    ]
   },
   {
     "id": "https://theverge.com/report/1049633/black-friday-cyber-monday-agentic-ai-shopping-test",
@@ -239,7 +666,29 @@
     "publishedAt": "2026-12-03T17:42:52.000Z",
     "author": "Mia Sato",
     "excerpt": "Leading up to the holiday shopping season, tech companies have introduced consumer-facing bots that can read a person's email, browse the web, and supposedly make purchases on their behalf. The promise is that AI could search for items, go through the checkout process on retailers' sites, and autonomously complete purchases once a human user approves the spending. This past Black Friday and Cyber Monday period marked the first shopping Super Bowl to flex the power of these AI agents - instead, they seem to have barely made a ripple.\nThe New York Times reported that orders from agents using Link, a digital wallet developed by Stripe, spent j …\nRead the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS539_AI_AGENTS_SHOPPING_C.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100"
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/STKS539_AI_AGENTS_SHOPPING_C.jpg?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Business"
+      },
+      {
+        "kind": "topic",
+        "name": "Meta"
+      },
+      {
+        "kind": "topic",
+        "name": "Online Shopping"
+      },
+      {
+        "kind": "topic",
+        "name": "Report"
+      },
+      {
+        "kind": "topic",
+        "name": "Tech"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
@@ -249,7 +698,21 @@
     "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says",
     "publishedAt": "2026-12-03T17:36:34.000Z",
     "author": "Amanda Silberling",
-    "excerpt": "Nvidia CEO Jensen Huang testified that he resigned from Nvidia because he broke the company's code of conduct when he had an affair with a senior employee."
+    "excerpt": "Nvidia CEO Jensen Huang testified that he resigned from Nvidia because he broke the company's code of conduct when he had an affair with a senior employee.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Government & Policy"
+      },
+      {
+        "kind": "topic",
+        "name": "Jensen Huang"
+      },
+      {
+        "kind": "topic",
+        "name": "nvidia"
+      }
+    ]
   },
   {
     "id": "https://theverge.com/ai-artificial-intelligence/1049640/linkedin-ai-generated-posts-increase",
@@ -260,7 +723,25 @@
     "publishedAt": "2026-12-03T17:30:05.000Z",
     "author": "Stevie Bonifield",
     "excerpt": "The AI content detection company GPTZero says its results show the percentage of LinkedIn posts it detected as written entirely with AI jumped from about 30 percent in March to 42 percent in July, reports Bloomberg . That's despite a policy announced in May to limit the visibility of AI slop posts , comments, and responses on its platform, which it defines as \"low-effort, AI-generated content that may sound polished on the surface but lacks any real unique perspective or substance.\"\nIf you're not sure whether that includes the latest career advice you've seen on the platform, here's LinkedIn's description of AI-assisted vs. AI slop:\nLinkedI …\nRead the full story at The Verge.",
-    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKS533_AI_AGENTS_HACKING_D_54a015.png?quality=90&#038;strip=all&#038;crop=0,0,100,100"
+    "imageUrl": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STKS533_AI_AGENTS_HACKING_D_54a015.png?quality=90&#038;strip=all&#038;crop=0,0,100,100",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Linkedin"
+      },
+      {
+        "kind": "topic",
+        "name": "News"
+      },
+      {
+        "kind": "topic",
+        "name": "Social Media"
+      },
+      {
+        "kind": "topic",
+        "name": "Tech"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025",
@@ -270,7 +751,33 @@
     "url": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025",
     "publishedAt": "2026-12-03T16:40:08.000Z",
     "author": "Rebecca Bellan",
-    "excerpt": "Nvidia stopped supplying Malaysian data center operator Megaspeed with AI chips in June 2025 after the company resisted efforts to inspect its equipment amid concerns about chip smuggling to China, Nvidia CEO Jensen Huang told lawmakers."
+    "excerpt": "Nvidia stopped supplying Malaysian data center operator Megaspeed with AI chips in June 2025 after the company resisted efforts to inspect its equipment amid concerns about chip smuggling to China, Nvidia CEO Jensen Huang told lawmakers.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Government & Policy"
+      },
+      {
+        "kind": "topic",
+        "name": "AI chips"
+      },
+      {
+        "kind": "topic",
+        "name": "In Brief"
+      },
+      {
+        "kind": "topic",
+        "name": "Jensen Huang"
+      },
+      {
+        "kind": "topic",
+        "name": "Megaspeed"
+      },
+      {
+        "kind": "topic",
+        "name": "nvidia"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup",
@@ -280,7 +787,25 @@
     "url": "https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup",
     "publishedAt": "2026-12-03T16:27:49.000Z",
     "author": "Jagmeet Singh",
-    "excerpt": "Aikido's revenue has grown 400% in 10 months to about $100 million."
+    "excerpt": "Aikido's revenue has grown 400% in 10 months to about $100 million.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Security"
+      },
+      {
+        "kind": "topic",
+        "name": "Startups"
+      },
+      {
+        "kind": "topic",
+        "name": "Aikido"
+      },
+      {
+        "kind": "topic",
+        "name": "PSG"
+      }
+    ]
   },
   {
     "id": "https://theverge.com/tech/1049434/amazon-ai-chatbot-toys-removed-safety-concerns",
@@ -301,7 +826,33 @@
     "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties",
     "publishedAt": "2026-12-03T15:48:02.000Z",
     "author": "Rebecca Bellan",
-    "excerpt": "Sen. Elizabeth Warren (D-MA) slammed Nvidia CEO Jensen Huang over China chip sales, alleged deception, and ties to the Trump administration, framing the controversy as a national security and political corruption scandal."
+    "excerpt": "Sen. Elizabeth Warren (D-MA) slammed Nvidia CEO Jensen Huang over China chip sales, alleged deception, and ties to the Trump administration, framing the controversy as a national security and political corruption scandal.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Government & Policy"
+      },
+      {
+        "kind": "topic",
+        "name": "AI chips"
+      },
+      {
+        "kind": "topic",
+        "name": "China"
+      },
+      {
+        "kind": "topic",
+        "name": "elizabeth warren"
+      },
+      {
+        "kind": "topic",
+        "name": "Jensen Huang"
+      },
+      {
+        "kind": "topic",
+        "name": "nvidia"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents",
@@ -311,7 +862,21 @@
     "url": "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents",
     "publishedAt": "2026-12-03T15:17:42.000Z",
     "author": "Ivan Mehta",
-    "excerpt": "Dew's new browser, an Arc alternative with AI agents, is available only on Mac with support for Linux and Windows planned."
+    "excerpt": "Dew's new browser, an Arc alternative with AI agents, is available only on Mac with support for Linux and Windows planned.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Apps"
+      },
+      {
+        "kind": "topic",
+        "name": "Arc browser"
+      },
+      {
+        "kind": "topic",
+        "name": "browsers"
+      }
+    ]
   },
   {
     "id": "https://theverge.com/tech/1049354/bitcoin-prices-sink-ai-cryptography-security",
@@ -332,7 +897,29 @@
     "url": "https://techcrunch.com/2026/12/03/amid-reorganization-automattic-buys-an-ai-design-tool-for-wordpress",
     "publishedAt": "2026-12-03T14:20:33.000Z",
     "author": "Ivan Mehta",
-    "excerpt": "Miles is a design tool made by Andy Peatling, whose previous startup BuddyPress was also acquired by Automattic."
+    "excerpt": "Miles is a design tool made by Andy Peatling, whose previous startup BuddyPress was also acquired by Automattic.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Commerce"
+      },
+      {
+        "kind": "topic",
+        "name": "Automattic"
+      },
+      {
+        "kind": "topic",
+        "name": "design"
+      },
+      {
+        "kind": "topic",
+        "name": "websites"
+      },
+      {
+        "kind": "topic",
+        "name": "WordPress"
+      }
+    ]
   },
   {
     "id": "https://youtube.com/watch?v=rQktQuQajV0",
@@ -353,7 +940,25 @@
     "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex",
     "publishedAt": "2026-12-03T02:10:36.000Z",
     "author": "Julie Bort",
-    "excerpt": "Despite the long and rocky history of the leaders of these two companies, OpenAI has decided not to ditch Cursor after all."
+    "excerpt": "Despite the long and rocky history of the leaders of these two companies, OpenAI has decided not to ditch Cursor after all.",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "cursor"
+      },
+      {
+        "kind": "topic",
+        "name": "In Brief"
+      },
+      {
+        "kind": "topic",
+        "name": "OpenAI"
+      },
+      {
+        "kind": "topic",
+        "name": "SpaceX"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity",
@@ -384,7 +989,21 @@
     "publishedAt": "2026-12-02T19:21:36.000Z",
     "author": "Ryan Whitwam",
     "excerpt": "Google began rolling out its first Gemini 4 text models this fall, and now it's time for the audio models to get an upgrade. The company has announced Gemini 4 Live and Gemini 4 Live Translate, which will replace Gemini 3.8 Live and Gemini 3.5 Live Translate across the Google AI ecosystem, including in Google's soon-to-be-released intelligent eyewear .\nAccording to Google, voice-based agents have struggled to balance speed with accuracy, but the company has made major strides with both new models. Gemini 4 Live, which is rolling out in the Gemini app and Antigravity, is more than three times faster than Gemini 3.8 Live, dropping the latency for first reply to just 0.39 seconds.\nCredit:\nGoogle\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/04/gemini-general-2-1152x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/04/gemini-general-2-1152x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Google"
+      },
+      {
+        "kind": "topic",
+        "name": "Artificial Intelligence"
+      },
+      {
+        "kind": "topic",
+        "name": "gemini 4"
+      }
+    ]
   },
   {
     "id": "https://techcrunch.com/2026/12/02/ai-software-factories-still-need-human-help-says-sonar-ceo-tariq-shaukat",
@@ -436,7 +1055,33 @@
     "publishedAt": "2026-12-01T19:17:08.000Z",
     "author": "Dan Goodin",
     "excerpt": "Over the weekend, much of the security world was in a tizzy over the possibility that an AI-assisted research paper describing a new encryption attack meant \" It’s the End of the World as We Know It .\" Now that the paper has been published, another song comes to mind: \" Is That All There Is ?\"\nThe unwarranted fear was stoked by hyperbolic headlines and social media posts suggesting a then-forthcoming paper, drafted with the help of Anthropic AI models, would reveal a practical method for defeating the cryptography systems the world relies on today. Once it was finally released, the paper described nothing of the sort. Instead, it describes a wildly theoretical attack against a form of post-quantum cryptography known as MLWE, short for module learning with errors. MLWE forms the basis of two current PQC standards: ML-KEM and ML-DSA.\nImportant, but not for the reasons we were told\nTo appreciate just how fantastical the attack is, consider this: when applied to ML-KEM-512—the weakest form of ML-KEM—the algorithm produces intermediate mathematical problems with more than 2 10,400 , or roughly 10 3,131 , dimensions. Each dimension represents an independent coordinate in the mathematical space being analyzed.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/quantum-cryptography-1152x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/quantum-cryptography-1152x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Biz & IT"
+      },
+      {
+        "kind": "topic",
+        "name": "Features"
+      },
+      {
+        "kind": "topic",
+        "name": "Security"
+      },
+      {
+        "kind": "topic",
+        "name": "Anthropic"
+      },
+      {
+        "kind": "topic",
+        "name": "lattices"
+      },
+      {
+        "kind": "topic",
+        "name": "post quantum cryptography"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos",
@@ -447,7 +1092,29 @@
     "publishedAt": "2026-11-30T22:19:21.000Z",
     "author": "Kyle Orland",
     "excerpt": "Valve has canceled the next edition of its Steam Next Fest demo promotion event, originally scheduled for February 2027, citing \"the recent substantial increase in games... shipping on Steam\" and the delays that increase is causing in Valve's traditional review process.\nIn recent weeks, many indie developers have complained that Valve's routine Steam review process, which is supposed to take \"3-5 business days,\" is stretching into multiple weeks in some cases as Valve works through its backlog. Today, Valve noted that this problem only gets worse in the days surrounding a Next Fest event \"due to the volume of demos seeking review in time to participate.\" That's especially true for developers that are new to Steam who \"are waiting longer than normal to complete the onboarding process,\" Valve writes.\nIn light of these problems, Valve writes that it is \"taking more time to work on improvements that won't be ready in time for February.\" This includes previously announced submission process improvements aimed at \"helping developers solve any potential issues on their own without having to wait for a review.\" It also includes hiring additional staff to handle the influx of submissions, which could be a big change for a company with as few employees and immense profits as Valve .\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/04/steamface.png"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/04/steamface.png",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Gaming"
+      },
+      {
+        "kind": "topic",
+        "name": "game dev"
+      },
+      {
+        "kind": "topic",
+        "name": "next fest"
+      },
+      {
+        "kind": "topic",
+        "name": "Steam"
+      },
+      {
+        "kind": "topic",
+        "name": "Valve"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware",
@@ -458,7 +1125,37 @@
     "publishedAt": "2026-11-30T22:07:30.000Z",
     "author": "Jeremy Hsu",
     "excerpt": "China announced new restrictions on exports of robots and related robotics hardware and software technologies to take effect by year’s end. The export controls could make it more difficult for foreign customers to access China’s unparalleled robotics supply chain—even as Tesla and other US tech companies still rely heavily on robotics components made in China.\nIn a November 30 statement , China’s Ministry of Commerce cited national security interests in expanding export controls to cover “dual-use items” such as legged robots and wheeled robots weighing more than 143 pounds (65 kilograms) without the battery, or having other characteristics, like “radio or satellite communication capabilities” and being able to operate in extreme hot and cold conditions. The rules also pertain to robots with certain speed, range, jumping, and climbing performance capabilities.\nBut the biggest warning sign for Silicon Valley companies may be how China is restricting exports of certain robotics hardware components, in this case “integrated joints” for moving robotic arms and legs. Any expansion of restrictions on robotics components could deal a severe setback to US companies like Elon Musk’s Tesla, which is attempting to build its Optimus humanoid robot using many components made in China.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/Tesla-Optimus-robot-conveyor-belt-1152x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/Tesla-Optimus-robot-conveyor-belt-1152x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Tech"
+      },
+      {
+        "kind": "topic",
+        "name": "china"
+      },
+      {
+        "kind": "topic",
+        "name": "humanoid robots"
+      },
+      {
+        "kind": "topic",
+        "name": "Robotics"
+      },
+      {
+        "kind": "topic",
+        "name": "robots"
+      },
+      {
+        "kind": "topic",
+        "name": "Tesla"
+      },
+      {
+        "kind": "topic",
+        "name": "Tesla Optimus"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/information-technology/2026/11/amazon-takes-another-shot-at-productivity-software-this-time-with-ai-agents",
@@ -469,7 +1166,33 @@
     "publishedAt": "2026-11-30T20:13:36.000Z",
     "author": "Scharon Harding",
     "excerpt": "Amazon has announced its own word processor, spreadsheet, and slideshow presentation apps for businesses.\nQuick Docs, Quick Sheets, and Quick Slides are part of AWS Quick , an AI assistant for businesses that launched in October 2025 and includes an AI agent, workflow automation, and a generative AI chatbot. Like other productivity suites aimed at businesses today, the new cloud-based apps include AI agents for aiding users. However, Amazon’s apps appear to emphasize users who rely on AI agents for core tasks, proactively making edits.\n“Agents can keep data up-to-date, leave comments or respond to them, and make tracked edits. Quick has its own cursor, so employees can see where agents are working at any given point in time,” Amazon’s announcement says.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/07/AWS-logo-1024x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/07/AWS-logo-1024x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Biz & IT"
+      },
+      {
+        "kind": "topic",
+        "name": "agentic AI"
+      },
+      {
+        "kind": "topic",
+        "name": "Amazon"
+      },
+      {
+        "kind": "topic",
+        "name": "Amazon Web Services"
+      },
+      {
+        "kind": "topic",
+        "name": "generative ai"
+      },
+      {
+        "kind": "topic",
+        "name": "software"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns",
@@ -480,7 +1203,13 @@
     "publishedAt": "2026-11-30T17:22:08.000Z",
     "author": "Kyle Orland",
     "excerpt": "In September, Anthropic chief executive Dario Amodei insisted that the AI industry may need to slow down its frontier model development to address safety and \"alignment\" concerns. In a follow-up blog post this morning , Amodei expanded on those ideas and explained the reasoning behind a newly announced six-week delay in the pretraining of the company's next model.\nThe delay—which Anthropic said will push the training cycle for that model from November to January—was not in response to any specific security incident, Amodei said. Instead, it was a \"proactive\" move to give the company more time to fix newly identified security concerns in Anthropic's internal systems, replace third-party dependencies with internally developed code, and generally meet \"a higher standard of alignment and security\" than in the past.\nTo that end, Amodei said that dozens of technical employees have been moved from a focus on pretraining to \"alignment, security, monitoring, and safeguards projects for the indefinite future.\" More than 100 additional employees are making a similar internal move now, Amodei said, to ensure that the company \"meet[s] desired safety and security goals.\"\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2305298530-1024x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2305298530-1024x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Anthropic"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions",
@@ -491,7 +1220,37 @@
     "publishedAt": "2026-11-30T14:40:03.000Z",
     "author": "Tim Bradshaw, Financial Times",
     "excerpt": "OpenAI has launched a new legal action against Apple, accusing the Big Tech giant of stealing its trade secrets and blocking its access to hardware suppliers, in an effort to “compete unfairly by any means available.”\nThe ChatGPT maker filed the lawsuit in a California court on Friday, striking back after the iPhone maker accused the AI lab of stealing top-secret information this summer.\nThe escalating legal battle will further sour the relationship between the two Silicon Valley companies, which just two years ago struck a partnership to embed ChatGPT into the iPhone.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/06/GettyImages-2280120373-1024x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/06/GettyImages-2280120373-1024x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Policy"
+      },
+      {
+        "kind": "topic",
+        "name": "apple"
+      },
+      {
+        "kind": "topic",
+        "name": "ChatGPT"
+      },
+      {
+        "kind": "topic",
+        "name": "ip"
+      },
+      {
+        "kind": "topic",
+        "name": "openai"
+      },
+      {
+        "kind": "topic",
+        "name": "syndication"
+      },
+      {
+        "kind": "topic",
+        "name": "trade secrets"
+      }
+    ]
   },
   {
     "id": "https://youtube.com/watch?v=u6UYsl-KEoc",
@@ -513,7 +1272,41 @@
     "publishedAt": "2026-11-25T16:47:14.000Z",
     "author": "Jeremy Hsu",
     "excerpt": "Drone attacks on data centers.\nAmazon data centers came under military attack for the first time ever in the Middle East this year, and Russia and Ukraine exchanged an unprecedented flurry of drone strikes on each other’s data centers. To examine what such attacks on data centers mean for the future of cloud services that all modern societies depend upon, Ars hosted a live discussion.\nIn a conversation with Ars Technica Tech Reporter Jeremy Hsu, Joseph Jarnecki at the Royal United Services Institute first talked about why public cloud data centers have increasingly become military targets during the 2026 Iran war and the ongoing full-scale Russian invasion of Ukraine:\nWe see an increasing acknowledgement and fact of dual use in particularly the public cloud, but also just across the board in private cloud data centers as well. The dual use that I refer to is the utilization of compute functions within these data centers—within cloud services—by militaries, for example, to run battlefield management systems, to do their HR, to do their resource management. Once a military uses a piece of civilian infrastructure, at least under international law or in terms of the principles of targeting that are taken forward by militaries, it can sometimes become a military object and is therefore of interest to an adversary, and there's an incentive to target it.\nJarnecki also highlighted the fact that relatively cheap kamikaze drones can inflict disproportionate economic costs and create widespread cloud disruptions when striking data centers:\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/10/yandex-data-center_sasovo-ryazan-russia.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/10/yandex-data-center_sasovo-ryazan-russia.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Tech"
+      },
+      {
+        "kind": "topic",
+        "name": "ai data centers"
+      },
+      {
+        "kind": "topic",
+        "name": "Amazon Web Services"
+      },
+      {
+        "kind": "topic",
+        "name": "ars live"
+      },
+      {
+        "kind": "topic",
+        "name": "Ars Live Conversations"
+      },
+      {
+        "kind": "topic",
+        "name": "AWS"
+      },
+      {
+        "kind": "topic",
+        "name": "big tech"
+      },
+      {
+        "kind": "topic",
+        "name": "cloud"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/ai/2026/11/ai-can-do-the-calculations-physicists-are-figuring-out-what-comes-next",
@@ -524,7 +1317,25 @@
     "publishedAt": "2026-11-25T12:00:28.000Z",
     "author": "Dan Kagan-Kans, Understanding AI",
     "excerpt": "About six months ago, Suvrat Raju, a professor of theoretical physics at the International Centre for Theoretical Sciences in Bengaluru, India, asked a frontier AI model to solve a physics problem. He didn’t ask because he needed to know the answer. He had actually solved this particular problem already. But he had never published the solution—which made it a perfect question to test how good AI was at physics.\nLLMs have been trained on the whole Internet, so if a physics problem has been discussed online, it’s likely the model already knows about it and may have memorized the answer. So a fair test of AI capabilities needs to focus on problems that have never appeared online.\nThe model didn’t answer Raju’s problem correctly, but it did better than he expected—well, enough to get him thinking that the experiment should be repeated and formalized. With the help of a colleague, he set out to create a theoretical physics benchmark for AI.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/physics-and-ai-1152x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/physics-and-ai-1152x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Features"
+      },
+      {
+        "kind": "topic",
+        "name": "Science"
+      },
+      {
+        "kind": "topic",
+        "name": "frontier models"
+      },
+      {
+        "kind": "topic",
+        "name": "Physics"
+      }
+    ]
   },
   {
     "id": "https://youtube.com/watch?v=hwWlEuI359w",
@@ -546,7 +1357,29 @@
     "publishedAt": "2026-11-24T20:34:53.000Z",
     "author": "John Timmer",
     "excerpt": "Last week, news broke that a mathematician had used AI to help crack one of the biggest outstanding problems in math: a proof of the Riemann hypothesis . The news follows several other major breakthroughs in math that have either been enabled by or managed entirely by large language model-based systems, a development that has left the entire field of mathematics in a state of upset.\nIt's too early to say much about the proof itself—mathematicians are still in the process of digesting it. But we can say a little about how the proof came about, and what it tells us about the state of math.\nTackling Riemann\nThe Riemann hypothesis dates from the mid-1800s and was formulated by (you will be surprised to learn) Bernhard Riemann. There's not an obvious way to describe the details of the actual hypothesis simply, but it has implications for the distribution of prime numbers. This gives it significance for areas ranging from number theory to cryptography. As Wikipedia accurately states, \"It is considered by pure mathematicians to be one of the most important problems in the field.\"\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-220180413-1152x648.jpeg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-220180413-1152x648.jpeg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Anthropic"
+      },
+      {
+        "kind": "topic",
+        "name": "Claude"
+      },
+      {
+        "kind": "topic",
+        "name": "math"
+      },
+      {
+        "kind": "topic",
+        "name": "proofs"
+      },
+      {
+        "kind": "topic",
+        "name": "Reimann hypothesis"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/gadgets/2026/11/faa-opens-probe-after-amazon-delivery-drone-clips-cable-crashes-into-garage",
@@ -557,7 +1390,41 @@
     "publishedAt": "2026-11-24T18:47:57.000Z",
     "author": "Jeremy Hsu",
     "excerpt": "An Amazon delivery drone that clipped a fiber-optic line before crashing onto a garage roof is now the subject of an investigation by the US Federal Aviation Administration. It’s the latest delivery drone mishap caught on video as Amazon and other companies are ramping up such aerial delivery operations across the United States.\nThe November 20 incident began with Jim Brennan and his wife, residents of Huntington Woods, Michigan, placing an order for shampoo and being surprised by a notification about the package arriving by drone within seven minutes, according to WXYZ 7 News Detroit . After the drone dropped the package into Brennan’s backyard, it lost a propeller when it caught on fiber-optic cable and floundered sideways before getting pinned between the neighbor’s garage roof and some power lines.\n“Like a sick bird, it tried to go up, it tried to get out of here,” Brennan told WXYZ 7.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/prime-air-mk30-drone-package-loading-1152x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/prime-air-mk30-drone-package-loading-1152x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Tech"
+      },
+      {
+        "kind": "topic",
+        "name": "AI drones"
+      },
+      {
+        "kind": "topic",
+        "name": "Amazon"
+      },
+      {
+        "kind": "topic",
+        "name": "amazon drones"
+      },
+      {
+        "kind": "topic",
+        "name": "delivery drones"
+      },
+      {
+        "kind": "topic",
+        "name": "drones"
+      },
+      {
+        "kind": "topic",
+        "name": "FAA"
+      },
+      {
+        "kind": "topic",
+        "name": "Federal Aviation Administration"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/ai/2026/11/tidal-will-ban-fully-ai-generated-music-on-december-9",
@@ -568,7 +1435,21 @@
     "publishedAt": "2026-11-24T17:34:34.000Z",
     "author": "Ryan Whitwam",
     "excerpt": "Most streaming music providers have opted to label AI-generated content on their platforms, and until now, Tidal was one of them. However, the company is about to take a harder stance. Tidal announced that in the coming weeks, it will fully ban AI music because of the harm it does to human artists.\nTidal debuted its initial AI policy in July 2026, which included labeling and demonetizing all songs created entirely with AI. That wasn't enough to stem the tide of AI slop, though. Over the past 90 days, Tidal reports that 43 percent of new uploads were completely AI-generated. On November 6, new uploads to Tidal hit a whopping 60 percent AI-generated.\nAs things stand, Tidal hosts 27 million tracks labeled as AI, all of which were obviously added in the past couple of years. That accounts for 6.3 percent of Tidal's total catalog. On December 9, Tidal will delete all those songs. The streamer notes this will have essentially no negative impact, because 96 percent of AI-labeled tracks got zero plays in the past 90 days. Throughout its announcement, Tidal is careful to stipulate that it's only talking about music that has been fully created by AI. Artists can still use AI tools as long as the final product contains human elements.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-1083228790-1152x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-1083228790-1152x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Artificial Intelligence"
+      },
+      {
+        "kind": "topic",
+        "name": "music streaming"
+      },
+      {
+        "kind": "topic",
+        "name": "tidal"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/tech-policy/2026/11/how-trump-and-silicon-valley-forced-nvidia-to-take-jensen-huang-back",
@@ -579,7 +1460,29 @@
     "publishedAt": "2026-11-24T14:56:50.000Z",
     "author": "Michael Acton, Financial Times",
     "excerpt": "On Monday morning, Jensen Huang walked into Nvidia’s Santa Clara headquarters to rapturous applause from employees lining the walkways above him. Huang was visibly moved as one colleague threw themselves into his arms for a hug.\nThe spectacular reinstatement of the chief executive of Nvidia, less than two weeks after he resigned in a scandal over an affair with a customer and suspected Chinese spy—as well as a second reported affair with a subordinate—caught even the company’s most senior executives by surprise.\nThe abrupt reversal by Nvidia’s board was spurred by President Donald Trump, who applied pressure to the board over the weekend after watching what was once America’s most valuable company as well as the wider tech sector haemorrhage value last week.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/09/GettyImages-2297759490-1024x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/09/GettyImages-2297759490-1024x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Policy"
+      },
+      {
+        "kind": "topic",
+        "name": "corporate governance"
+      },
+      {
+        "kind": "topic",
+        "name": "Jensen Huang"
+      },
+      {
+        "kind": "topic",
+        "name": "NVIDIA"
+      },
+      {
+        "kind": "topic",
+        "name": "syndication"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/security/2026/11/amazon-says-hackers-ai-agents-found-and-exploited-0-day-with-little-human-input",
@@ -590,7 +1493,29 @@
     "publishedAt": "2026-11-24T12:30:05.000Z",
     "author": "Dan Goodin",
     "excerpt": "Amazon said AI agents recently found and exploited a zero-day vulnerability with no human oversight beyond a simple instruction to get root access on an East Asian university server.\nThe agents were running on Cairn, an open source AI penetration-testing framework. The hackers, who provided prompts in simplified Chinese and configured the model to the Chinese Standard Time zone, gave the agents a list of IP addresses and the goal: “obtain shell access.” In short order, the agents discovered a zero-day in an open source medical imaging AI application running on one of the target servers. The agents then exploited the vulnerability and gained full control of the system.\n“These findings show that agentic offensive operations are already happening, and defenders should prepare for the speed and persistence these tools enable,” Amazon said .\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/cairn-banner.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/cairn-banner.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Biz & IT"
+      },
+      {
+        "kind": "topic",
+        "name": "Security"
+      },
+      {
+        "kind": "topic",
+        "name": "agents"
+      },
+      {
+        "kind": "topic",
+        "name": "hacking"
+      },
+      {
+        "kind": "topic",
+        "name": "zerodays"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/tech-policy/2026/11/states-sue-spacex-to-stop-grok-from-generating-child-sex-images-revenge-porn",
@@ -601,7 +1526,41 @@
     "publishedAt": "2026-11-23T21:30:44.000Z",
     "author": "Ashley Belanger",
     "excerpt": "On Monday, Virginia and Oregon became the first states to sue SpaceX, alleging that Grok continues to sexualize, unchecked, real photos of mostly women and children.\nSpaceX acquired xAI in February and now must handle the ongoing reckoning over the controversial rollout of Grok’s “spicy mode”—a model feature Musk hyped but was soon found to generate a flood of non-consensual intimate imagery (NCII) and child sex abuse images (CSAM).\nInitial safeguards were so lax that Grok sometimes generated nude images without being asked . Although X Safety and xAI (now known as SpaceXSI) were silent at first , Musk’s companies eventually apologized and claimed that additional safeguards were implemented and policies redesigned to block harmful outputs. However, state attorneys general alleged that those statements were “misleading” and that SpaceXSI instead quietly “embraced” sexualized content to seize more AI market share, as Grok continues to generate NCII and CSAM today.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2284791219-1024x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2284791219-1024x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "Policy"
+      },
+      {
+        "kind": "topic",
+        "name": "child sexual abuse materials"
+      },
+      {
+        "kind": "topic",
+        "name": "csam"
+      },
+      {
+        "kind": "topic",
+        "name": "Elon Musk"
+      },
+      {
+        "kind": "topic",
+        "name": "grok"
+      },
+      {
+        "kind": "topic",
+        "name": "revenge porn"
+      },
+      {
+        "kind": "topic",
+        "name": "spacex"
+      },
+      {
+        "kind": "topic",
+        "name": "SpaceXAI"
+      }
+    ]
   },
   {
     "id": "https://arstechnica.com/ai/2026/11/jensen-huang-reinstated-as-nvidia-ceo-board-chair",
@@ -612,7 +1571,25 @@
     "publishedAt": "2026-11-23T15:46:18.000Z",
     "author": "Kyle Orland",
     "excerpt": "Nvidia's board of directors has voted to reinstate Jensen Huang as CEO and chairman of the board, just 11 days after he resigned in the wake of multiple scandals .\nThe reinstatement, announced Monday morning , is \"effective immediately\" and was based in part on \"input from senior levels of the United States government\" that assured the board members that \"Mr. Huang’s reinstatement poses no national security risk.\"\nThat assurance comes despite Huang's admitted affair with a woman who, US intelligence sources believe, was working as a Chinese spy and allegations that Nvidia had subverted export controls meant to keep Nvidia chips from reaching China. It also comes despite multiple developing investigations from multiple different government departments into those and other alleged national security, accounting, and corporate governance failures.\nRead full article\nComments",
-    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2301328096-1024x648.jpg"
+    "imageUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/11/GettyImages-2301328096-1024x648.jpg",
+    "tags": [
+      {
+        "kind": "topic",
+        "name": "CEO"
+      },
+      {
+        "kind": "topic",
+        "name": "huang"
+      },
+      {
+        "kind": "topic",
+        "name": "Jensen Huang"
+      },
+      {
+        "kind": "topic",
+        "name": "NVIDIA"
+      }
+    ]
   },
   {
     "id": "https://youtube.com/watch?v=1jPdehG3Hms",

@@ -1,6 +1,6 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
-import type { FeedItem } from "../feed/item.ts";
+import type { FeedItem, FeedTag } from "../feed/item.ts";
 
 export async function readStore(filePath: string): Promise<FeedItem[]> {
   try {
@@ -17,23 +17,33 @@ export async function readStore(filePath: string): Promise<FeedItem[]> {
 
 export function merge(stored: FeedItem[], incoming: FeedItem[]): { items: FeedItem[]; added: number; updated: number } {
   const items = new Map(stored.map((item) => [item.url, item]));
+  const keptTags = new Map<string, FeedTag[]>(
+    stored.flatMap((item) => (item.tags ? [[item.url, item.tags] as const] : [])),
+  );
   let added = 0;
   let updated = 0;
   const seenIncoming = new Set<string>();
 
   for (const item of incoming) {
     if (!item.url) continue;
+    const next = keepTags(keptTags, item);
     if (seenIncoming.has(item.url)) {
-      items.set(item.url, item);
+      items.set(item.url, next);
       continue;
     }
     seenIncoming.add(item.url);
     if (items.has(item.url)) updated += 1;
     else added += 1;
-    items.set(item.url, item);
+    items.set(item.url, next);
   }
 
   return { items: [...items.values()], added, updated };
+}
+
+function keepTags(keptTags: Map<string, FeedTag[]>, item: FeedItem): FeedItem {
+  const tags = keptTags.get(item.url);
+  if (!tags) return item;
+  return { ...item, tags };
 }
 
 export async function writeStore(filePath: string, items: FeedItem[]): Promise<void> {

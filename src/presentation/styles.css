@@ -799,6 +799,51 @@ header {
   overflow: hidden;
 }
 
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+}
+
+.card .tags {
+  --tag-row: calc(0.75rem * 1.4 + 0.3rem + 2px);
+  max-height: calc(var(--tag-row) * 2 + 0.35rem);
+  overflow: hidden;
+}
+
+.tag {
+  position: relative;
+  isolation: isolate;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--accent) 72%, var(--muted)), var(--muted));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.tag::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tag-hash {
+  font-weight: 700;
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--accent) 72%, var(--muted)), var(--muted));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .card img {
   display: block;
   width: 100%;

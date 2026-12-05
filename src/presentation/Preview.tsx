@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { FeedItem, FeedRoster } from "../feed/item";
-import { Byline, CoverImage, formatDate, KindLabel, sourceAction } from "./FeedCard";
+import { Byline, CoverImage, formatDate, KindLabel, sourceAction, Tags } from "./FeedCard";
 
 export function Preview({
   roster,
@@ -90,6 +90,7 @@ export function Preview({
           </p>
           <h2 id="preview-title">{item.title}</h2>
           <Byline author={item.kind === "video" ? "" : item.author} date={date} />
+          {item.tags && item.tags.length > 0 ? <Tags names={item.tags.map((tag) => tag.name)} /> : null}
           {videoId ? (
             <iframe
               className="preview-player"

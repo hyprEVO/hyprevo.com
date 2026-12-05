@@ -21,6 +21,8 @@ export type RawFeedItem = {
   "content:encoded"?: string;
   summary?: string;
   enclosure?: { url?: string };
+  categories?: unknown;
+  rawCategories?: unknown;
   mediaThumbnail?: unknown;
   mediaContent?: unknown;
   mediaGroup?: unknown;
@@ -32,6 +34,7 @@ const parser = new Parser({
       ["media:thumbnail", "mediaThumbnail"],
       ["media:content", "mediaContent"],
       ["media:group", "mediaGroup"],
+      ["category", "rawCategories", { keepArray: true }],
     ],
   },
 });

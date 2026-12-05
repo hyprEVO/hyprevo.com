@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "catalog": "tsx src/aggregation/catalog.ts",
     "feed": "tsx src/aggregation/build-feed.ts",
     "aggregate": "tsx src/aggregation/schedule.ts",
     "preview": "vite"

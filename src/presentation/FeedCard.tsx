@@ -20,8 +20,9 @@ export function CoverImage({ src, loading = "lazy" }: { src?: string; loading?: 
   );
 }
 
-export function FeedCard({ item, onOpen }: { item: FeedItem; onOpen: () => void }) {
+export function FeedCard({ item, tags, onOpen }: { item: FeedItem; tags?: string[]; onOpen: () => void }) {
   const date = formatDate(item.publishedAt);
+  const names = tags ?? item.tags?.map((tag) => tag.name);
 
   return (
     <article className="card">
@@ -33,6 +34,7 @@ export function FeedCard({ item, onOpen }: { item: FeedItem; onOpen: () => void 
         <h2>{item.title}</h2>
         <Byline author={item.kind === "video" ? "" : item.author} date={date} />
         <CoverImage src={item.imageUrl} />
+        {names && names.length > 0 ? <Tags names={names} /> : null}
         <span className="btn btn-link card-preview">
           <PreviewIcon />
           Preview
@@ -54,6 +56,19 @@ function PreviewIcon() {
 export function sourceAction(kind: FeedKind): string {
   if (kind === "video") return "Watch video";
   return "Read full article";
+}
+
+export function Tags({ names }: { names: string[] }) {
+  return (
+    <span className="tags">
+      {names.map((name) => (
+        <span className="tag" key={name}>
+          <span className="tag-hash">#</span>
+          {name}
+        </span>
+      ))}
+    </span>
+  );
 }
 
 export function Byline({ author, date }: { author: string; date: string }) {

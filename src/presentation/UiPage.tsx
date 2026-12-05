@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import type { FeedItem } from "../feed/item";
 import { FeedSelect, RefreshButton, TypeFilters } from "./App";
-import { Byline, FeedCard, KindLabel } from "./FeedCard";
+import { Byline, FeedCard, KindLabel, Tags } from "./FeedCard";
 import { ArrowIcon, CloseIcon, ExternalIcon } from "./Preview";
 import { Nav } from "./Nav";
 
@@ -10,6 +10,8 @@ const frame =
   encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360"><rect width="100%" height="100%" fill="#171717"/><text x="50%" y="50%" fill="#b8b8b8" font-family="sans-serif" font-size="20" text-anchor="middle" dominant-baseline="middle">16:9 image</text></svg>`,
   );
+
+const sampleTags = ["Elden Ring Nightreign", "Elden Ring", "Xbox Series X/S", "RPG", "Microsoft", "PlayStation 5"];
 
 const sample: FeedItem = {
   id: "ui-sample",
@@ -183,11 +185,11 @@ export function UiPage() {
         <div className="ui-row">
           <div>
             <p className="ui-label">Rest</p>
-            <FeedCard item={sample} onOpen={() => undefined} />
+            <FeedCard item={sample} tags={sampleTags} onOpen={() => undefined} />
           </div>
           <div className="force-hover">
             <p className="ui-label">Hover</p>
-            <FeedCard item={sample} onOpen={() => undefined} />
+            <FeedCard item={sample} tags={sampleTags} onOpen={() => undefined} />
           </div>
         </div>
       </section>
@@ -205,6 +207,7 @@ export function UiPage() {
             </p>
             <h2>Preview title, Space Grotesk</h2>
             <Byline author={sample.author} date="11/27/2026" />
+            <Tags names={sampleTags} />
             <img src={frame} alt="" />
             <a className="btn btn-outline" href="https://example.com">
               Read full article
