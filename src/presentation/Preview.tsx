@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { FeedItem, FeedRoster } from "../feed/item";
-import { Byline, CoverImage, formatDate, KindLabel, sourceAction, Tags } from "./FeedCard";
+import { Byline, CoverImage, FeedCard, formatDate, KindLabel, sourceAction, Tags } from "./FeedCard";
 
 export function Preview({
   roster,
@@ -10,19 +10,27 @@ export function Preview({
   onClose,
   onPrevious,
   onNext,
+  onSelectTag,
+  related,
+  onOpenRelated,
 }: {
-  roster: FeedRoster;
+  roster?: FeedRoster;
   item: FeedItem;
   hasPrevious: boolean;
   hasNext: boolean;
   onClose: () => void;
   onPrevious: () => void;
   onNext: () => void;
+  onSelectTag?: (name: string) => void;
+  related: FeedItem[];
+  onOpenRelated: (id: string) => void;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
-  const [excerpt, setExcerpt] = useState<string | null>(null);
+  const sideRef = useRef<HTMLElement>(null);
+  const [fetchedExcerpt, setFetchedExcerpt] = useState<string | null>(null);
   const [excerptFailed, setExcerptFailed] = useState(false);
+  const excerpt = item.excerpt !== undefined ? item.excerpt : fetchedExcerpt;
 
   useEffect(() => {
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -47,24 +55,26 @@ export function Preview({
 
   useEffect(() => {
     if (bodyRef.current) bodyRef.current.scrollTop = 0;
+    if (sideRef.current) sideRef.current.scrollTop = 0;
   }, [item.id]);
 
   useEffect(() => {
+    if (item.excerpt !== undefined || !roster) return;
     const controller = new AbortController();
-    setExcerpt(null);
+    setFetchedExcerpt(null);
     setExcerptFailed(false);
     fetch(`/feed/excerpt?roster=${roster}&id=${encodeURIComponent(item.id)}`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));
         return response.json() as Promise<{ excerpt?: string }>;
       })
-      .then((body) => setExcerpt(body.excerpt ?? ""))
+      .then((body) => setFetchedExcerpt(body.excerpt ?? ""))
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === "AbortError") return;
         setExcerptFailed(true);
       });
     return () => controller.abort();
-  }, [item.id, roster]);
+  }, [item.excerpt, item.id, roster]);
 
   const date = formatDate(item.publishedAt);
   const videoId = item.kind === "video" ? youtubeId(item.url) : undefined;
@@ -90,7 +100,9 @@ export function Preview({
           </p>
           <h2 id="preview-title">{item.title}</h2>
           <Byline author={item.kind === "video" ? "" : item.author} date={date} />
-          {item.tags && item.tags.length > 0 ? <Tags names={item.tags.map((tag) => tag.name)} /> : null}
+          {item.tags && item.tags.length > 0 ? (
+            <Tags names={item.tags.map((tag) => tag.name)} onSelect={onSelectTag} />
+          ) : null}
           {videoId ? (
             <iframe
               className="preview-player"
@@ -114,6 +126,19 @@ export function Preview({
           ) : null}
           {excerptFailed ? <p className="preview-excerpt">Could not load the excerpt.</p> : null}
         </div>
+        {related.length > 0 ? (
+          <aside className="preview-side" ref={sideRef}>
+            {item.tags?.[0] ? (
+              <span className="tag preview-side-tag">
+                <span className="tag-hash">#</span>
+                {item.tags[0].name}
+              </span>
+            ) : null}
+            {related.map((relatedItem) => (
+              <FeedCard key={relatedItem.id} item={relatedItem} compact onOpen={() => onOpenRelated(relatedItem.id)} />
+            ))}
+          </aside>
+        ) : null}
         <div className="preview-navs">
           <button
             type="button"

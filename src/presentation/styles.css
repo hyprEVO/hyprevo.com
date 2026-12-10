@@ -33,10 +33,14 @@ body {
   .nav,
   .shell-main,
   .card,
+  .show img,
   .nav-links a,
   .nav-toggle,
   .filters select,
   .filter-kind,
+  .search,
+  .search-clear,
+  .search-submit,
   .btn,
   .preview-nav,
   .preview-close,
@@ -59,10 +63,14 @@ body {
     .nav,
     .shell-main,
     .card,
+    .show img,
     .nav-links a,
     .nav-toggle,
     .filters select,
     .filter-kind,
+    .search,
+    .search-clear,
+    .search-submit,
     .btn,
     .preview-nav,
     .preview-close,
@@ -342,16 +350,182 @@ body {
   padding: 3rem 1.25rem;
 }
 
+main > .page {
+  padding-top: 0;
+}
+
+.shows {
+  width: min(100%, calc(5 * 15rem + 4 * 2rem));
+  margin: 0 auto;
+}
+
+.shows h1 {
+  margin: 0 0 1.5rem;
+  font-family: var(--display);
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.content > .shows.is-show {
+  grid-column: 1 / -1;
+  width: auto;
+  margin: 0;
+}
+
+.show-back {
+  margin: 0 0 0.75rem;
+}
+
+.show-back a {
+  color: var(--accent);
+  font-family: var(--display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.show-back a:hover,
+.show-back a:focus-visible {
+  color: var(--text);
+  outline: none;
+}
+
+.shows.is-show h1 {
+  margin-bottom: 0.35rem;
+}
+
+.show-line {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+.show-switch {
+  width: min(100%, calc(5 * 12rem + 4 * 1.25rem));
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.show-switch-label {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+}
+
+.show-switch .show-row {
+  gap: 1.25rem;
+}
+
+.show-switch .show h2 {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.show-switch .show p {
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+}
+
+.show[aria-current="page"] img {
+  border-color: var(--line-strong);
+}
+
+.show-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.show {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.show img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+
+.show:hover img,
+.show:focus-visible img {
+  border-color: var(--line-strong);
+}
+
+.show:focus-visible {
+  outline: none;
+}
+
+.show h2 {
+  margin: 0.75rem 0 0;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.show p {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 800px) {
+  .shows {
+    width: min(100%, calc(2 * 15rem + 2rem));
+  }
+
+  .show-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .show-switch {
+    width: min(100%, calc(2 * 12rem + 1.25rem));
+  }
+
+  .shows h1,
+  .page h1 {
+    font-size: 1.85rem;
+  }
+}
+
 .page h1 {
   margin: 0;
   font-family: var(--display);
-  font-size: 1.6rem;
+  font-size: 2.25rem;
   font-weight: 600;
+  line-height: 1.15;
 }
 
 .page p {
   margin: 0.75rem 0 0;
   color: var(--muted);
+}
+
+.about img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.about p:first-of-type {
+  margin-top: 1.5rem;
 }
 
 main {
@@ -366,6 +540,12 @@ header {
   margin: 0;
   padding: 2rem 0 2.75rem;
   text-align: center;
+}
+
+header.is-divided {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2rem;
 }
 
 .logo {
@@ -403,10 +583,18 @@ header {
 
 .filters {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
   margin: 0 0 2rem;
+}
+
+.filter-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
 }
 
 .filter-kinds {
@@ -511,6 +699,101 @@ header {
   outline: none;
 }
 
+.filters .search {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: 15rem;
+  margin: 0;
+  gap: 0.55rem;
+  padding: 0.4rem 0.45rem 0.4rem 0.65rem;
+  background: var(--panel);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.search-mark,
+.search-submit {
+  color: var(--accent);
+}
+
+.search:focus-within {
+  border-color: var(--line-strong);
+}
+
+.search svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+
+.search input:focus {
+  outline: none;
+}
+
+.search input::placeholder {
+  color: var(--muted);
+}
+
+.search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.search-clear {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.search-clear:hover,
+.search-clear:focus-visible {
+  color: var(--text);
+  outline: none;
+}
+
+.search-submit {
+  display: inline-flex;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.search-submit:hover,
+.search-submit:focus-visible {
+  color: color-mix(in srgb, var(--accent) 65%, white);
+  outline: none;
+}
+
 @media (max-width: 800px) {
   .content {
     width: 100%;
@@ -521,6 +804,11 @@ header {
     flex-direction: column;
     align-items: stretch;
     gap: 0.75rem;
+  }
+
+  .filter-main {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .filter-kinds {
@@ -534,11 +822,18 @@ header {
 
   .filter-tools {
     width: 100%;
+    flex-wrap: wrap;
   }
 
   .filters label {
     width: auto;
     flex: 1;
+  }
+
+  .filters .search {
+    align-self: flex-start;
+    width: 15rem;
+    max-width: 100%;
   }
 
   .filters select {
@@ -572,6 +867,11 @@ header {
   grid-template-columns: repeat(auto-fill, var(--card));
   justify-content: start;
   gap: 2rem;
+}
+
+.feed > .status,
+.feed > .empty {
+  grid-column: 1 / -1;
 }
 
 @media (max-width: 800px) {
@@ -799,6 +1099,27 @@ header {
   overflow: hidden;
 }
 
+.card-compact {
+  width: 100%;
+  box-shadow: none;
+}
+
+.card-compact .card-open {
+  padding: 0.75rem;
+}
+
+.card-compact h2 {
+  margin-top: 0.4rem;
+}
+
+.card-compact .date {
+  margin-top: 0.15rem;
+}
+
+.card-compact img {
+  margin-top: 0.4rem;
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
@@ -818,13 +1139,46 @@ header {
   padding: 0.15rem 0.45rem;
   border: 1px solid var(--line);
   border-radius: 6px;
+  background-color: transparent;
   background-image: linear-gradient(90deg, color-mix(in srgb, var(--accent) 72%, var(--muted)), var(--muted));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  font-family: inherit;
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.4;
+  cursor: default;
+}
+
+button.tag {
+  cursor: pointer;
+}
+
+.filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.95rem;
+}
+
+.filter-tag svg {
+  width: 0.75em;
+  height: 0.75em;
+  flex: none;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .tag::before {
@@ -867,9 +1221,10 @@ header {
 .preview {
   position: relative;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  width: min(100%, 640px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: min(100%, calc(640px * 1.5));
   max-height: min(100%, calc(100vh - 4rem));
   overflow: hidden;
   background: var(--panel);
@@ -877,30 +1232,105 @@ header {
   border-radius: 6px;
 }
 
+.preview:not(:has(.preview-side)) {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 640px);
+}
+
 .preview-body {
+  grid-column: 1;
+  grid-row: 1;
   box-sizing: border-box;
   min-height: 0;
   overflow: auto;
   padding: 1.5rem;
 }
 
+.preview-side {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  padding: 3.15rem 0.75rem 0.75rem;
+  overflow: auto;
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+}
+
+.preview-side-tag {
+  align-self: center;
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+}
+
+.preview-body,
+.preview-side {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.preview-body::-webkit-scrollbar,
+.preview-side::-webkit-scrollbar {
+  width: 8px;
+}
+
+.preview-body::-webkit-scrollbar-thumb,
+.preview-side::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 6px;
+}
+
+.preview-body::-webkit-scrollbar-track,
+.preview-side::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 .preview-navs {
   display: flex;
+  grid-column: 1;
+  grid-row: 2;
   flex: none;
 }
 
-.preview .meta {
+@media (max-width: 800px) {
+  .preview {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    width: min(100%, 640px);
+  }
+
+  .preview-side {
+    grid-column: 1;
+    grid-row: 2;
+    max-height: 22rem;
+    padding: 0.75rem;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .preview-navs {
+    grid-row: 3;
+  }
+}
+
+.preview-body > .meta {
   padding-right: 2rem;
 }
 
-.preview h2 {
+.preview-body h2 {
   margin: 1rem 0 0;
   font-family: var(--display);
   font-size: 1.6rem;
   font-weight: 600;
 }
 
-.preview img,
+.preview-body > img,
 .preview-player {
   display: block;
   width: 100%;
@@ -911,7 +1341,7 @@ header {
   background: #000;
 }
 
-.preview img {
+.preview-body > img {
   object-fit: cover;
 }
 

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import type { FeedItem } from "../feed/item";
-import { FeedSelect, RefreshButton, TypeFilters } from "./App";
+import { FeedSelect, RefreshButton, SearchField, TypeFilters } from "./App";
 import { Byline, FeedCard, KindLabel, Tags } from "./FeedCard";
 import { ArrowIcon, CloseIcon, ExternalIcon } from "./Preview";
 import { Nav } from "./Nav";
@@ -12,6 +12,42 @@ const frame =
   );
 
 const sampleTags = ["Elden Ring Nightreign", "Elden Ring", "Xbox Series X/S", "RPG", "Microsoft", "PlayStation 5"];
+
+const sideSamples: FeedItem[] = [
+  {
+    id: "ui-side-1",
+    kind: "article",
+    title: "A shorter card title for the sidebar",
+    sourceName: "Source",
+    url: "https://example.com",
+    publishedAt: "2026-11-26T12:00:00.000Z",
+    author: "Author Name",
+    imageUrl: frame,
+    excerpt: "",
+  },
+  {
+    id: "ui-side-2",
+    kind: "video",
+    title: "Sidebar video title, two lines at most",
+    sourceName: "Source",
+    url: "https://example.com",
+    publishedAt: "2026-11-25T12:00:00.000Z",
+    author: "Author Name",
+    imageUrl: frame,
+    excerpt: "",
+  },
+  {
+    id: "ui-side-3",
+    kind: "article",
+    title: "Another story that shares the first tag",
+    sourceName: "Source",
+    url: "https://example.com",
+    publishedAt: "2026-11-24T12:00:00.000Z",
+    author: "Author Name",
+    imageUrl: frame,
+    excerpt: "",
+  },
+];
 
 const sample: FeedItem = {
   id: "ui-sample",
@@ -115,7 +151,8 @@ export function UiPage() {
           <li>Card width, 320px</li>
           <li>Gap between cards, 2rem</li>
           <li>Card padding, 1.25rem</li>
-          <li>Preview width, 640px</li>
+          <li>Preview column, 640px</li>
+          <li>Preview sidebar, 320px</li>
           <li>Preview padding, 1.5rem</li>
           <li>Wordmark max width, 280px</li>
           <li>Image, 16:9</li>
@@ -166,11 +203,14 @@ export function UiPage() {
       <section>
         <h2>Controls</h2>
         <div className="filters">
-          <TypeFilters
-            selected={["article"]}
-            onAll={() => undefined}
-            onToggle={() => undefined}
-          />
+          <div className="filter-main">
+            <TypeFilters
+              selected={["article"]}
+              onAll={() => undefined}
+              onToggle={() => undefined}
+            />
+            <SearchField />
+          </div>
           <div className="filter-tools">
             <FeedSelect />
             <RefreshButton />
@@ -219,6 +259,15 @@ export function UiPage() {
             </a>
             <p className="preview-excerpt">{sample.excerpt}</p>
           </div>
+          <aside className="preview-side">
+            <span className="tag preview-side-tag">
+              <span className="tag-hash">#</span>
+              Elden Ring Nightreign
+            </span>
+            {sideSamples.map((item) => (
+              <FeedCard key={item.id} item={item} compact onOpen={() => undefined} />
+            ))}
+          </aside>
           <div className="preview-navs">
             <button type="button" className="preview-nav prev" disabled>
               <ArrowIcon direction="left" />

@@ -20,12 +20,22 @@ export function CoverImage({ src, loading = "lazy" }: { src?: string; loading?: 
   );
 }
 
-export function FeedCard({ item, tags, onOpen }: { item: FeedItem; tags?: string[]; onOpen: () => void }) {
+export function FeedCard({
+  item,
+  tags,
+  compact = false,
+  onOpen,
+}: {
+  item: FeedItem;
+  tags?: string[];
+  compact?: boolean;
+  onOpen: () => void;
+}) {
   const date = formatDate(item.publishedAt);
   const names = tags ?? item.tags?.map((tag) => tag.name);
 
   return (
-    <article className="card">
+    <article className={compact ? "card card-compact" : "card"}>
       <button type="button" className="card-open" onClick={onOpen}>
         <p className="meta">
           <span className="source">{item.sourceName}</span>
@@ -34,11 +44,13 @@ export function FeedCard({ item, tags, onOpen }: { item: FeedItem; tags?: string
         <h2>{item.title}</h2>
         <Byline author={item.kind === "video" ? "" : item.author} date={date} />
         <CoverImage src={item.imageUrl} />
-        {names && names.length > 0 ? <Tags names={names} /> : null}
-        <span className="btn btn-link card-preview">
-          <PreviewIcon />
-          Preview
-        </span>
+        {!compact && names && names.length > 0 ? <Tags names={names} /> : null}
+        {!compact ? (
+          <span className="btn btn-link card-preview">
+            <PreviewIcon />
+            Preview
+          </span>
+        ) : null}
       </button>
     </article>
   );
@@ -58,15 +70,22 @@ export function sourceAction(kind: FeedKind): string {
   return "Read full article";
 }
 
-export function Tags({ names }: { names: string[] }) {
+export function Tags({ names, onSelect }: { names: string[]; onSelect?: (name: string) => void }) {
   return (
     <span className="tags">
-      {names.map((name) => (
-        <span className="tag" key={name}>
-          <span className="tag-hash">#</span>
-          {name}
-        </span>
-      ))}
+      {names.map((name) =>
+        onSelect ? (
+          <button type="button" className="tag" key={name} onClick={() => onSelect(name)}>
+            <span className="tag-hash">#</span>
+            {name}
+          </button>
+        ) : (
+          <span className="tag" key={name}>
+            <span className="tag-hash">#</span>
+            {name}
+          </span>
+        ),
+      )}
     </span>
   );
 }

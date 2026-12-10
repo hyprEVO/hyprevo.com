@@ -1,4 +1,5 @@
 import { buildFeed } from "./build-feed.ts";
+import { buildOriginals } from "./originals.ts";
 import { catalogIsDue, nextCatalogRefresh, refreshCatalog } from "./catalog.ts";
 
 const FEED_INTERVAL_MS = 30 * 60 * 1000;
@@ -30,6 +31,13 @@ while (true) {
   } catch (error) {
     const message = error instanceof Error ? error.message : "unknown error";
     console.log(`Pull failed: ${message}`);
+  }
+
+  try {
+    await buildOriginals();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "unknown error";
+    console.log(`Originals pull failed: ${message}`);
   }
 
   const wait = Math.max(0, FEED_INTERVAL_MS - (Date.now() - started));

@@ -6,6 +6,7 @@ import type { FeedItem, FeedKind, FeedRoster, FeedTag } from "../feed/item.ts";
 import type { CatalogGame } from "./catalog.ts";
 import { normalize } from "./normalize.ts";
 import { select } from "./select.ts";
+import { buildOriginals } from "./originals.ts";
 import { collectFeed } from "./sources/feed.ts";
 import { rosters } from "./sources/roster.ts";
 import { merge, readStore, writeStore } from "./store.ts";
@@ -219,5 +220,11 @@ function failureReason(error: unknown): string {
 const entry = process.argv[1] ? pathToFileURL(resolve(process.argv[1])).href : "";
 if (import.meta.url === entry) {
   const ok = await buildFeed();
+  try {
+    await buildOriginals();
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "unknown error";
+    console.log(`Originals pull failed: ${message}`);
+  }
   if (!ok) process.exitCode = 1;
 }

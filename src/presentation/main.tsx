@@ -13,7 +13,7 @@ const path = window.location.pathname.replace(/\/$/, "") || "/";
 const page =
   path === "/ui" ? (
     <UiPage />
-  ) : path === "/originals" ? (
+  ) : path === "/originals" || path.startsWith("/originals/") ? (
     <OriginalsPage />
   ) : path === "/topics" ? (
     <TopicsPage />

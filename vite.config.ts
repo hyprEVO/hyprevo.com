@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { feedFileName, feedRosters, isFeedRoster } from "./src/feed/files.ts";
+import { feedFileName, feedRosters, isFeedRoster, originalsFileName } from "./src/feed/files.ts";
 import type { FeedItem, FeedRoster } from "./src/feed/item.ts";
 
 function serveFeed(): Plugin {
@@ -14,6 +14,10 @@ function serveFeed(): Plugin {
         sendJson(response, 200, list);
       });
     }
+
+    middlewares.use(`/${originalsFileName}`, async (_request, response) => {
+      sendJson(response, 200, await readOriginals());
+    });
 
     middlewares.use("/feed/excerpt", async (request, response) => {
       const roster = queryValue(request.url, "roster");
@@ -41,6 +45,17 @@ function serveFeed(): Plugin {
       attach(server.middlewares);
     },
   };
+}
+
+async function readOriginals(): Promise<unknown> {
+  try {
+    const text = await readFile(resolve("data", originalsFileName), "utf8");
+    const parsed: unknown = JSON.parse(text);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT") return [];
+    throw error;
+  }
 }
 
 async function readFeed(roster: FeedRoster): Promise<FeedItem[]> {

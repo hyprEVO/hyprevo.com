@@ -57,7 +57,7 @@ export function Nav({
       </div>
       <ul className="nav-links">
         {links.map((link) => {
-          const active = path === link.href;
+          const active = link.href === "/" ? path === "/" : path === link.href || path.startsWith(`${link.href}/`);
           return (
             <li key={link.href}>
               <a href={link.href} aria-current={active ? "page" : undefined}>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { feedFileName } from "../feed/files";
 import type { FeedItem, FeedKind, FeedRoster } from "../feed/item";
 import { FeedCard, KindIcon } from "./FeedCard";
@@ -26,6 +26,10 @@ export function App() {
   const [roster, setRoster] = useState<FeedRoster>("games");
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [query, setQuery] = useState("");
+  const [shownQuery, setShownQuery] = useState("");
+  const [tagFilters, setTagFilters] = useState<string[]>([]);
+  const [shownTagFilters, setShownTagFilters] = useState<string[]>([]);
   const rosterRef = useRef(roster);
   const loadRef = useRef<AbortController | null>(null);
   rosterRef.current = roster;
@@ -72,11 +76,13 @@ export function App() {
         return;
       }
       setShownSelected(selected);
+      setShownTagFilters(tagFilters);
+      setShownQuery(query);
       setLoading(false);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [ready, loading, selected]);
+  }, [ready, loading, selected, tagFilters, query]);
 
   function choose(next: FeedKind[]) {
     setSelected(next);
@@ -86,12 +92,37 @@ export function App() {
   function chooseRoster(next: FeedRoster) {
     rosterRef.current = next;
     setRoster(next);
+    setQuery("");
+    setShownQuery("");
+    setTagFilters([]);
+    setShownTagFilters([]);
     setLoading(true);
     reload(next);
   }
 
+  function selectTag(name: string) {
+    setPreviewId(null);
+    setTagFilters((current) => (current.includes(name) ? current : [...current, name]));
+    setShownTagFilters((current) => (current.includes(name) ? current : [...current, name]));
+  }
+
+  function removeTag(name: string) {
+    setTagFilters((current) => current.filter((tag) => tag !== name));
+    setLoading(true);
+  }
+
+  function submitSearch(value: string) {
+    setQuery(value);
+    setShownQuery(value);
+  }
+
+  function clearSearch() {
+    setQuery("");
+    if (shownQuery) setLoading(true);
+  }
+
   const visible = items
-    .filter((item) => shownSelected.includes(item.kind))
+    .filter((item) => shownSelected.includes(item.kind) && matchesFeed(item, shownQuery, shownTagFilters))
     .sort((a, b) => comparePublished(a.publishedAt, b.publishedAt));
   const previewIndex = visible.findIndex((item) => item.id === previewId);
   const preview = previewIndex >= 0 ? visible[previewIndex] : undefined;
@@ -102,17 +133,34 @@ export function App() {
 
   return (
     <main>
-      <header>
-        <img className="logo" src="/logotype.svg" alt="hyprEVO" />
-        <p className="tagline">Stay Ahead of the Game</p>
-      </header>
+      <PageHeader />
       <div className="content">
         <section className="filters" aria-label="Filters">
-          <TypeFilters
-            selected={selected}
-            onAll={() => choose(feedKinds.map((option) => option.value))}
-            onToggle={(kind) => choose(selected.length === 1 && selected[0] === kind ? [] : [kind])}
-          />
+          <div className="filter-main">
+            <TypeFilters
+              selected={selected}
+              onAll={() => choose(feedKinds.map((option) => option.value))}
+              onToggle={(kind) => choose(selected.length === 1 && selected[0] === kind ? [] : [kind])}
+            />
+            <SearchField key={roster} onSubmit={submitSearch} onClear={clearSearch} />
+            {tagFilters.length > 0 ? (
+              <div className="filter-tags">
+                {tagFilters.map((name) => (
+                  <button
+                    key={name}
+                    type="button"
+                    className="tag filter-tag"
+                    aria-label={`Remove ${name}`}
+                    onClick={() => removeTag(name)}
+                  >
+                    <span className="tag-hash">#</span>
+                    {name}
+                    <ClearIcon />
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
           <div className="filter-tools">
             <FeedSelect value={roster} onChange={chooseRoster} />
             <RefreshButton busy={refreshing} onClick={() => reload()} />
@@ -147,9 +195,21 @@ export function App() {
           onClose={() => setPreviewId(null)}
           onPrevious={() => setPreviewId(visible[previewIndex - 1].id)}
           onNext={() => setPreviewId(visible[previewIndex + 1].id)}
+          onSelectTag={selectTag}
+          related={relatedByTopTag(visible, preview, 4)}
+          onOpenRelated={setPreviewId}
         />
       ) : null}
     </main>
+  );
+}
+
+export function PageHeader({ divided = false }: { divided?: boolean }) {
+  return (
+    <header className={divided ? "is-divided" : undefined}>
+      <img className="logo" src="/logotype.svg" alt="hyprEVO" />
+      <p className="tagline">Stay Ahead of the Game</p>
+    </header>
   );
 }
 
@@ -203,6 +263,55 @@ export function FeedSelect({ value, onChange }: { value?: FeedRoster; onChange?:
   );
 }
 
+export function SearchField({
+  onSubmit,
+  onClear,
+}: {
+  onSubmit?: (value: string) => void;
+  onClear?: () => void;
+} = {}) {
+  const [text, setText] = useState("");
+  const inputId = useId();
+
+  return (
+    <form
+      className="search"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSubmit?.(text);
+      }}
+    >
+      <SearchIcon />
+      <label className="sr-only" htmlFor={inputId}>
+        Search
+      </label>
+      <input
+        id={inputId}
+        type="search"
+        value={text}
+        placeholder="Search"
+        onChange={(event) => setText(event.target.value)}
+      />
+      {text ? (
+        <button
+          type="button"
+          className="search-clear"
+          aria-label="Clear search"
+          onClick={() => {
+            setText("");
+            onClear?.();
+          }}
+        >
+          <ClearIcon />
+        </button>
+      ) : null}
+      <button type="submit" className="search-submit" aria-label="Submit search">
+        <SubmitIcon />
+      </button>
+    </form>
+  );
+}
+
 export function RefreshButton({ busy = false, onClick }: { busy?: boolean; onClick?: () => void }) {
   return (
     <button type="button" className="filter-kind refresh" onClick={onClick} disabled={busy} aria-busy={busy}>
@@ -221,6 +330,33 @@ function RefreshIcon() {
   );
 }
 
+function SearchIcon() {
+  return (
+    <svg className="search-mark" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" />
+      <path d="M20 20l-3.5-3.5" />
+    </svg>
+  );
+}
+
+function SubmitIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 12h14" />
+      <path d="M13 6l6 6-6 6" />
+    </svg>
+  );
+}
+
+function ClearIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 6l12 12" />
+      <path d="M18 6L6 18" />
+    </svg>
+  );
+}
+
 function AllIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -233,6 +369,32 @@ function AllIcon() {
 
 function sameKinds(a: readonly FeedKind[], b: readonly FeedKind[]): boolean {
   return a.length === b.length && a.every((kind, index) => kind === b[index]);
+}
+
+function relatedByTopTag(items: readonly FeedItem[], current: FeedItem, limit: number): FeedItem[] {
+  const tag = current.tags?.[0]?.name;
+  if (!tag) return [];
+  const matches: FeedItem[] = [];
+  for (const item of items) {
+    if (item.id === current.id) continue;
+    if (!item.tags?.some((entry) => entry.name === tag)) continue;
+    matches.push(item);
+    if (matches.length === limit) break;
+  }
+  return matches;
+}
+
+function matchesFeed(item: FeedItem, query: string, tags: readonly string[]): boolean {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length > 0) {
+    const haystack = [item.title, item.sourceName, item.author, ...(item.tags ?? []).map((tag) => tag.name)]
+      .join(" ")
+      .toLowerCase();
+    if (!words.every((word) => haystack.includes(word))) return false;
+  }
+  if (tags.length === 0) return true;
+  const names = new Set((item.tags ?? []).map((tag) => tag.name));
+  return tags.every((tag) => names.has(tag));
 }
 
 function comparePublished(a: string, b: string): number {

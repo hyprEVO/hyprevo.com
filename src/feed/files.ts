@@ -8,6 +8,8 @@ const feedFiles = {
 
 export const feedRosters = Object.keys(feedFiles) as FeedRoster[];
 
+export const originalsFileName = "originals.json";
+
 export function feedFileName(roster: FeedRoster): string {
   return feedFiles[roster];
 }
