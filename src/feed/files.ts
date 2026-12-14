@@ -1,4 +1,4 @@
-import type { FeedRoster } from "./item.ts";
+import type { FeedRoster } from "./item";
 
 const feedFiles = {
   games: "games.json",

@@ -1,5 +1,6 @@
+"use client";
+
 import { useEffect, useState } from "react";
-import { originalsFileName } from "../feed/files";
 import type { FeedItem } from "../feed/item";
 import { PageHeader } from "./App";
 import { FeedCard } from "./FeedCard";
@@ -13,79 +14,67 @@ const shows = [
   { id: "hyprevo-presents", title: "hyprEVO Presents", line: "Step into the lifestyle", image: "/shows/hyprevo-presents.jpg" },
 ];
 
-export function OriginalsPage() {
-  const show = shows.find((entry) => entry.id === showIdFromPath());
-  const [items, setItems] = useState<FeedItem[] | null>(null);
-  const [failed, setFailed] = useState(false);
+export function OriginalsPage({
+  showId,
+  items = [],
+  failed = false,
+}: {
+  showId?: string;
+  items?: FeedItem[];
+  failed?: boolean;
+}) {
+  const show = shows.find((entry) => entry.id === showId);
+  if (!show) return <OriginalsIndex />;
+  return <ShowPage show={show} items={items} failed={failed} />;
+}
+
+function OriginalsIndex() {
+  return (
+    <main>
+      <PageHeader divided />
+      <section className="shows" aria-labelledby="originals-title">
+        <h1 id="originals-title">Original Shows</h1>
+        <ShowRow />
+      </section>
+    </main>
+  );
+}
+
+function ShowPage({ show, items, failed }: { show: (typeof shows)[number]; items: FeedItem[]; failed: boolean }) {
   const [previewId, setPreviewId] = useState<string | null>(null);
+  const previewIndex = items.findIndex((item) => item.id === previewId);
+  const preview = previewIndex >= 0 ? items[previewIndex] : undefined;
 
   useEffect(() => {
-    if (!show) return;
-    const controller = new AbortController();
-    setItems(null);
-    setFailed(false);
-    setPreviewId(null);
-    fetch(`/${originalsFileName}`, { cache: "no-store", signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(String(response.status));
-        return response.json() as Promise<unknown>;
-      })
-      .then((body) => setItems(videosFor(body, show.id)))
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setFailed(true);
-      });
-    return () => controller.abort();
-  }, [show]);
-
-  const previewIndex = items?.findIndex((item) => item.id === previewId) ?? -1;
-  const preview = previewIndex >= 0 && items ? items[previewIndex] : undefined;
-  const loading = Boolean(show) && items === null && !failed;
+    if (previewId !== null && previewIndex < 0) setPreviewId(null);
+  }, [previewId, previewIndex]);
 
   return (
     <main>
       <PageHeader divided />
-      {show ? (
-        <div className="content">
-          <section className="shows is-show" aria-labelledby="originals-title">
-            <p className="show-back">
-              <a href="/originals">Original Shows</a>
-            </p>
-            <h1 id="originals-title">{show.title}</h1>
-            <p className="show-line">{show.line}</p>
-          </section>
-          <div className={loading ? "feed is-loading" : "feed"} aria-busy={loading}>
-            {loading ? (
-              <div className="feed-loading" role="status">
-                <span className="spinner" aria-hidden="true">
-                  <span className="spinner-ring" />
-                  <img src="/icon.svg" alt="" />
-                </span>
-                <span className="sr-only">Loading videos</span>
-              </div>
-            ) : null}
-            {failed ? <p className="status">Could not read this show.</p> : null}
-            {items && items.length === 0 ? <p className="empty">No videos yet.</p> : null}
-            {items?.map((item) => (
-              <FeedCard key={item.id} item={item} onOpen={() => setPreviewId(item.id)} />
-            ))}
-          </div>
-        </div>
-      ) : (
-        <section className="shows" aria-labelledby="originals-title">
-          <h1 id="originals-title">Original Shows</h1>
-          <ShowRow />
-        </section>
-      )}
-      {show ? (
-        <section className="shows show-switch" aria-labelledby="other-shows-title">
-          <p className="show-switch-label" id="other-shows-title">
-            View our other shows as well
+      <div className="content">
+        <section className="shows is-show" aria-labelledby="originals-title">
+          <p className="show-back">
+            <a href="/originals">Original Shows</a>
           </p>
-          <ShowRow currentId={show.id} />
+          <h1 id="originals-title">{show.title}</h1>
+          <p className="show-line">{show.line}</p>
         </section>
-      ) : null}
-      {show && preview && items ? (
+        <div className="feed">
+          {failed ? <p className="status">Could not read this show.</p> : null}
+          {!failed && items.length === 0 ? <p className="empty">No videos yet.</p> : null}
+          {items.map((item) => (
+            <FeedCard key={item.id} item={item} onOpen={() => setPreviewId(item.id)} />
+          ))}
+        </div>
+      </div>
+      <section className="shows show-switch" aria-labelledby="other-shows-title">
+        <p className="show-switch-label" id="other-shows-title">
+          View our other shows as well
+        </p>
+        <ShowRow currentId={show.id} />
+      </section>
+      {preview ? (
         <Preview
           item={preview}
           hasPrevious={previewIndex > 0}
@@ -97,6 +86,25 @@ export function OriginalsPage() {
           onOpenRelated={setPreviewId}
         />
       ) : null}
+    </main>
+  );
+}
+
+export function ShowLoading() {
+  return (
+    <main>
+      <PageHeader divided />
+      <div className="content">
+        <div className="feed is-loading" aria-busy="true">
+          <div className="feed-loading" role="status">
+            <span className="spinner" aria-hidden="true">
+              <span className="spinner-ring" />
+              <img src="/icon.svg" alt="" />
+            </span>
+            <span className="sr-only">Loading videos</span>
+          </div>
+        </div>
+      </div>
     </main>
   );
 }
@@ -118,26 +126,6 @@ function ShowRow({ currentId }: { currentId?: string }) {
       ))}
     </div>
   );
-}
-
-function showIdFromPath(): string | null {
-  const path = window.location.pathname.replace(/\/$/, "") || "/";
-  if (!path.startsWith("/originals/")) return null;
-  const id = path.slice("/originals/".length);
-  if (!id || id.includes("/")) return null;
-  return shows.some((show) => show.id === id) ? id : null;
-}
-
-function videosFor(body: unknown, id: string): FeedItem[] {
-  if (!Array.isArray(body)) return [];
-  const show = body.find((entry) => isShowFeed(entry) && entry.id === id);
-  return show && isShowFeed(show) ? show.items : [];
-}
-
-function isShowFeed(value: unknown): value is { id: string; items: FeedItem[] } {
-  if (!value || typeof value !== "object") return false;
-  const entry = value as { id?: unknown; items?: unknown };
-  return typeof entry.id === "string" && Array.isArray(entry.items);
 }
 
 export function TopicsPage() {

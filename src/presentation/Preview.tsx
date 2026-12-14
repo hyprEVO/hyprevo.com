@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
 import type { FeedItem, FeedRoster } from "../feed/item";
 import { Byline, CoverImage, FeedCard, formatDate, KindLabel, sourceAction, Tags } from "./FeedCard";

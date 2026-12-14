@@ -1,4 +1,7 @@
+"use client";
+
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Footer } from "./Footer";
 
 const NAV_COLLAPSE_MS = 240;
@@ -27,7 +30,8 @@ export function Nav({
   current?: string;
   hidden?: boolean;
 }) {
-  const path = current ?? (window.location.pathname.replace(/\/$/, "") || "/");
+  const pathname = usePathname();
+  const path = (current ?? pathname).replace(/\/$/, "") || "/";
 
   return (
     <nav
@@ -73,23 +77,27 @@ export function Nav({
 }
 
 export function Shell({ children }: { children: React.ReactNode }) {
-  const stored = window.sessionStorage.getItem("nav") === "collapsed";
-  const [collapsed, setCollapsed] = useState(stored);
-  const [settled, setSettled] = useState(stored);
-  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW_NAV).matches);
+  const [collapsed, setCollapsed] = useState(false);
+  const [settled, setSettled] = useState(false);
+  const [narrow, setNarrow] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const timer = useRef(0);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
   useEffect(() => {
+    const stored = window.sessionStorage.getItem("nav") === "collapsed";
+    setCollapsed(stored);
+    setSettled(stored);
     const query = window.matchMedia(NARROW_NAV);
+    setNarrow(query.matches);
     const onChange = () => {
       setNarrow(query.matches);
       if (!query.matches) setMenuOpen(false);
     };
     query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
+    return () => {
+      window.clearTimeout(timer.current);
+      query.removeEventListener("change", onChange);
+    };
   }, []);
 
   useEffect(() => {

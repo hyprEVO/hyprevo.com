@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import type { FeedItem } from "../feed/item";
 import { FeedSelect, RefreshButton, SearchField, TypeFilters } from "./App";

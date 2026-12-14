@@ -1,5 +1,7 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { feedFileName } from "../feed/files";
+"use client";
+
+import { useEffect, useId, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import type { FeedItem, FeedKind, FeedRoster } from "../feed/item";
 import { FeedCard, KindIcon } from "./FeedCard";
 import { Preview } from "./Preview";
@@ -15,58 +17,40 @@ const feedRosters = [
   { value: "tech", label: "Tech" },
 ] as const satisfies readonly { value: FeedRoster; label: string }[];
 
-export function App() {
+export function App({
+  roster,
+  items,
+  failed = false,
+}: {
+  roster: FeedRoster;
+  items: FeedItem[];
+  failed?: boolean;
+}) {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
   const initialKinds = feedKinds.map((option) => option.value);
-  const [items, setItems] = useState<FeedItem[]>([]);
-  const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [selected, setSelected] = useState<FeedKind[]>(initialKinds);
   const [shownSelected, setShownSelected] = useState<FeedKind[]>(initialKinds);
-  const [roster, setRoster] = useState<FeedRoster>("games");
   const [previewId, setPreviewId] = useState<string | null>(null);
-  const [refreshing, setRefreshing] = useState(false);
   const [query, setQuery] = useState("");
   const [shownQuery, setShownQuery] = useState("");
   const [tagFilters, setTagFilters] = useState<string[]>([]);
   const [shownTagFilters, setShownTagFilters] = useState<string[]>([]);
-  const rosterRef = useRef(roster);
-  const loadRef = useRef<AbortController | null>(null);
-  rosterRef.current = roster;
+  const [seenRoster, setSeenRoster] = useState(roster);
 
-  function reload(next: FeedRoster = rosterRef.current) {
-    loadRef.current?.abort();
-    const controller = new AbortController();
-    loadRef.current = controller;
-    setRefreshing(true);
-    setFailed(false);
-    fetch(`/${feedFileName(next)}`, { cache: "no-store", signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error(String(response.status));
-        return response.json() as Promise<FeedItem[]>;
-      })
-      .then((nextItems) => {
-        setItems(nextItems);
-        setReady(true);
-      })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setFailed(true);
-        setLoading(false);
-      })
-      .finally(() => {
-        if (controller.signal.aborted) return;
-        setRefreshing(false);
-      });
+  if (roster !== seenRoster) {
+    setSeenRoster(roster);
+    setQuery("");
+    setShownQuery("");
+    setTagFilters([]);
+    setShownTagFilters([]);
+    setPreviewId(null);
+    setLoading(false);
   }
 
   useEffect(() => {
-    reload("games");
-    return () => loadRef.current?.abort();
-  }, []);
-
-  useEffect(() => {
-    if (!ready || !loading) return;
+    if (!loading) return;
     let frames = 0;
     let frame = 0;
     const tick = () => {
@@ -82,7 +66,7 @@ export function App() {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [ready, loading, selected, tagFilters, query]);
+  }, [loading, selected, tagFilters, query]);
 
   function choose(next: FeedKind[]) {
     setSelected(next);
@@ -90,14 +74,18 @@ export function App() {
   }
 
   function chooseRoster(next: FeedRoster) {
-    rosterRef.current = next;
-    setRoster(next);
-    setQuery("");
-    setShownQuery("");
-    setTagFilters([]);
-    setShownTagFilters([]);
+    if (next === roster) return;
     setLoading(true);
-    reload(next);
+    const href = next === "games" ? "/" : `/?feed=${next}`;
+    startTransition(() => {
+      router.push(href);
+    });
+  }
+
+  function refresh() {
+    startTransition(() => {
+      router.refresh();
+    });
   }
 
   function selectTag(name: string) {
@@ -163,12 +151,12 @@ export function App() {
           </div>
           <div className="filter-tools">
             <FeedSelect value={roster} onChange={chooseRoster} />
-            <RefreshButton busy={refreshing} onClick={() => reload()} />
+            <RefreshButton busy={pending} onClick={refresh} />
           </div>
         </section>
         {failed ? <p className="status">Could not read the feed.</p> : null}
-        <div className={loading || refreshing ? "feed is-loading" : "feed"} aria-busy={loading || refreshing}>
-          {loading || refreshing ? (
+        <div className={loading || pending ? "feed is-loading" : "feed"} aria-busy={loading || pending}>
+          {loading || pending ? (
             <div className="feed-loading" role="status">
               <span className="spinner" aria-hidden="true">
                 <span className="spinner-ring" />
@@ -177,7 +165,7 @@ export function App() {
               <span className="sr-only">Loading feed</span>
             </div>
           ) : null}
-          {ready && visible.length === 0 && !loading ? (
+          {!failed && !loading && !pending && visible.length === 0 ? (
             <p className="empty">No results.</p>
           ) : (
             visible.map((item) => (
