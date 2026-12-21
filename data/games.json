@@ -111,11 +111,11 @@
     "tags": [
       {
         "kind": "game",
-        "name": "Crisis Core: Final Fantasy VII"
+        "name": "Myst IV: Revelation"
       },
       {
         "kind": "series",
-        "name": "Compilation of Final Fantasy VII"
+        "name": "Myst"
       },
       {
         "kind": "platform",
@@ -127,11 +127,11 @@
       },
       {
         "kind": "genre",
-        "name": "RPG"
+        "name": "Point-and-click"
       },
       {
         "kind": "genre",
-        "name": "Adventure"
+        "name": "Puzzle"
       }
     ]
   },
@@ -369,24 +369,7 @@
     "author": "Game Informer",
     "excerpt": "This week on The Game Informer Show, we're joined by very special guest Vic Michaelis to discuss the new season of Very Important People on Dropout, as well as their own history with games and improv. Plus, the crew digs into their favorite trailers and moments of The Game Awards 2026.\n(Editor's Note: We had some unavoidable audio bleed during the interview segment - apologies for that!)\nThe Game Informer Show is a weekly podcast covering the video game industry. Join us every Friday for chats about video game reviews, news, and exclusive reveals alongside Game Informer staff and special guests from around the industry. Support the show by subscribing to our physical video game magazine!\nJump around using these timestamps:\n00:00 - Intro\n04:03 - The Game Awards 2026\n23:26 - Our Favorite Trailers and Announcements\n1:24:16 - Interview w/ Dropout's Vic Michaelis\nAD: Before ink met page, Super Heroes rose from American ideals.\nNow, these virtues take on a powerful new form in America’s Comic Art Coin & Medal Program, a historic collaboration between the United States Mint and DC. Collect limited edition designs featuring Superman, Batman, Wonder Woman, Supergirl, Robin, and Green Lantern in 24-karat gold coins and fine silver medals, plus exclusive Three Medal Sets. Explore the collection at usmint.gov/dc.\nSubmit a question or topic you'd like to hear us discuss: Podcast@GameInformer.com\nSupport Us -- Buy Game Informer Magazine:\nhttps://gameinformer.com/subscribe\nFollow Us on Social Media:\nBluesky - https://bsky.app/profile/gameinformer.com\nInstagram - https://www.instagram.com/GameInformerMagazine\nTikTok - https://www.tiktok.com/@game_informer\nTwitter - https://www.twitter.com/GameInformer\nFacebook - https://www.facebook.com/officialgameinformer/",
     "imageUrl": "https://i2.ytimg.com/vi/5TFyds8_n-M/hqdefault.jpg",
-    "tags": [
-      {
-        "kind": "game",
-        "name": "The Walking Dead"
-      },
-      {
-        "kind": "series",
-        "name": "The Walking Dead - A Telltale Games Series"
-      },
-      {
-        "kind": "genre",
-        "name": "Point-and-click"
-      },
-      {
-        "kind": "genre",
-        "name": "Puzzle"
-      }
-    ]
+    "tags": []
   },
   {
     "id": "https://youtube.com/watch?v=K3OarrlPkSc",
@@ -662,11 +645,7 @@
     "tags": [
       {
         "kind": "game",
-        "name": "The Walking Dead"
-      },
-      {
-        "kind": "series",
-        "name": "The Walking Dead - A Telltale Games Series"
+        "name": "Metro"
       },
       {
         "kind": "platform",
@@ -679,14 +658,6 @@
       {
         "kind": "manufacturer",
         "name": "Sony"
-      },
-      {
-        "kind": "genre",
-        "name": "Point-and-click"
-      },
-      {
-        "kind": "genre",
-        "name": "Puzzle"
       }
     ]
   },
@@ -1406,12 +1377,7 @@
     "author": "Chris Scullion",
     "excerpt": "Prepare for the upcoming return of Phoenix Wright by catching up on the games you missed…\nSource",
     "imageUrl": "https://www.videogameschronicle.com/files/2026/12/Winter-Sale-2026-1920x1080-1.jpg",
-    "tags": [
-      {
-        "kind": "game",
-        "name": "Ace Attorney"
-      }
-    ]
+    "tags": []
   },
   {
     "id": "https://rockpapershotgun.com/bioshock-memento-mori-looks-like-its-about-an-arctic-bunker-city-i-said-moments-before-a-colleague-pointed-out-that-its-probably-about-head-shooty-teleportation-weirdness",
@@ -2688,24 +2654,7 @@
     "author": "Nathan Grayson",
     "excerpt": "An uncomfortable juxtaposition",
     "imageUrl": "https://storage.ghost.io/c/30/f5/30f5b1bb-84ee-4c26-b446-fb9a5e512994/content/images/2026/12/celebs.png",
-    "tags": [
-      {
-        "kind": "game",
-        "name": "LEGO Batman: The Videogame"
-      },
-      {
-        "kind": "series",
-        "name": "Lego Batman"
-      },
-      {
-        "kind": "genre",
-        "name": "Platform"
-      },
-      {
-        "kind": "genre",
-        "name": "Hack and slash/Beat 'em up"
-      }
-    ]
+    "tags": []
   },
   {
     "id": "https://kotaku.com/that-was-the-best-game-awards-ever-2001007453",
@@ -2730,10 +2679,6 @@
     "excerpt": "Development is now in session for a brand-new entry in the Ace Attorney series!\nA long awaited return that's nothing short of a miracle, series creator Shu Takumi is serving up the next chapter in the storied saga, featuring Kaiji Tang as the Mysterious Barman, Cory Yee as the Judge, and Stephen Fu as Phoenix Wright!\nStay tuned for more exciting news!\nThe game is scheduled to release on PlayStation 5. Store pages will be available soon, so be sure to add the game to your Wishlist!\n*Wishlist availability and timing may vary depending on the platform and region.\n#ps5 #ps5games #tga2026 #thegameawards #aceattorney",
     "imageUrl": "https://i4.ytimg.com/vi/SUa-ixDWYDw/hqdefault.jpg",
     "tags": [
-      {
-        "kind": "game",
-        "name": "Ace Attorney"
-      },
       {
         "kind": "platform",
         "name": "PlayStation 5"
@@ -3358,10 +3303,6 @@
     "imageUrl": "https://i3.ytimg.com/vi/vjt67gEaC_k/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Lords of the Fallen"
-      },
-      {
         "kind": "platform",
         "name": "PlayStation 5"
       },
@@ -3372,14 +3313,6 @@
       {
         "kind": "manufacturer",
         "name": "Sony"
-      },
-      {
-        "kind": "genre",
-        "name": "RPG"
-      },
-      {
-        "kind": "genre",
-        "name": "Hack and slash/Beat 'em up"
       }
     ]
   },
@@ -3487,11 +3420,11 @@
     "tags": [
       {
         "kind": "game",
-        "name": "Crisis Core: Final Fantasy VII"
+        "name": "Myst IV: Revelation"
       },
       {
         "kind": "series",
-        "name": "Compilation of Final Fantasy VII"
+        "name": "Myst"
       },
       {
         "kind": "platform",
@@ -3507,11 +3440,11 @@
       },
       {
         "kind": "genre",
-        "name": "RPG"
+        "name": "Point-and-click"
       },
       {
         "kind": "genre",
-        "name": "Adventure"
+        "name": "Puzzle"
       }
     ]
   },
@@ -3691,12 +3624,7 @@
     "author": "Eric Van Allen",
     "excerpt": "Tonight's Game Awards ended with the long-awaited return of a legendary lawyer. Capcom has confirmed that the next chapter of the Ace Attorney series is officially in development.\nThe trailer shows Phoenix Wright, being served by a \"mysterious barman.\" A post from the official Ace Attorney account on X/Twitter confirms Kaiji Tang as the barman and Stephen Fu as Phoenix, as well as Cory Yee voicing the Judge. The account also confirms series creator Shu Takumi is returning for the project.\nThough the trailer labels it as Ace Attorney: Next Chapter, I'm not certain whether that's an official title or a project name. Either way, a new Ace Attorney is in the works, and that's what matters.\nIt's been quite a while since we got a new Phoenix Wright. While the series has seen several collections over the past few years, including The Great Ace Attorney Chronicles bringing that duology over to the West, we haven't seen a brand-new Ace Attorney game since 2016's Spirit of Justice .\nClearly, a decade away is long enough, and it's time for us to tackle more turnabouts. No date's been set just yet, but the Next Chapter has been confirmed for PlayStation 5, Xbox Series X|S, PC, and Nintendo Switch 2.",
     "imageUrl": "https://static.gameinformer.com/sites/default/files/styles/body_default/public/2026/12/10/cb895461/ace_01.jpg.webp",
-    "tags": [
-      {
-        "kind": "game",
-        "name": "Ace Attorney"
-      }
-    ]
+    "tags": []
   },
   {
     "id": "https://videogameschronicle.com/news/a-new-phoenix-wright-game-is-in-development-capcom-has-confirmed",
@@ -3808,7 +3736,24 @@
     "author": "Zack Zwiezen",
     "excerpt": "Did GTA 6 sweep the show? Did Ocarina of Time 's remake grab the Game of Year award?",
     "imageUrl": "https://kotaku.com/app/uploads/2026/12/game-award-winners-losers-2026-1280x720.jpg",
-    "tags": []
+    "tags": [
+      {
+        "kind": "game",
+        "name": "Grand Theft Auto VI"
+      },
+      {
+        "kind": "series",
+        "name": "Grand Theft Auto"
+      },
+      {
+        "kind": "genre",
+        "name": "Shooter"
+      },
+      {
+        "kind": "genre",
+        "name": "Racing"
+      }
+    ]
   },
   {
     "id": "https://videogameschronicle.com/news/the-game-awards-2026-complete-list-of-winners-as-gta-6-wins-game-of-the-year-and-7-more-awards",
@@ -3884,10 +3829,6 @@
     "imageUrl": "https://images.nintendolife.com/927e7c728e10e/small.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Ace Attorney"
-      },
-      {
         "kind": "platform",
         "name": "Nintendo Switch 2"
       },
@@ -3908,10 +3849,6 @@
     "excerpt": "It's \"nothing short of a miracle\".\nIf you've missed the ace attorney Phoenix Wright , the good news is he will be returning in Ace Attorney: Next Chapter .\nThis game has been confirmed for Switch 2 and multiple other platforms, and can be wishlisted now! Capcom says the game pages for this title will also be available soon.\nRead the full article on nintendolife.com",
     "imageUrl": "https://images.nintendolife.com/7e7a20a1dc2c9/small.jpg",
     "tags": [
-      {
-        "kind": "game",
-        "name": "Ace Attorney"
-      },
       {
         "kind": "platform",
         "name": "Nintendo Switch 2"
@@ -3952,19 +3889,7 @@
     "tags": [
       {
         "kind": "game",
-        "name": "The Walking Dead: Season Two"
-      },
-      {
-        "kind": "series",
-        "name": "The Walking Dead - A Telltale Games Series"
-      },
-      {
-        "kind": "genre",
-        "name": "Point-and-click"
-      },
-      {
-        "kind": "genre",
-        "name": "Puzzle"
+        "name": "Halo"
       },
       {
         "kind": "manufacturer",
@@ -4026,10 +3951,6 @@
     "imageUrl": "https://www.gematsu.com/wp-content/uploads/2026/12/AA-Next-Ann_12-10-26.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Ace Attorney"
-      },
-      {
         "kind": "platform",
         "name": "Nintendo Switch 2"
       },
@@ -4085,7 +4006,15 @@
       },
       {
         "kind": "platform",
+        "name": "Nintendo Switch 2"
+      },
+      {
+        "kind": "platform",
         "name": "Xbox"
+      },
+      {
+        "kind": "manufacturer",
+        "name": "Nintendo"
       },
       {
         "kind": "manufacturer",
@@ -4328,10 +4257,6 @@
       {
         "kind": "game",
         "name": "Injustice"
-      },
-      {
-        "kind": "event",
-        "name": "The Game Awards"
       }
     ]
   },
@@ -5133,12 +5058,7 @@
     "author": "",
     "excerpt": "Ace Attorney: Next Chapter announced.\nPublisher Capcom has announced Ace Attorney: Next Chapter , a brand new game in the beloved courtroom drama series.\nHere's the debut teaser trailer:\nRead the full article on pushsquare.com",
     "imageUrl": "https://images.pushsquare.com/adbd17091044b/small.jpg",
-    "tags": [
-      {
-        "kind": "game",
-        "name": "Ace Attorney"
-      }
-    ]
+    "tags": []
   },
   {
     "id": "https://gameinformer.com/the-game-awards-2026/2026/12/10/doctor-doom-will-finally-be-playable-in-marvel-rivals-in-january",
@@ -5907,24 +5827,12 @@
     "imageUrl": "https://i3.ytimg.com/vi/2R-XrOcKq6E/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Lords of the Fallen"
-      },
-      {
         "kind": "platform",
         "name": "Xbox"
       },
       {
         "kind": "manufacturer",
         "name": "Microsoft"
-      },
-      {
-        "kind": "genre",
-        "name": "RPG"
-      },
-      {
-        "kind": "genre",
-        "name": "Hack and slash/Beat 'em up"
       }
     ]
   },
@@ -6270,20 +6178,7 @@
     "author": "Sal Romano",
     "excerpt": "Soulslike action RPG Lords of the Fallen II will launch for PlayStation 5, Xbox Series, Switch …\nSource",
     "imageUrl": "https://www.gematsu.com/wp-content/uploads/2026/12/Lords-of-the-Fallen-II_2026_12-10-26_002.jpg",
-    "tags": [
-      {
-        "kind": "game",
-        "name": "Lords of the Fallen"
-      },
-      {
-        "kind": "genre",
-        "name": "RPG"
-      },
-      {
-        "kind": "genre",
-        "name": "Hack and slash/Beat 'em up"
-      }
-    ]
+    "tags": []
   },
   {
     "id": "https://gameinformer.com/the-game-awards-2026/2026/12/10/god-of-war-laufey-trailer-reveals-new-story-and-gameplay-footage",
@@ -6774,19 +6669,7 @@
     "tags": [
       {
         "kind": "game",
-        "name": "The Walking Dead: A New Frontier"
-      },
-      {
-        "kind": "series",
-        "name": "The Walking Dead - A Telltale Games Series"
-      },
-      {
-        "kind": "genre",
-        "name": "Point-and-click"
-      },
-      {
-        "kind": "genre",
-        "name": "Adventure"
+        "name": "Fallout"
       }
     ]
   },
@@ -7337,19 +7220,19 @@
     "tags": [
       {
         "kind": "game",
-        "name": "Crisis Core: Final Fantasy VII"
+        "name": "Myst IV: Revelation"
       },
       {
         "kind": "series",
-        "name": "Compilation of Final Fantasy VII"
+        "name": "Myst"
       },
       {
         "kind": "genre",
-        "name": "RPG"
+        "name": "Point-and-click"
       },
       {
         "kind": "genre",
-        "name": "Adventure"
+        "name": "Puzzle"
       }
     ]
   },
@@ -7493,7 +7376,12 @@
     "author": "Ash Parrish",
     "excerpt": "Lordy Lordy Kingdom Hearts 4 -dy",
     "imageUrl": "https://kotaku.com/app/uploads/2026/12/VS-YouTube-143THEGAMEAWARDS2026Official4K60LivestreamTODAY-730pET430pPT1230aGMT-YouTube-10621.jpg",
-    "tags": []
+    "tags": [
+      {
+        "kind": "game",
+        "name": "Kingdom Hearts"
+      }
+    ]
   },
   {
     "id": "https://pcgamer.com/games/the-witcher/witcher-4-zayin",
@@ -7678,19 +7566,19 @@
     "tags": [
       {
         "kind": "game",
-        "name": "Crisis Core: Final Fantasy VII"
+        "name": "Myst IV: Revelation"
       },
       {
         "kind": "series",
-        "name": "Compilation of Final Fantasy VII"
+        "name": "Myst"
       },
       {
         "kind": "genre",
-        "name": "RPG"
+        "name": "Point-and-click"
       },
       {
         "kind": "genre",
-        "name": "Adventure"
+        "name": "Puzzle"
       }
     ]
   },
@@ -7796,24 +7684,7 @@
     "author": "",
     "excerpt": "\"We're standing at the finish line\".\nAt The Game Awards, Square Enix dropped a new trailer for Final Fantasy VII Revelation . It's coming to the Switch 2 and other platforms on 8th April 2027 and is the third chapter in the Remake trilogy.\nIn some related news, Final Fantasy VII is also teaming up with Epic's free-to-play battle royale Fortnite in 2027 . The first gameplay footage of Tifa in Street Fighter 6 also aired today.\nRead the full article on nintendolife.com",
     "imageUrl": "https://images.nintendolife.com/bd6dda89677f8/small.jpg",
-    "tags": [
-      {
-        "kind": "game",
-        "name": "Crisis Core: Final Fantasy VII"
-      },
-      {
-        "kind": "series",
-        "name": "Compilation of Final Fantasy VII"
-      },
-      {
-        "kind": "genre",
-        "name": "RPG"
-      },
-      {
-        "kind": "genre",
-        "name": "Adventure"
-      }
-    ]
+    "tags": []
   },
   {
     "id": "https://nintendolife.com/news/2026/12/video-final-fantasy-vii-revelation-unveils-new-battle-for-the-planet-trailer",
@@ -7828,19 +7699,19 @@
     "tags": [
       {
         "kind": "game",
-        "name": "Crisis Core: Final Fantasy VII"
+        "name": "Myst IV: Revelation"
       },
       {
         "kind": "series",
-        "name": "Compilation of Final Fantasy VII"
+        "name": "Myst"
       },
       {
         "kind": "genre",
-        "name": "RPG"
+        "name": "Point-and-click"
       },
       {
         "kind": "genre",
-        "name": "Adventure"
+        "name": "Puzzle"
       }
     ]
   },
@@ -8723,7 +8594,12 @@
     "author": "Zack Zwiezen",
     "excerpt": "He thinks the voice actor's performance in Star Wars: Galactic Racer is channeling a lot of contempt and anger",
     "imageUrl": "https://kotaku.com/app/uploads/2026/12/biddy-blas-con-1280x720.jpg",
-    "tags": []
+    "tags": [
+      {
+        "kind": "game",
+        "name": "Conan"
+      }
+    ]
   },
   {
     "id": "https://rockpapershotgun.com/the-numbers-to-keep-arkheron-alive-are-achievable-after-bonfire-studios-announced-the-end-of-their-debut-game-theyre-making-one-last-shot-to-keep-it-going",
@@ -10689,24 +10565,12 @@
     "imageUrl": "https://i1.ytimg.com/vi/xvdpS7_07Oc/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "Xbox"
       },
       {
         "kind": "manufacturer",
         "name": "Microsoft"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       }
     ]
   },
@@ -10990,14 +10854,6 @@
     "imageUrl": "https://i3.ytimg.com/vi/BkFUzZSbJ2U/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "The Walking Dead"
-      },
-      {
-        "kind": "series",
-        "name": "The Walking Dead - A Telltale Games Series"
-      },
-      {
         "kind": "platform",
         "name": "PlayStation 5"
       },
@@ -11008,14 +10864,6 @@
       {
         "kind": "manufacturer",
         "name": "Sony"
-      },
-      {
-        "kind": "genre",
-        "name": "Point-and-click"
-      },
-      {
-        "kind": "genre",
-        "name": "Puzzle"
       }
     ]
   },
@@ -11122,28 +10970,12 @@
     "imageUrl": "https://i4.ytimg.com/vi/7lKKQPMHpWQ/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "The Walking Dead"
-      },
-      {
-        "kind": "series",
-        "name": "The Walking Dead - A Telltale Games Series"
-      },
-      {
         "kind": "platform",
         "name": "Xbox"
       },
       {
         "kind": "manufacturer",
         "name": "Microsoft"
-      },
-      {
-        "kind": "genre",
-        "name": "Point-and-click"
-      },
-      {
-        "kind": "genre",
-        "name": "Puzzle"
       }
     ]
   },
@@ -11464,24 +11296,7 @@
     "author": "Charles Harte",
     "excerpt": "During today's Day of the Devs stream, developer Observer Interactive unveiled an upcoming project: Twin Peaks: The Game. It's a surprising move, given that the last season of Twin Peaks concluded nine years ago and its creator, David Lynch, passed away in 2025, but the game looks intriguing nonetheless. Take a look at some screenshots from the reveal below.\nTwin Peaks: The Game is being developed alongside PM Studios, Paramount Game Studios, and the David Lynch estate with the goal to \"stay true to the TV series.\" It takes place between seasons 2 and 3 while Dale Cooper is trapped in the Black Lodge, trying to figure out what exactly has happened to him and Laura Palmer. The game will include depictions of \"the full cast of the TV show,\" which one of the game's artists estimates as over 30. Players will also be able to explore downtown, visiting locations like Big Ed's Gas Farm and One-Eyed Jack's.\nWhile the footage shown in the reveal trailer doesn't include any combat, the developers list Resident Evil and Dino Crisis as inspirations. At the very least, it translates visually, with 32-bit visuals reminiscent of PlayStation and PC titles from the '90s. Gameplay instead seems more adventure-based, with Cooper amassing a collection of clues and notes to analyze in order to solve mysteries.\nWhen you're not in the town, the game will be much more surreal, according to Observer Interactive. \"As the player travels through the town, they'll be plunged into sequences that we call Red Rooms, which take place inside the Black Lodge,\" one developer states during the reveal. \"Each of these levels takes inspiration from different genres, so in some of them the players might be asked to traverse obstacles, while others are gonna be solving puzzles or even fighting against things that lurk in the shadows. Each level also has its own aesthetic, with some just being peculiar and others being downright abstract.\"\nTwin Peaks: The Game doesn't currently have a release window. It's planned to launch on PlayStation 5, Xbox Series X/S, Switch 2, and PC.",
     "imageUrl": "https://static.gameinformer.com/sites/default/files/styles/body_default/public/2026/12/07/24fc7a61/screenshot_02_intro.jpg.webp",
-    "tags": [
-      {
-        "kind": "game",
-        "name": "The Walking Dead"
-      },
-      {
-        "kind": "series",
-        "name": "The Walking Dead - A Telltale Games Series"
-      },
-      {
-        "kind": "genre",
-        "name": "Point-and-click"
-      },
-      {
-        "kind": "genre",
-        "name": "Puzzle"
-      }
-    ]
+    "tags": []
   },
   {
     "id": "https://rockpapershotgun.com/bethesda-sanctioned-fallout-game-about-finding-cats-launches-on-steam-unforgivably-isnt-called-fallout-mew-vegas-1",
@@ -12243,19 +12058,7 @@
     "tags": [
       {
         "kind": "platform",
-        "name": "PlayStation 5"
-      },
-      {
-        "kind": "platform",
         "name": "Nintendo Switch 2"
-      },
-      {
-        "kind": "platform",
-        "name": "PlayStation"
-      },
-      {
-        "kind": "manufacturer",
-        "name": "Sony"
       },
       {
         "kind": "manufacturer",
@@ -12494,24 +12297,12 @@
     "imageUrl": "https://i4.ytimg.com/vi/kQ7dLR5o1ms/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Syndicate"
-      },
-      {
         "kind": "platform",
         "name": "Xbox"
       },
       {
         "kind": "manufacturer",
         "name": "Microsoft"
-      },
-      {
-        "kind": "genre",
-        "name": "Shooter"
-      },
-      {
-        "kind": "genre",
-        "name": "Puzzle"
       }
     ]
   },
@@ -12552,10 +12343,6 @@
     "imageUrl": "https://i3.ytimg.com/vi/fKHKwmcmD50/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Syndicate"
-      },
-      {
         "kind": "platform",
         "name": "PlayStation 5"
       },
@@ -12566,14 +12353,6 @@
       {
         "kind": "manufacturer",
         "name": "Sony"
-      },
-      {
-        "kind": "genre",
-        "name": "Shooter"
-      },
-      {
-        "kind": "genre",
-        "name": "Puzzle"
       }
     ]
   },
@@ -12895,20 +12674,12 @@
     "imageUrl": "https://i4.ytimg.com/vi/sy-9Lz1q420/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Carnival: Tidy Up!"
-      },
-      {
         "kind": "platform",
         "name": "Nintendo Switch"
       },
       {
         "kind": "manufacturer",
         "name": "Nintendo"
-      },
-      {
-        "kind": "genre",
-        "name": "Simulator"
       }
     ]
   },
@@ -12962,11 +12733,15 @@
     "tags": [
       {
         "kind": "game",
-        "name": "Stellaris"
+        "name": "Crusader Kings III"
+      },
+      {
+        "kind": "series",
+        "name": "Crusader Kings"
       },
       {
         "kind": "genre",
-        "name": "Real Time Strategy (RTS)"
+        "name": "RPG"
       },
       {
         "kind": "genre",
@@ -13807,19 +13582,7 @@
     "tags": [
       {
         "kind": "game",
-        "name": "The Walking Dead"
-      },
-      {
-        "kind": "series",
-        "name": "The Walking Dead - A Telltale Games Series"
-      },
-      {
-        "kind": "genre",
-        "name": "Point-and-click"
-      },
-      {
-        "kind": "genre",
-        "name": "Puzzle"
+        "name": "Rayman"
       }
     ]
   },
@@ -13909,24 +13672,12 @@
     "imageUrl": "https://i4.ytimg.com/vi/cPGWzqtETfc/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Overwatch"
-      },
-      {
         "kind": "platform",
         "name": "Nintendo Switch"
       },
       {
         "kind": "manufacturer",
         "name": "Nintendo"
-      },
-      {
-        "kind": "genre",
-        "name": "Shooter"
-      },
-      {
-        "kind": "genre",
-        "name": "Strategy"
       }
     ]
   },
@@ -14828,19 +14579,11 @@
     "tags": [
       {
         "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
+        "name": "Divinity"
       },
       {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -14860,20 +14603,8 @@
     "imageUrl": "https://i2.ytimg.com/vi/i7bt3foJQYA/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -14893,20 +14624,8 @@
     "imageUrl": "https://i4.ytimg.com/vi/Kj-4k0cRly4/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -14926,20 +14645,8 @@
     "imageUrl": "https://i3.ytimg.com/vi/rgmXmvLpsIs/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -14959,20 +14666,8 @@
     "imageUrl": "https://i4.ytimg.com/vi/7TH3r13siXc/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -14992,20 +14687,8 @@
     "imageUrl": "https://i1.ytimg.com/vi/dABjk_gJDyY/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15025,20 +14708,8 @@
     "imageUrl": "https://i3.ytimg.com/vi/beGiT3E_F1w/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15062,20 +14733,8 @@
     "imageUrl": "https://i3.ytimg.com/vi/2wx0HOx2AzI/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15095,20 +14754,8 @@
     "imageUrl": "https://i1.ytimg.com/vi/LIk8T1phlb0/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15129,19 +14776,11 @@
     "tags": [
       {
         "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
+        "name": "Warhammer"
       },
       {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15161,20 +14800,8 @@
     "imageUrl": "https://i4.ytimg.com/vi/sux7zKNhXfs/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15194,20 +14821,8 @@
     "imageUrl": "https://i3.ytimg.com/vi/ZUwLHm0VIpY/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15227,20 +14842,8 @@
     "imageUrl": "https://i2.ytimg.com/vi/5tw0tIZkITo/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15261,19 +14864,11 @@
     "tags": [
       {
         "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
+        "name": "Thief"
       },
       {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15293,20 +14888,8 @@
     "imageUrl": "https://i4.ytimg.com/vi/oxk-a6Pss4I/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15326,20 +14909,8 @@
     "imageUrl": "https://i4.ytimg.com/vi/cUeNYy7Iifw/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15359,20 +14930,8 @@
     "imageUrl": "https://i3.ytimg.com/vi/np4DmQozTbY/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15392,20 +14951,8 @@
     "imageUrl": "https://i4.ytimg.com/vi/Od5troFQ7Dc/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15425,20 +14972,8 @@
     "imageUrl": "https://i3.ytimg.com/vi/jXLXZx3mnF4/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15495,20 +15030,8 @@
     "imageUrl": "https://i3.ytimg.com/vi/2kJ---hFk9o/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15528,20 +15051,8 @@
     "imageUrl": "https://i2.ytimg.com/vi/9mYMyTLocnA/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15561,20 +15072,8 @@
     "imageUrl": "https://i2.ytimg.com/vi/ylRypX9azBw/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15623,20 +15122,8 @@
     "imageUrl": "https://i2.ytimg.com/vi/AlURx-cOaS0/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15657,19 +15144,11 @@
     "tags": [
       {
         "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
+        "name": "Tales"
       },
       {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15755,20 +15234,8 @@
     "imageUrl": "https://i2.ytimg.com/vi/5zJBam_yW4g/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15788,20 +15255,8 @@
     "imageUrl": "https://i1.ytimg.com/vi/Thpf83Pkc1Y/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15854,20 +15309,8 @@
     "imageUrl": "https://i4.ytimg.com/vi/G3ygNA2SUgM/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15888,19 +15331,11 @@
     "tags": [
       {
         "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
+        "name": "Vampire: The Masquerade"
       },
       {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15920,20 +15355,8 @@
     "imageUrl": "https://i1.ytimg.com/vi/xFFHgXIi1ZI/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15953,20 +15376,8 @@
     "imageUrl": "https://i1.ytimg.com/vi/pJfXs3mx60U/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -15986,20 +15397,8 @@
     "imageUrl": "https://i4.ytimg.com/vi/GmLX91UNhew/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -16019,20 +15418,8 @@
     "imageUrl": "https://i2.ytimg.com/vi/9ty6VCBlFwU/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -16052,20 +15439,8 @@
     "imageUrl": "https://i2.ytimg.com/vi/iv_WUvIvFOI/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -16085,20 +15460,8 @@
     "imageUrl": "https://i1.ytimg.com/vi/LLF5mxpVvRU/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -16118,20 +15481,8 @@
     "imageUrl": "https://i1.ytimg.com/vi/pQazRB3F2Xw/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -16151,20 +15502,8 @@
     "imageUrl": "https://i2.ytimg.com/vi/IRKfYTAxXCg/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -16184,20 +15523,8 @@
     "imageUrl": "https://i3.ytimg.com/vi/nuJAjOyALRo/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -16217,20 +15544,8 @@
     "imageUrl": "https://i2.ytimg.com/vi/qWYNqbUo3HA/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -16251,19 +15566,11 @@
     "tags": [
       {
         "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
+        "name": "Alien"
       },
       {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -16283,20 +15590,8 @@
     "imageUrl": "https://i1.ytimg.com/vi/T3r6R4ftMTw/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -16316,20 +15611,8 @@
     "imageUrl": "https://i4.ytimg.com/vi/w2XtDYOIPYQ/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -16370,20 +15653,8 @@
     "imageUrl": "https://i2.ytimg.com/vi/YCJuSqWyDV4/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -16432,20 +15703,8 @@
     "imageUrl": "https://i4.ytimg.com/vi/gvJYTMg9U4I/hqdefault.jpg",
     "tags": [
       {
-        "kind": "game",
-        "name": "Need for Speed: Most Wanted"
-      },
-      {
-        "kind": "series",
-        "name": "Need for Speed"
-      },
-      {
         "kind": "platform",
         "name": "PC"
-      },
-      {
-        "kind": "genre",
-        "name": "Racing"
       },
       {
         "kind": "event",
@@ -16525,19 +15784,7 @@
     "tags": [
       {
         "kind": "game",
-        "name": "The Walking Dead"
-      },
-      {
-        "kind": "series",
-        "name": "The Walking Dead - A Telltale Games Series"
-      },
-      {
-        "kind": "genre",
-        "name": "Point-and-click"
-      },
-      {
-        "kind": "genre",
-        "name": "Puzzle"
+        "name": "Marvel"
       }
     ]
   },
@@ -17445,24 +16692,7 @@
     "author": "Riley MacLeod",
     "excerpt": "You’d be excused for forgetting that MindsEye , an action game by former Rockstar North president Leslie Benzies’ studio Build A Rocket Boy, is actually a video game that came out in June 2025 and not just a platform for axe-grinding and grudge-holding. But the axe-grinding and grudge-holding continue apace, with the studio now targeting specific people it suspects of intentionally tanking the game’s reputation.\nOver the weekend, UK YouTuber Cyberboi told Insider Gaming about his experience as one of the targets of a lawsuit by Build A Rocket Boy, alongside influencer management company Ritual Network and several journalists and Build A Rocket Boy employees . Cyberboi told the outlet that the studio “had a private hearing in Court in August (without me), where they told the Court I was one of the most significant people covering their game online and that I was part of a conspiracy to sabotage MindsEye .” He claims that a court order “required me to allow them to come into my home in August for two days and they copied all my electronic devices.”\nCyberboi says that accusations against him from Build A Rocket Boy include “claims that I must have accessed the company’s internal documents and published information from them because I discussed the ‘frame rates’ of the game in my videos, and apparently that was confidential information.” Cyberboi denied the accusations, and says that he fears losing his home over the lawsuit, even if he prevails in court.\nLeadership at Build A Rocket Boy has long been claiming the game was sabotaged. Following a poorly-received launch, the company undertook layoffs , which employees claimed in an open letter were mishandled, alongside other allegations of poor working conditions at the studio. In the spring of 2026, publisher IO Interactive pulled out of the game . CEO Mark Gerhard has claimed the game’s launch and public reception were sabotaged, and in April, MindsEye got a DLC called “Blacklist” which Gerhard told GamesBeat would be used to “share some of the evidence of the sabotage with the community.” In July, former Build A Rocket Boy employees protested a playtesting event outside the company’s offices.\nIn September, rumors swirled that the studio was closing down ; that month, the company entered administration . Eurogamer writes that the company is roughly £62 million in debt; according to a proposal by the company’s administrators , litigation is “potentially… the largest asset of the Administration,” writing that\nThe directors formed the view that the game's commercial prospects may have been adversely affected by a coordinated campaign of negative online reviews and commentary.\nThe directors subsequently received information which they considered suggested the involvement of a number of third parties in organising and funding such activity and commenced litigation against some of those parties.\nThe directors have indicated that any such claims may be substantial in value, although the extent of any recovery remains uncertain and will be dependent upon the outcome of ongoing investigations, legal proceedings and asset recovery actions.\nThe company has really stuck to its guns on the sabotage narrative, while competing narratives allege studio mismanagement around a middling shooter that could have come and gone if not for the Streisand effect of the company’s determination to root out saboteurs. Whether the company can really sue enough people who talked about the game to make a dent in its debts is up to the courts to decide, but Cyberboi told Insider Gaming that “even if [Build A Rocket Boy] could even win the case, I have no money. It raises more questions than it answers in my opinion.”",
     "imageUrl": "https://storage.ghost.io/c/30/f5/30f5b1bb-84ee-4c26-b446-fb9a5e512994/content/images/2026/11/minds.jpg",
-    "tags": [
-      {
-        "kind": "game",
-        "name": "The Walking Dead"
-      },
-      {
-        "kind": "series",
-        "name": "The Walking Dead - A Telltale Games Series"
-      },
-      {
-        "kind": "genre",
-        "name": "Point-and-click"
-      },
-      {
-        "kind": "genre",
-        "name": "Puzzle"
-      }
-    ]
+    "tags": []
   },
   {
     "id": "https://youtube.com/watch?v=9p7c4ajth6E",
@@ -17681,19 +16911,7 @@
     "tags": [
       {
         "kind": "game",
-        "name": "The Walking Dead"
-      },
-      {
-        "kind": "series",
-        "name": "The Walking Dead - A Telltale Games Series"
-      },
-      {
-        "kind": "genre",
-        "name": "Point-and-click"
-      },
-      {
-        "kind": "genre",
-        "name": "Puzzle"
+        "name": "Rayman"
       }
     ]
   },
@@ -19427,24 +18645,7 @@
     "author": "Game Informer",
     "excerpt": "This week on The Game Informer Show, special guest Brian Altano joins us to talk about his new venture with two former colleagues, X Button!\nThen, we discuss Switch Sports Resort's thumb wrestling prowess, the best new horror games to dip into this fall, and mourn the closure of BioWare by Electronic Arts. Grab a cold, or even warm, beverage and settle in.\nThe Game Informer Show is a weekly podcast covering the video game industry. Join us every Friday for chats about video game reviews, news, and exclusive reveals alongside Game Informer staff and special guests from around the industry. Support the show by subscribing to our physical video game magazine!\nJump around using these timestamps:\n00:00 - Intro\n10:05 - Switch Sports Resort\n27:40 - Horror Games\n1:15:36 - BioWare Is No More\nSupport the good folks at X Button here:\nhttps://www.patreon.com/XButtonShow\nSupport Us -- Buy Game Informer Magazine:\nhttps://gameinformer.com/subscribe\nFollow Us on Social Media:\nBluesky - https://bsky.app/profile/gameinformer.com\nInstagram - https://www.instagram.com/GameInformerMagazine\nTikTok - https://www.tiktok.com/@game_informer\nTwitter - https://www.twitter.com/GameInformer\nFacebook - https://www.facebook.com/officialgameinformer/\n#bioware #podcast #switch2",
     "imageUrl": "https://i4.ytimg.com/vi/OR1rjWNpHmk/hqdefault.jpg",
-    "tags": [
-      {
-        "kind": "game",
-        "name": "The Walking Dead"
-      },
-      {
-        "kind": "series",
-        "name": "The Walking Dead - A Telltale Games Series"
-      },
-      {
-        "kind": "genre",
-        "name": "Point-and-click"
-      },
-      {
-        "kind": "genre",
-        "name": "Puzzle"
-      }
-    ]
+    "tags": []
   },
   {
     "id": "https://arstechnica.com/gaming/2026/10/everybody-panic-a-valve-developer-said-hlx-in-public",
