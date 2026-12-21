@@ -93,7 +93,7 @@ export async function buildFeed(): Promise<boolean> {
     const selected = select(onRoster);
     const withTags =
       group.id === "games"
-        ? tagUntagged(selected.items, tagTitle)
+        ? tagGames(selected.items, tagTitle)
         : applyCategoryTags(selected.items, categories.get(group.id));
     tagged += withTags.tagged;
     categorized += withTags.categorized;
@@ -142,18 +142,23 @@ async function loadTagger(): Promise<((title: string, sourceName: string) => Fee
   }
 }
 
-function tagUntagged(
+function tagGames(
   items: FeedItem[],
   tagTitle: ((title: string, sourceName: string) => FeedTag[]) | undefined,
 ): { items: FeedItem[]; tagged: number; categorized: number } {
   if (!tagTitle) return { items, tagged: 0, categorized: 0 };
   let tagged = 0;
   const next = items.map((item) => {
-    if (item.tags) return item;
-    tagged += 1;
-    return { ...item, tags: tagTitle(item.title, item.sourceName) };
+    const tags = tagTitle(item.title, item.sourceName);
+    if (!sameTags(item.tags, tags)) tagged += 1;
+    return { ...item, tags };
   });
   return { items: next, tagged, categorized: 0 };
+}
+
+function sameTags(current: FeedTag[] | undefined, next: FeedTag[]): boolean {
+  if (!current || current.length !== next.length) return false;
+  return current.every((tag, index) => tag.kind === next[index]?.kind && tag.name === next[index]?.name);
 }
 
 function applyCategoryTags(

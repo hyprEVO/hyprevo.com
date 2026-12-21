@@ -52,12 +52,14 @@ type Hit = Needle & {
 };
 
 export function createTagger(games: CatalogGame[]): (title: string, sourceName?: string) => FeedTag[] {
-  const gameNeedles = games.flatMap(gameNeedlesFor);
+  const uniqueSubtitles = uniqueSubtitleNeedles(games);
+  const gameNeedles = games.flatMap((game) => gameNeedlesFor(game, uniqueSubtitles));
   const seriesNeedles = seriesNeedlesFor(games);
   const seriesCounts = countSeries(games);
   const platformNeedles = listNeedles(platforms);
   const manufacturerNeedles = listNeedles(manufacturers);
   const eventNeedles = listNeedles(events);
+  const ambiguousNeedles = ambiguousSubtitleNeedles(games);
 
   return (title, sourceName = "") =>
     tagTitle(normalize(title), sourceName, {
@@ -66,6 +68,7 @@ export function createTagger(games: CatalogGame[]): (title: string, sourceName?:
       platformNeedles,
       manufacturerNeedles,
       eventNeedles,
+      ambiguousNeedles,
       seriesCounts,
     });
 }
@@ -79,6 +82,7 @@ function tagTitle(
     platformNeedles: Needle[];
     manufacturerNeedles: Needle[];
     eventNeedles: Needle[];
+    ambiguousNeedles: Needle[];
     seriesCounts: Map<string, number>;
   },
 ): FeedTag[] {
@@ -87,6 +91,7 @@ function tagTitle(
     ...accepted(title, lists.platformNeedles),
     ...accepted(title, lists.eventNeedles),
     ...accepted(title, lists.manufacturerNeedles),
+    ...accepted(title, lists.ambiguousNeedles),
   ];
   const game = bestGame(title, lists.gameNeedles, reserved, lists.seriesCounts);
 
@@ -128,14 +133,55 @@ function genreName(genre: string): string {
   return genre;
 }
 
-function gameNeedlesFor(game: CatalogGame): Needle[] {
+function gameNeedlesFor(game: CatalogGame, uniqueSubtitles: Set<string>): Needle[] {
   return [game.name, ...game.aliases].flatMap((phrase) =>
     catalogPhrases(phrase).flatMap((part) => {
       const needle = normalize(part);
       if (!usableCatalogNeedle(needle)) return [];
+      if (normalize(part) !== normalize(phrase) && !uniqueSubtitles.has(needle)) return [];
       return [{ name: game.name, needle, game }];
     }),
   );
+}
+
+function uniqueSubtitleNeedles(games: CatalogGame[]): Set<string> {
+  const owners = new Map<string, Set<number>>();
+  for (const game of games) {
+    for (const phrase of [game.name, ...game.aliases]) {
+      for (const part of catalogPhrases(phrase).slice(1)) {
+        const needle = normalize(part);
+        if (!usableCatalogNeedle(needle)) continue;
+        const ids = owners.get(needle) ?? new Set<number>();
+        ids.add(game.id);
+        owners.set(needle, ids);
+      }
+    }
+  }
+
+  const unique = new Set<string>();
+  for (const [needle, ids] of owners) {
+    if (ids.size === 1) unique.add(needle);
+  }
+  return unique;
+}
+
+function ambiguousSubtitleNeedles(games: CatalogGame[]): Needle[] {
+  const owners = new Map<string, Set<number>>();
+  for (const game of games) {
+    for (const phrase of [game.name, ...game.aliases]) {
+      for (const part of catalogPhrases(phrase).slice(1)) {
+        const needle = normalize(part);
+        if (!usableCatalogNeedle(needle)) continue;
+        const ids = owners.get(needle) ?? new Set<number>();
+        ids.add(game.id);
+        owners.set(needle, ids);
+      }
+    }
+  }
+
+  return [...owners.entries()]
+    .filter(([, ids]) => ids.size > 1)
+    .map(([needle]) => ({ name: needle, needle }));
 }
 
 function catalogPhrases(phrase: string): string[] {
@@ -185,7 +231,9 @@ function bestGame(
   reserved: Hit[],
   seriesCounts: Map<string, number>,
 ): CatalogGame | undefined {
-  const hits = accepted(title, needles).filter((hit) => !inside(hit, reserved));
+  const hits = hitsFor(title, needles)
+    .filter((hit) => !inside(hit, reserved))
+    .sort((a, b) => b.end - b.start - (a.end - a.start) || a.start - b.start);
   const top = hits[0];
   if (!top || (seriesCounts.get(top.needle) ?? 0) > 1) return undefined;
   const games = new Map<number, CatalogGame>();
@@ -207,11 +255,15 @@ function matchNames(title: string, needles: Needle[], reserved: Hit[], limit: nu
   return names;
 }
 
-function accepted(title: string, needles: Needle[]): Hit[] {
-  const hits = needles.flatMap((needle) => {
+function hitsFor(title: string, needles: Needle[]): Hit[] {
+  return needles.flatMap((needle) => {
     const span = boundedHit(title, needle.needle);
     return span ? [{ ...needle, ...span }] : [];
   });
+}
+
+function accepted(title: string, needles: Needle[]): Hit[] {
+  const hits = hitsFor(title, needles);
   hits.sort((a, b) => b.end - b.start - (a.end - a.start) || a.start - b.start);
 
   const kept: Hit[] = [];
