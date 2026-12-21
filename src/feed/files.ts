@@ -6,12 +6,22 @@ const feedFiles = {
   tech: "tech.json",
 } satisfies Record<FeedRoster, `${FeedRoster}.json`>;
 
+const topicFiles = {
+  games: "topics-games.json",
+  ai: "topics-ai.json",
+  tech: "topics-tech.json",
+} satisfies Record<FeedRoster, `topics-${FeedRoster}.json`>;
+
 export const feedRosters = Object.keys(feedFiles) as FeedRoster[];
 
 export const originalsFileName = "originals.json";
 
 export function feedFileName(roster: FeedRoster): string {
   return feedFiles[roster];
+}
+
+export function topicsFileName(roster: FeedRoster): string {
+  return topicFiles[roster];
 }
 
 export function isFeedRoster(value: string | null): value is FeedRoster {

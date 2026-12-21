@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { FeedItem } from "../feed/item";
-import { PageHeader } from "./App";
+import { useRouter } from "next/navigation";
+import type { FeedItem, FeedRoster } from "../feed/item";
+import { FeedSelect, PageHeader } from "./App";
 import { FeedCard } from "./FeedCard";
 import { Preview } from "./Preview";
+import { TopicSky } from "./TopicSky";
+import type { TopicSky as TopicSkyData } from "./topics";
 
 const shows = [
   { id: "rapid-fire", title: "Rapid Fire", line: "Quick gaming discussion topics", image: "/shows/rapid-fire.jpg" },
@@ -128,14 +131,32 @@ function ShowRow({ currentId }: { currentId?: string }) {
   );
 }
 
-export function TopicsPage() {
+export function TopicsPage({
+  roster,
+  sky,
+  failed = false,
+}: {
+  roster: FeedRoster;
+  sky: TopicSkyData;
+  failed?: boolean;
+}) {
+  const router = useRouter();
+
+  function chooseRoster(next: FeedRoster) {
+    if (next === roster) return;
+    router.push(next === "games" ? "/topics" : `/topics?feed=${next}`);
+  }
+
   return (
     <main>
       <PageHeader divided />
-      <div className="page">
-        <h1>Topics</h1>
-        <p>Hot topics will show up here.</p>
-      </div>
+      <section className="topics" aria-labelledby="topics-title">
+        <div className="topics-head">
+          <h1 id="topics-title">Topics</h1>
+          <FeedSelect value={roster} onChange={chooseRoster} />
+        </div>
+        {failed ? <p>Could not read the feed.</p> : sky.nodes.length === 0 ? <p>No topics yet.</p> : <TopicSky key={roster} sky={sky} />}
+      </section>
     </main>
   );
 }
