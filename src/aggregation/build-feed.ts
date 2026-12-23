@@ -1,7 +1,7 @@
 import { access, readFile, rm } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { feedFileName } from "../feed/files.ts";
+import { feedFileName, topicsFileName } from "../feed/files.ts";
 import type { FeedItem, FeedKind, FeedRoster, FeedTag } from "../feed/item.ts";
 import type { CatalogGame } from "./catalog.ts";
 import { normalize } from "./normalize.ts";
@@ -10,6 +10,7 @@ import { buildOriginals } from "./originals.ts";
 import { collectFeed } from "./sources/feed.ts";
 import { rosters } from "./sources/roster.ts";
 import { merge, readStore, writeStore } from "./store.ts";
+import { topicSkyFromItems, writeTopicSky } from "./topics.ts";
 import { categoryNames, categoryTags, withoutSharedCategories } from "./tags/categories.ts";
 import { createTagger } from "./tags/tagger.ts";
 
@@ -92,11 +93,12 @@ export async function buildFeed(): Promise<boolean> {
     const selected = select(onRoster);
     const withTags =
       group.id === "games"
-        ? tagUntagged(selected.items, tagTitle)
+        ? tagGames(selected.items, tagTitle)
         : applyCategoryTags(selected.items, categories.get(group.id));
     tagged += withTags.tagged;
     categorized += withTags.categorized;
     await writeStore(path, withTags.items);
+    await writeTopicSky(resolve(DATA_DIR, topicsFileName(group.id)), topicSkyFromItems(withTags.items));
     written += 1;
     added += merged.added;
     updated += merged.updated;
@@ -115,7 +117,10 @@ export async function buildFeed(): Promise<boolean> {
   if (categorized > 0) console.log(`Categorized ${categorized}`);
   console.log(`Added ${added}, updated ${updated}, dropped ${capDropped}`);
   console.log(`Store: ${total} items (${summaries.join(", ")}; ${kindCounts.article} articles, ${kindCounts.video} videos)`);
-  for (const group of rosters) console.log(resolve(DATA_DIR, feedFileName(group.id)));
+  for (const group of rosters) {
+    console.log(resolve(DATA_DIR, feedFileName(group.id)));
+    console.log(resolve(DATA_DIR, topicsFileName(group.id)));
+  }
   return true;
 }
 
@@ -137,18 +142,23 @@ async function loadTagger(): Promise<((title: string, sourceName: string) => Fee
   }
 }
 
-function tagUntagged(
+function tagGames(
   items: FeedItem[],
   tagTitle: ((title: string, sourceName: string) => FeedTag[]) | undefined,
 ): { items: FeedItem[]; tagged: number; categorized: number } {
   if (!tagTitle) return { items, tagged: 0, categorized: 0 };
   let tagged = 0;
   const next = items.map((item) => {
-    if (item.tags) return item;
-    tagged += 1;
-    return { ...item, tags: tagTitle(item.title, item.sourceName) };
+    const tags = tagTitle(item.title, item.sourceName);
+    if (!sameTags(item.tags, tags)) tagged += 1;
+    return { ...item, tags };
   });
   return { items: next, tagged, categorized: 0 };
+}
+
+function sameTags(current: FeedTag[] | undefined, next: FeedTag[]): boolean {
+  if (!current || current.length !== next.length) return false;
+  return current.every((tag, index) => tag.kind === next[index]?.kind && tag.name === next[index]?.name);
 }
 
 function applyCategoryTags(
