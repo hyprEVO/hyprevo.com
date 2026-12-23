@@ -40,7 +40,7 @@ const SMALL_LABEL_DROP = 12;
 const SMALL_LABEL_HEIGHT = 13;
 const EDGE_GAP = 8;
 
-export function TopicSky({ sky }: { sky: TopicSkyData }) {
+export function TopicSky({ sky, onSelect }: { sky: TopicSkyData; onSelect?: (name: string) => void }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const [hover, setHover] = useState<TopicNode | null>(null);
@@ -78,9 +78,15 @@ export function TopicSky({ sky }: { sky: TopicSkyData }) {
       .attr("class", (entry) => (entry.accent ? "topic-node is-accent" : "topic-node"))
       .attr("role", "button")
       .attr("tabindex", 0)
-      .attr("aria-label", (entry) => `${entry.name}, ${entry.count}`)
+      .attr("aria-label", (entry) => `${entry.name}, ${entry.count}. Show matching stories.`)
       .on("mouseenter", (_event, entry) => setHover({ name: entry.name, count: entry.count }))
-      .on("mouseleave", () => setHover(null));
+      .on("mouseleave", () => setHover(null))
+      .on("click", (_event, entry) => onSelect?.(entry.name))
+      .on("keydown", (event, entry) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        onSelect?.(entry.name);
+      });
 
     node.append("circle").attr("r", (entry) => entry.radius);
     node
@@ -148,6 +154,7 @@ export function TopicSky({ sky }: { sky: TopicSkyData }) {
 
     node.call(
       drag<SVGGElement, SkyNode>()
+        .clickDistance(6)
         .on("start", (_event, entry) => {
           if (!reduceMotion) simulation.alpha(0.3).alphaTarget(0.3).restart();
           entry.fx = entry.px;
@@ -209,7 +216,7 @@ export function TopicSky({ sky }: { sky: TopicSkyData }) {
       frame.classList.remove("is-still");
       svg.selectAll("*").remove();
     };
-  }, [sky]);
+  }, [sky, onSelect]);
 
   useEffect(() => {
     const svgElement = svgRef.current;

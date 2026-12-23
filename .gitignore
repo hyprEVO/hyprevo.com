@@ -2,4 +2,11 @@ node_modules/
 .next/
 .env
 data/*.tmp
+data/games.json
+data/ai.json
+data/tech.json
+data/originals.json
+data/topics-games.json
+data/topics-ai.json
+data/topics-tech.json
 tsconfig.tsbuildinfo

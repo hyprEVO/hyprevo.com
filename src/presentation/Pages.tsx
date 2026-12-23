@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { FeedItem, FeedRoster } from "../feed/item";
+import { feedHref } from "../feed/query";
 import { FeedSelect, PageHeader } from "./App";
 import { FeedCard } from "./FeedCard";
 import { Preview } from "./Preview";
@@ -147,6 +148,13 @@ export function TopicsPage({
     router.push(next === "games" ? "/topics" : `/topics?feed=${next}`);
   }
 
+  const openTag = useCallback(
+    (name: string) => {
+      router.push(feedHref(roster, [name], true));
+    },
+    [roster, router],
+  );
+
   return (
     <main>
       <PageHeader divided />
@@ -155,7 +163,16 @@ export function TopicsPage({
           <h1 id="topics-title">Topics</h1>
           <FeedSelect value={roster} onChange={chooseRoster} />
         </div>
-        {failed ? <p>Could not read the feed.</p> : sky.nodes.length === 0 ? <p>No topics yet.</p> : <TopicSky key={roster} sky={sky} />}
+        {failed ? (
+          <p>Could not read the feed.</p>
+        ) : sky.nodes.length === 0 ? (
+          <p>No topics yet.</p>
+        ) : (
+          <>
+            <p className="topics-hint">Larger spheres appear more often. A line means those tags showed up on the same stories.</p>
+            <TopicSky key={roster} sky={sky} onSelect={openTag} />
+          </>
+        )}
       </section>
     </main>
   );
