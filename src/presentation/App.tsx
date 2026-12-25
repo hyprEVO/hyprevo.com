@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useId, useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { FeedItem, FeedKind, FeedRoster } from "../feed/item";
+import { feedHref, topicsHref } from "../feed/query";
 import { FeedCard, KindIcon } from "./FeedCard";
 import { Preview } from "./Preview";
 
@@ -20,10 +22,14 @@ const feedRosters = [
 export function App({
   roster,
   items,
+  tags = [],
+  fromTopics = false,
   failed = false,
 }: {
   roster: FeedRoster;
   items: FeedItem[];
+  tags?: string[];
+  fromTopics?: boolean;
   failed?: boolean;
 }) {
   const router = useRouter();
@@ -35,18 +41,24 @@ export function App({
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [shownQuery, setShownQuery] = useState("");
-  const [tagFilters, setTagFilters] = useState<string[]>([]);
-  const [shownTagFilters, setShownTagFilters] = useState<string[]>([]);
+  const [tagFilters, setTagFilters] = useState<string[]>(tags);
+  const [shownTagFilters, setShownTagFilters] = useState<string[]>(tags);
   const [seenRoster, setSeenRoster] = useState(roster);
+  const [seenTags, setSeenTags] = useState(tags.join("\0"));
+  const tagKey = tags.join("\0");
 
   if (roster !== seenRoster) {
     setSeenRoster(roster);
     setQuery("");
     setShownQuery("");
-    setTagFilters([]);
-    setShownTagFilters([]);
     setPreviewId(null);
     setLoading(false);
+  }
+
+  if (tagKey !== seenTags) {
+    setSeenTags(tagKey);
+    setTagFilters(tags);
+    setShownTagFilters(tags);
   }
 
   useEffect(() => {
@@ -76,7 +88,7 @@ export function App({
   function chooseRoster(next: FeedRoster) {
     if (next === roster) return;
     setLoading(true);
-    const href = next === "games" ? "/" : `/?feed=${next}`;
+    const href = feedHref(next);
     startTransition(() => {
       router.push(href);
     });
@@ -88,15 +100,25 @@ export function App({
     });
   }
 
+  function replaceTags(next: string[]) {
+    startTransition(() => {
+      router.replace(feedHref(roster, next, fromTopics), { scroll: false });
+    });
+  }
+
   function selectTag(name: string) {
     setPreviewId(null);
-    setTagFilters((current) => (current.includes(name) ? current : [...current, name]));
-    setShownTagFilters((current) => (current.includes(name) ? current : [...current, name]));
+    const next = tagFilters.includes(name) ? tagFilters : [...tagFilters, name];
+    setTagFilters(next);
+    setShownTagFilters(next);
+    replaceTags(next);
   }
 
   function removeTag(name: string) {
-    setTagFilters((current) => current.filter((tag) => tag !== name));
+    const next = tagFilters.filter((tag) => tag !== name);
+    setTagFilters(next);
     setLoading(true);
+    replaceTags(next);
   }
 
   function submitSearch(value: string) {
@@ -153,6 +175,12 @@ export function App({
             <FeedSelect value={roster} onChange={chooseRoster} />
             <RefreshButton busy={pending} onClick={refresh} />
           </div>
+          {fromTopics ? (
+            <Link className="topics-back" href={topicsHref(roster)}>
+              <BackIcon />
+              Back to Topics
+            </Link>
+          ) : null}
         </section>
         {failed ? <p className="status">Could not read the feed.</p> : null}
         <div className={loading || pending ? "feed is-loading" : "feed"} aria-busy={loading || pending}>
@@ -314,6 +342,15 @@ function RefreshIcon() {
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M21 12a9 9 0 1 1-2.64-6.36" />
       <path d="M21 3v6h-6" />
+    </svg>
+  );
+}
+
+function BackIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M19 12H5" />
+      <path d="M11 6l-6 6 6 6" />
     </svg>
   );
 }

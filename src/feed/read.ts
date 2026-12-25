@@ -1,12 +1,28 @@
 import "server-only";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { feedFileName, originalsFileName } from "./files";
+import { feedFileName, originalsFileName, topicsFileName } from "./files";
 import type { FeedItem, FeedRoster } from "./item";
+import { isTopicSky, type TopicSky } from "./topics";
 
 export async function readRoster(roster: FeedRoster): Promise<FeedItem[]> {
   const items = await readFeedItems(feedFileName(roster));
   return items.map(withoutExcerpt);
+}
+
+export async function readTopicSky(roster: FeedRoster): Promise<TopicSky> {
+  const fileName = topicsFileName(roster);
+  try {
+    const text = await readFile(resolve("data", fileName), "utf8");
+    const parsed: unknown = JSON.parse(text);
+    if (!isTopicSky(parsed)) throw new Error(`${fileName} is not a topic sky`);
+    return parsed;
+  } catch (error) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "ENOENT") {
+      return { nodes: [], links: [] };
+    }
+    throw error;
+  }
 }
 
 export async function readRosterItem(roster: FeedRoster, id: string): Promise<FeedItem | undefined> {
